@@ -1,0 +1,40 @@
+# Sensitive files
+*.key
+*.pem
+*.p12
+id_rsa*
+*.env
+.env.local
+.env.*.local
+
+# SSH keys
+.ssh/
+*.pub
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Rust
+**/target/
+**/Cargo.lock
+**/*.rs.bk
+
+# Kepler app
+node_modules/
+dist/
+src-tauri/target/
+
+# Build artifacts
+*.tar
+*.tar.gz

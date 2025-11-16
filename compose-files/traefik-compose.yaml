@@ -1,0 +1,82 @@
+services:
+  traefik:
+    container_name: traefik
+    image: traefik:v3.0
+    restart: always
+    command:
+      # API and Dashboard
+      - --api.dashboard=true
+      - --api.insecure=true # Set to false and use auth in production
+
+      # Entrypoints
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+
+      # Let's Encrypt
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:-admin@scottkey.me}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge=true
+
+      # Docker provider - Local Docker host (same machine as Traefik)
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=traefik_network
+      # Docker provider - Remote Docker hosts (configured via environment variables)
+      # Format: REMOTE_DOCKER_HOSTS=willow:tcp://willow.scottkey.me:2375,other:tcp://other.scottkey.me:2375
+      # Each remote host will be configured as a separate Docker provider
+      # File provider for static routes (e.g., Unraid web interface)
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+
+      # Logging
+      - --log.level=INFO
+      - --accesslog=true
+
+      # Global settings
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+    # Traefik runs on its own IP address with standard ports 80/443
+    # No port mapping needed - container has its own IP on the network
+    # TRAEFIK_IP environment variable should be set (e.g., 10.10.10.131)
+    # This separates Traefik traffic from Unraid traffic
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+      - traefik_dynamic:/etc/traefik/dynamic
+    networks:
+      traefik_network:
+        ipv4_address: ${TRAEFIK_IP}
+    labels:
+      - "traefik.enable=true"
+      # Dashboard routing - HTTPS (port 443)
+      - "traefik.http.routers.traefik.rule=Host(`traefik.scottkey.me`)"
+      - "traefik.http.routers.traefik.entrypoints=websecure"
+      - "traefik.http.routers.traefik.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.traefik.service=api@internal"
+      - "traefik.http.routers.traefik.middlewares=auth"
+      - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_DASHBOARD_AUTH:-}"
+      # Dashboard routing - HTTP (port 80) redirects to HTTPS
+      - "traefik.http.routers.traefik-http.rule=Host(`traefik.scottkey.me`)"
+      - "traefik.http.routers.traefik-http.entrypoints=web"
+      - "traefik.http.routers.traefik-http.middlewares=redirect-to-https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+
+volumes:
+  traefik_letsencrypt:
+    name: traefik_letsencrypt
+  traefik_dynamic:
+    name: traefik_dynamic
+
+networks:
+  traefik_network:
+    name: traefik_network
+    driver: macvlan
+    driver_opts:
+      parent: ${TRAEFIK_INTERFACE:-eth0}
+    ipam:
+      config:
+        - subnet: ${TRAEFIK_SUBNET:-10.10.10.0/24}
+          ip_range: ${TRAEFIK_IP}/32
+          # Note: Gateway is not specified for macvlan - it uses the parent interface's gateway

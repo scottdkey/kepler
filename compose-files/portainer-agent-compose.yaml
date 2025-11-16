@@ -1,0 +1,36 @@
+services:
+  portainer:
+    container_name: portainer-agent
+    image: portainer/agent:2.16.0
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/volumes:/var/lib/docker/volumes
+    # Direct ports (for Portainer connection)
+    ports:
+      - 9001:9001 # Standard agent port (Portainer connects to this)
+      - 8000:8000 # Edge Agent port (for edge agents)
+      - 9443:9443 # Legacy port
+    # Environment variables
+    # Note: Portainer agents don't connect TO the host - the Portainer host connects TO the agents
+    # AGENT_SECRET: If set in Portainer, must match here for secure communication
+    environment:
+      - AGENT_SECRET=${AGENT_SECRET:-}
+    networks:
+      - traefik_network
+    labels:
+      # Traefik labels for SSL access (optional - if you want web UI access)
+      - "traefik.enable=true"
+      - "traefik.http.routers.portainer-agent.rule=Host(`portainer-agent.scottkey.me`)"
+      - "traefik.http.routers.portainer-agent.entrypoints=websecure"
+      - "traefik.http.routers.portainer-agent.tls.certresolver=letsencrypt"
+      - "traefik.http.services.portainer-agent.loadbalancer.server.port=9443"
+
+volumes:
+  portainer_data:
+    name: portainer_data
+
+networks:
+  traefik_network:
+    name: traefik_network
+    external: true

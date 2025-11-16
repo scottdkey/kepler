@@ -1,0 +1,40 @@
+services:
+  kepler-server:
+    container_name: kepler-server
+    image: ${KEPLER_DOCKER_IMAGE:-kepler:latest}
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - KEPLER_PORT=3000
+      - KEPLER_SECRET_KEY=${KEPLER_SECRET_KEY:-change-me-in-production}
+      - KEPLER_DATABASE_URL=${KEPLER_DATABASE_URL:-sqlite:/data/kepler.db}
+    volumes:
+      - kepler_data:/data
+      - kepler_secrets:/secrets
+    networks:
+      - traefik_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.kepler.rule=Host(`kepler.${BASE_DOMAIN:-scottkey.me}`)"
+      - "traefik.http.routers.kepler.entrypoints=websecure"
+      - "traefik.http.routers.kepler.tls.certresolver=letsencrypt"
+      - "traefik.http.services.kepler.loadbalancer.server.port=3000"
+      # Redirect HTTP to HTTPS
+      - "traefik.http.routers.kepler-http.rule=Host(`kepler.${BASE_DOMAIN:-scottkey.me}`)"
+      - "traefik.http.routers.kepler-http.entrypoints=web"
+      - "traefik.http.routers.kepler-http.middlewares=redirect-to-https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+
+volumes:
+  kepler_data:
+    name: kepler_data
+  kepler_secrets:
+    name: kepler_secrets
+
+networks:
+  traefik_network:
+    name: traefik_network
+    external: true

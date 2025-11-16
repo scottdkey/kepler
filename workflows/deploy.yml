@@ -1,0 +1,457 @@
+name: Deploy to Servers
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+  workflow_dispatch:
+    inputs:
+      service:
+        description: "Service to deploy"
+        required: true
+        type: choice
+        options:
+          - all
+          - portainer-agents
+          - traefik
+          - kepler-server
+          - kepler-client
+      server:
+        description: "Server name (from SERVERS env var, e.g., maple, willow)"
+        required: false
+        type: string
+      branch:
+        description: "Branch to deploy"
+        required: false
+        default: "main"
+        type: choice
+        options:
+          - main
+          - staging
+
+env:
+  BASE_DOMAIN: ${{ vars.BASE_DOMAIN || 'scottkey.me' }}
+  SERVERS: ${{ vars.SERVERS }}
+  SSH_USER: ${{ vars.SSH_USER || 'root' }}
+  TRAEFIK_SERVER: ${{ vars.TRAEFIK_SERVER }}
+  TRAEFIK_ACME_EMAIL: ${{ vars.TRAEFIK_ACME_EMAIL || 'admin@scottkey.me' }}
+  KEPLER_SERVER: ${{ vars.KEPLER_SERVER }}
+  DEPLOY_ENV: ci
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}/kepler
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build kepler CLI binary
+        run: |
+          cd src-tauri
+          cargo build --release --bin kepler --features cli --no-default-features
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kepler-binary
+          path: src-tauri/target/release/kepler
+          retention-days: 1
+
+  build-kepler-docker:
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'push' || 
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'kepler-server'))
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image-tag: ${{ steps.meta.outputs.tags }}
+      image-digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        id: build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Upload Docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kepler-docker-image
+          path: |
+            ${{ steps.meta.outputs.tags }}
+          retention-days: 1
+
+  build-kepler-desktop:
+    if: |
+      github.event_name == 'push' || 
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'kepler-client'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            platform: linux
+            artifact-name: kepler-linux-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            platform: windows
+            artifact-name: kepler-windows-x86_64
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            platform: macos
+            artifact-name: kepler-macos-x86_64
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            platform: macos-arm64
+            artifact-name: kepler-macos-aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Tauri app
+        run: |
+          npm run tauri build -- --target ${{ matrix.target }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/**
+          retention-days: 30
+
+  build-kepler-mobile:
+    if: |
+      github.event_name == 'push' || 
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'kepler-client'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            target: aarch64-linux-android
+            artifact-name: kepler-android-aarch64
+          - platform: ios
+            target: aarch64-apple-ios
+            artifact-name: kepler-ios-aarch64
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Android (for Android builds)
+        if: matrix.platform == 'android'
+        uses: android-actions/setup-android@v3
+
+      - name: Build Tauri app
+        run: |
+          npm run tauri build -- --target ${{ matrix.target }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/**
+          retention-days: 30
+
+  release-kepler:
+    needs: [build-kepler-desktop, build-kepler-mobile]
+    runs-on: ubuntu-latest
+    if: |
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging') &&
+      (github.event_name == 'push' || 
+       (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'kepler-client')))
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/main" ]; then
+            echo "version=v$(date +%Y.%m.%d)-prod" >> $GITHUB_OUTPUT
+            echo "prerelease=false" >> $GITHUB_OUTPUT
+          else
+            echo "version=v$(date +%Y.%m.%d)-staging" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: Kepler ${{ steps.version.outputs.version }}
+          prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
+          files: |
+            artifacts/**/*
+          body: |
+            ## Kepler Release ${{ steps.version.outputs.version }}
+
+            ### Desktop Builds
+            - Linux (x86_64)
+            - Windows (x86_64)
+            - macOS (x86_64)
+            - macOS (Apple Silicon)
+
+            ### Mobile Builds
+            - Android (aarch64)
+            - iOS (aarch64)
+
+            ### Docker Image
+            Available at: `${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.version.outputs.version }}`
+          draft: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-portainer:
+    runs-on: ubuntu-latest
+    needs: build
+    if: |
+      github.event_name == 'push' || 
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'portainer-agents'))
+    env:
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download binary artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kepler-binary
+          path: .
+
+      - name: Make binary executable
+        run: chmod +x kepler
+
+      - name: Setup Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-actions
+
+      - name: Wait for Tailscale to be ready
+        run: |
+          timeout=60
+          elapsed=0
+          until tailscale status; do
+            if [ $elapsed -ge $timeout ]; then
+              echo "Timeout waiting for Tailscale to be ready"
+              exit 1
+            fi
+            echo "Waiting for Tailscale to be ready... ($elapsed/$timeout seconds)"
+            sleep 2
+            elapsed=$((elapsed + 2))
+          done
+          echo "Tailscale is ready!"
+          tailscale status
+
+      - name: Deploy Portainer Agents
+        run: |
+          ./kepler deploy portainer-agent all
+
+  deploy-traefik:
+    runs-on: ubuntu-latest
+    needs: deploy-portainer
+    if: |
+      github.event_name == 'push' || 
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'traefik'))
+    env:
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download binary artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kepler-binary
+          path: .
+
+      - name: Make binary executable
+        run: chmod +x kepler
+
+      - name: Setup Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-actions
+
+      - name: Wait for Tailscale to be ready
+        run: |
+          timeout=60
+          elapsed=0
+          until tailscale status; do
+            if [ $elapsed -ge $timeout ]; then
+              echo "Timeout waiting for Tailscale to be ready"
+              exit 1
+            fi
+            echo "Waiting for Tailscale to be ready... ($elapsed/$timeout seconds)"
+            sleep 2
+            elapsed=$((elapsed + 2))
+          done
+          echo "Tailscale is ready!"
+
+      - name: Deploy Traefik
+        run: |
+          ./kepler deploy traefik
+
+  deploy-kepler-server:
+    runs-on: ubuntu-latest
+    needs: [build, build-kepler-docker, deploy-traefik]
+    if: |
+      (vars.KEPLER_SERVER != '' || github.event.inputs.server != '') &&
+      (github.event_name == 'push' || 
+       (github.event_name == 'workflow_dispatch' && (github.event.inputs.service == 'all' || github.event.inputs.service == 'kepler-server')))
+    env:
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download binary artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: kepler-binary
+          path: .
+
+      - name: Make binary executable
+        run: chmod +x kepler
+
+      - name: Setup Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-actions
+
+      - name: Wait for Tailscale to be ready
+        run: |
+          timeout=60
+          elapsed=0
+          until tailscale status; do
+            if [ $elapsed -ge $timeout ]; then
+              echo "Timeout waiting for Tailscale to be ready"
+              exit 1
+            fi
+            echo "Waiting for Tailscale to be ready... ($elapsed/$timeout seconds)"
+            sleep 2
+            elapsed=$((elapsed + 2))
+          done
+          echo "Tailscale is ready!"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy Kepler Server
+        env:
+          KEPLER_DOCKER_IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.ref_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          KEPLER_SERVER: ${{ github.event.inputs.server || vars.KEPLER_SERVER }}
+        run: |
+          if [ -z "$KEPLER_SERVER" ]; then
+            echo "Error: KEPLER_SERVER not set. Set it in GitHub variables or provide via workflow_dispatch input."
+            exit 1
+          fi
+          ./kepler deploy kepler-server $KEPLER_SERVER
