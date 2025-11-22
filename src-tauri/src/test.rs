@@ -1,6 +1,6 @@
+use crate::config::Config;
 use anyhow::Result;
 use colored::*;
-use crate::config::Config;
 use std::process::{Command, Stdio};
 
 pub async fn test_connectivity(config: &Config) -> Result<()> {
@@ -26,7 +26,10 @@ async fn test_host(config: &Config, hostname: &str) -> Result<()> {
         if ip.starts_with("100.") {
             println!("    {}", "✓ Looks like a Tailscale IP".green());
         } else {
-            println!("    {}", "⚠ Not a Tailscale IP (expected 100.x.x.x)".yellow());
+            println!(
+                "    {}",
+                "⚠ Not a Tailscale IP (expected 100.x.x.x)".yellow()
+            );
         }
     } else {
         println!("{}", "✗ Cannot resolve".red());
@@ -39,7 +42,10 @@ async fn test_host(config: &Config, hostname: &str) -> Result<()> {
     if ping_host(&fqdn).await? {
         println!("{}", "✓ Reachable".green());
     } else {
-        println!("{}", "⚠ Not reachable (may be firewall/ICMP disabled)".yellow());
+        println!(
+            "{}",
+            "⚠ Not reachable (may be firewall/ICMP disabled)".yellow()
+        );
     }
 
     // SSH test
@@ -50,10 +56,18 @@ async fn test_host(config: &Config, hostname: &str) -> Result<()> {
     } else {
         println!("{}", "⚠ Not accessible".yellow());
         println!("    {}", "Troubleshooting:".yellow());
-        println!("      - Ensure SSH key exists: {}", 
-            ssh_key.as_ref().map(|k| k.display().to_string()).unwrap_or_else(|| "not configured".to_string()));
+        println!(
+            "      - Ensure SSH key exists: {}",
+            ssh_key
+                .as_ref()
+                .map(|k| k.display().to_string())
+                .unwrap_or_else(|| "not configured".to_string())
+        );
         println!("      - Test manually: ssh {}@{}", config.ssh_user, fqdn);
-        println!("      - Copy your public key: ssh-copy-id {}@{}", config.ssh_user, fqdn);
+        println!(
+            "      - Copy your public key: ssh-copy-id {}@{}",
+            config.ssh_user, fqdn
+        );
         println!("      - Or add manually to ~/.ssh/authorized_keys on the server");
     }
 
@@ -62,10 +76,7 @@ async fn test_host(config: &Config, hostname: &str) -> Result<()> {
 }
 
 async fn resolve_dns(hostname: &str) -> Result<Option<String>> {
-    let output = Command::new("getent")
-        .arg("hosts")
-        .arg(hostname)
-        .output()?;
+    let output = Command::new("getent").arg("hosts").arg(hostname).output()?;
 
     if output.status.success() {
         let stdout = String::from_utf8_lossy(&output.stdout);
@@ -92,16 +103,20 @@ async fn ping_host(hostname: &str) -> Result<bool> {
     Ok(output.status.success())
 }
 
-async fn test_ssh(config: &Config, fqdn: &str, ssh_key: &Option<std::path::PathBuf>) -> Result<bool> {
+async fn test_ssh(
+    config: &Config,
+    fqdn: &str,
+    ssh_key: &Option<std::path::PathBuf>,
+) -> Result<bool> {
     let mut cmd = Command::new("ssh");
     cmd.arg("-o").arg("ConnectTimeout=5");
     cmd.arg("-o").arg("StrictHostKeyChecking=no");
     cmd.arg("-o").arg("BatchMode=yes");
-    
+
     if let Some(ref key) = ssh_key {
         cmd.arg("-i").arg(key);
     }
-    
+
     cmd.arg(format!("{}@{}", config.ssh_user, fqdn));
     cmd.arg("echo 'OK'");
     cmd.stdout(Stdio::null());
@@ -123,20 +138,26 @@ fn get_ssh_key_path(config: &Config) -> Result<Option<std::path::PathBuf>> {
         }
         crate::config::DeployEnv::Local => {
             if let Some(ref key_path) = config.ssh_key_path {
-                let expanded = shellexpand::full(key_path)
+                let expanded = shellexpand::full(key_path.as_str())
                     .map(|s| s.to_string())
                     .unwrap_or_else(|_| key_path.to_string());
                 let key_path_buf = std::path::PathBuf::from(expanded);
                 if !key_path_buf.exists() {
-                    eprintln!("{}", format!("⚠ SSH key not found: {}", key_path_buf.display()).yellow());
+                    eprintln!(
+                        "{}",
+                        format!("⚠ SSH key not found: {}", key_path_buf.display()).yellow()
+                    );
                     eprintln!("    Set SSH_KEY_PATH in .env or use default: ~/.ssh/id_rsa");
                 }
                 Ok(Some(key_path_buf))
             } else {
-                let default_key = std::path::PathBuf::from(std::env::var("HOME")?)
-                    .join(".ssh/id_rsa");
+                let default_key =
+                    std::path::PathBuf::from(std::env::var("HOME")?).join(".ssh/id_rsa");
                 if !default_key.exists() {
-                    eprintln!("{}", format!("⚠ Default SSH key not found: {}", default_key.display()).yellow());
+                    eprintln!(
+                        "{}",
+                        format!("⚠ Default SSH key not found: {}", default_key.display()).yellow()
+                    );
                     eprintln!("    Generate one: ssh-keygen -t rsa -b 4096");
                     eprintln!("    Or set SSH_KEY_PATH in .env");
                 }
@@ -145,4 +166,3 @@ fn get_ssh_key_path(config: &Config) -> Result<Option<std::path::PathBuf>> {
         }
     }
 }
-

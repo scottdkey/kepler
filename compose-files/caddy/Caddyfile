@@ -1,0 +1,120 @@
+# Global options
+{
+    # Email for Let's Encrypt
+    email admin@scottkey.dev
+    # Automatic HTTPS is enabled by default
+    # Uses Cloudflare DNS challenge for certificate generation
+}
+
+# Redirect HTTP to HTTPS
+:80 {
+    redir https://{host}{uri} permanent
+}
+
+# Wildcard certificate for all subdomains
+# This requests a single wildcard certificate (*.scottkey.me) using DNS-01 challenge
+# All subdomains below will automatically use this certificate
+*.scottkey.me {
+    tls {
+        dns cloudflare {env.CF_DNS_API_TOKEN}
+    }
+    # This block just requests the certificate - routing is handled by specific site blocks below
+    respond "Not Found" 404
+}
+
+# Willow server
+# Using bridge network gateway (172.20.0.1) to reach host services
+willow.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy https://10.10.10.10:443 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
+
+# Maple server
+maple.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy https://10.10.10.130:443 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
+
+# Portainer
+portainer.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy http://10.10.10.14:9000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
+
+# Loki
+loki.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy https://10.10.10.100:8006 {
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}
+
+# AdGuard Home
+adguard.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy http://10.10.10.1:80 {
+    }
+}
+
+# OPNsense
+opn.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy https://10.10.10.1:443 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}
+
+# Kepler server
+# Note: This will be automatically discovered and updated during deployment
+# If kepler server is in kepler.yaml, it will use that server's IP
+# kepler.scottkey.me {
+#     # Uses wildcard certificate from *.scottkey.me block above
+#     reverse_proxy http://localhost:14000 {
+#         transport http {
+#             tls_insecure_skip_verify
+#         }
+#     }
+# }
+
+# UniFi Controller
+unify.scottkey.me {
+    # Uses wildcard certificate from *.scottkey.me block above
+    reverse_proxy https://10.10.10.10:8443 {
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}
+
+# Add more services below as needed
+# Example:
+# service.scottkey.me {
+#     reverse_proxy http://10.10.10.XXX:PORT
+# }

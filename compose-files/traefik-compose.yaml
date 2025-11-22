@@ -12,16 +12,16 @@ services:
       - --entrypoints.web.address=:80
       - --entrypoints.websecure.address=:443
 
-      # Let's Encrypt
-      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:-admin@scottkey.me}
-      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
-      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
-      - --certificatesresolvers.letsencrypt.acme.httpchallenge=true
+      # Let's Encrypt with Cloudflare DNS Challenge
+      - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL:-admin@scottkey.me}
+      - --certificatesresolvers.cloudflare.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.delaybeforecheck=60
 
       # Docker provider - Local Docker host (same machine as Traefik)
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
-      - --providers.docker.network=traefik_network
+      - --providers.docker.network=br0
       # Docker provider - Remote Docker hosts (configured via environment variables)
       # Format: REMOTE_DOCKER_HOSTS=willow:tcp://willow.scottkey.me:2375,other:tcp://other.scottkey.me:2375
       # Each remote host will be configured as a separate Docker provider
@@ -36,23 +36,32 @@ services:
       # Global settings
       - --global.checknewversion=false
       - --global.sendanonymoususage=false
-    # Traefik runs on its own IP address with standard ports 80/443
-    # No port mapping needed - container has its own IP on the network
-    # TRAEFIK_IP environment variable should be set (e.g., 10.10.10.131)
-    # This separates Traefik traffic from Unraid traffic
+    # Traefik runs on br0 network with IP 10.10.10.211
+    # Ports 80 and 443 are exposed on the host
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080" # Dashboard port
+    environment:
+      # Cloudflare API credentials for DNS challenge
+      # Option 1 (Recommended): Use API Token
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN:-}
+      # Option 2 (Legacy): Use Email + API Key (if CF_DNS_API_TOKEN is not set)
+      - CF_API_EMAIL=${CF_API_EMAIL:-}
+      - CF_API_KEY=${CF_API_KEY:-}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - traefik_letsencrypt:/letsencrypt
-      - traefik_dynamic:/etc/traefik/dynamic
+      - /mnt/user/appdata/traefik/letsencrypt:/letsencrypt
+      - /mnt/user/appdata/traefik/dynamic:/etc/traefik/dynamic
     networks:
-      traefik_network:
-        ipv4_address: ${TRAEFIK_IP}
+      br0:
+        ipv4_address: 10.10.10.214
     labels:
       - "traefik.enable=true"
       # Dashboard routing - HTTPS (port 443)
       - "traefik.http.routers.traefik.rule=Host(`traefik.scottkey.me`)"
       - "traefik.http.routers.traefik.entrypoints=websecure"
-      - "traefik.http.routers.traefik.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.traefik.tls.certresolver=cloudflare"
       - "traefik.http.routers.traefik.service=api@internal"
       - "traefik.http.routers.traefik.middlewares=auth"
       - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_DASHBOARD_AUTH:-}"
@@ -63,20 +72,7 @@ services:
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
 
-volumes:
-  traefik_letsencrypt:
-    name: traefik_letsencrypt
-  traefik_dynamic:
-    name: traefik_dynamic
-
 networks:
-  traefik_network:
-    name: traefik_network
-    driver: macvlan
-    driver_opts:
-      parent: ${TRAEFIK_INTERFACE:-eth0}
-    ipam:
-      config:
-        - subnet: ${TRAEFIK_SUBNET:-10.10.10.0/24}
-          ip_range: ${TRAEFIK_IP}/32
-          # Note: Gateway is not specified for macvlan - it uses the parent interface's gateway
+  br0:
+    name: br0
+    external: true

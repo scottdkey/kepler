@@ -1,0 +1,133 @@
+# Kepler Configuration File
+# Copy this to kepler.yaml and customize for your environment
+
+# Base domain for all services
+base_domain: scottkey.me
+
+# Default SSH configuration
+ssh:
+  user: skey
+  key_path: ~/.ssh/id_rsa # Optional, can use environment variable SSH_KEY_PATH
+
+# Caddy reverse proxy configuration
+caddy:
+  server: bel # Server name where Caddy runs
+  acme_email: admin@scottkey.me
+
+# Tailscale configuration
+tailscale:
+  tailnet_name: bombay-pinecone.ts.net # Optional
+
+# Portainer configuration
+portainer:
+  host: bel # Server name where Portainer runs
+
+# Compose directory (where compose files are stored on servers)
+compose_dir: /opt/compose
+
+# Backup directory (where backups are stored, mounted into containers)
+backup_dir: /opt/backups # Optional, defaults to /opt/backups
+
+# AdGuard configuration
+adguard:
+  host: adguard.scottkey.me # Optional
+  username: "" # Leave empty to load from 1Password (ADGUARD_USERNAME) or env var
+  password: "" # Leave empty to load from 1Password (ADGUARD_PASSWORD) or env var
+  network: auto # auto, local, or tailnet
+  auto_detect: true
+
+# Servers configuration
+servers:
+  - name: bel
+    type: regular # regular or unraid
+    local_ip: 10.10.10.14
+    tailscale_ip: "" # Optional
+    ssh:
+      user: skey # Optional, inherits from global ssh.user if not set
+      key_path: "" # Optional, inherits from global ssh.key_path if not set
+    docker:
+      api_port: 2375
+      use_tls: false
+  - name: maple
+    type: unraid # regular or unraid
+    local_ip: 10.10.10.130
+    tailscale_ip: 100.99.36.15 # Optional
+    ssh:
+      user: skey # Optional, inherits from global ssh.user if not set
+      key_path: "" # Optional, inherits from global ssh.key_path if not set
+    docker:
+      api_port: 2375
+      use_tls: false
+    unraid: # Only needed for Unraid servers
+      url: http://10.10.10.130
+      graphql_auth_token: "" # Leave empty to load from 1Password (MAPLE_UNRAID_TOKEN) or env var
+  - name: willow
+    type: unraid # regular or unraid
+    local_ip: 10.10.10.10
+    tailscale_ip: 100.101.112.96 # Optional
+    ssh:
+      user: skey # Optional, inherits from global ssh.user if not set
+      key_path: "" # Optional, inherits from global ssh.key_path if not set
+    docker:
+      api_port: 2375
+      use_tls: false
+    unraid: # Only needed for Unraid servers
+      url: http://10.10.10.10
+      graphql_auth_token: "" # Leave empty to load from 1Password (MAPLE_UNRAID_TOKEN) or env var
+  - name: loki
+    type: proxmox # regular, unraid, or proxmox
+    local_ip: 10.10.10.100
+    tailscale_ip: "" # Optional
+    ssh:
+      user: skey # Optional, inherits from global ssh.user if not set
+      key_path: "" # Optional, inherits from global ssh.key_path if not set
+    proxmox: # Only needed for Proxmox servers
+      url: https://10.10.10.100:8006
+      username: "" # Optional, leave empty to load from 1Password
+      password: "" # Optional, leave empty to load from 1Password
+      api_token: "" # Optional, leave empty to load from 1Password
+  - name: opn
+    type: opnsense # regular, unraid, proxmox, or opnsense
+    local_ip: 10.10.10.1
+    tailscale_ip: "" # Optional
+    ssh:
+      user: skey # Optional, inherits from global ssh.user if not set
+      key_path: "" # Optional, inherits from global ssh.key_path if not set
+    opnsense: # Only needed for OPNsense servers
+      url: https://10.10.10.1:443
+      port: 443 # Optional, defaults to 443
+      use_https: true # Optional, defaults to true
+
+
+  # Example Unraid server:
+  # - name: willow
+  #   type: unraid
+  #   local_ip: 10.10.10.10
+  #   tailscale_ip: 100.x.x.x
+  #   ssh:
+  #     user: root
+  #   docker:
+  #     api_port: 2375
+  #     use_tls: false
+  #   unraid:
+  #     url: http://10.10.10.10
+  #     graphql_auth_token: ""  # Leave empty to load from 1Password (WILLOW_UNRAID_TOKEN) or env var
+# Secret Loading Priority
+# For sensitive values (tokens, passwords), the loading order is:
+# 1. Value from YAML (if not empty)
+# 2. Environment variable (if set)
+# 3. 1Password field (if YAML is empty and env var not set)
+#
+# To use 1Password for secrets, leave the field empty in YAML and ensure:
+# - 1Password CLI (op) is installed and signed in
+# - The field exists in your 1Password item (default: automations/homelab-env or homelab-env)
+# - Set OP_ITEM environment variable to use a different item
+#
+# Supported 1Password fields:
+# - ADGUARD_USERNAME
+# - ADGUARD_PASSWORD
+# - <SERVER>_UNRAID_TOKEN (e.g., BEL_UNRAID_TOKEN, WILLOW_UNRAID_TOKEN)
+# - CF_DNS_API_TOKEN (for Cloudflare DNS challenges)
+# - TAILSCALE_API_KEY (for Tailscale operations)
+# - Any other field name that matches environment variable names
+

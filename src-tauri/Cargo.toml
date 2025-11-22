@@ -59,7 +59,17 @@ required-features = ["tauri-app"]
 
 [[bin]]
 name = "kepler"
-path = "src/cli.rs"
+path = "src/cli/mod.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "test-caddy"
+path = "src/bin/test_caddy.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "provision-vm"
+path = "src/bin/provision_vm.rs"
 required-features = ["cli"]
 
 [features]

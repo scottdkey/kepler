@@ -71,9 +71,7 @@ impl UnraidGraphQLClient {
         }
         
         // Extract operation name from query if present (for x-apollo-operation-name header)
-        let operation_name = query
-            .lines()
-            .find_map(|line| {
+        let operation_name = query.lines().find_map(|line| {
                 let line = line.trim();
                 if line.starts_with("query ") || line.starts_with("mutation ") {
                     line.split_whitespace()
@@ -90,7 +88,8 @@ impl UnraidGraphQLClient {
             "variables": variables.unwrap_or(json!({}))
         });
         
-        let mut request = self.client
+        let mut request = self
+            .client
             .post(self.base_url.as_str())
             .header("apollo-require-preflight", "true");
         
@@ -234,8 +233,7 @@ impl UnraidGraphQLClient {
             }
         "#;
         
-        self.query::<serde_json::Value>(introspection_query, None).await
+        self.query::<serde_json::Value>(introspection_query, None)
+            .await
     }
-
 }
-

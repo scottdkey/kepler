@@ -1,4 +1,3 @@
-pub mod compose_to_graphql;
 pub mod container_manager;
 // Generated code module - only compiled when feature is enabled
 // This allows codegen to run even when generated code has errors

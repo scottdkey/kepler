@@ -1,16 +1,17 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-// Declare all modules (shared with lib.rs)
-mod config;
-mod services;
-mod utils;
-mod db;
+// Use modules from the library crate
+use kepler::config;
+use kepler::services;
+
+// Use db module from main.rs
+use crate::db;
 
 use config::Config;
 use services::unraid::UnraidService;
-use tauri::{Manager, State};
 use std::sync::Arc;
+use tauri::{Manager, State};
 
 struct ServerState {
     config: Arc<Config>,
@@ -32,7 +33,8 @@ async fn get_server_config(
     state: State<'_, ServerState>,
     server_name: String,
 ) -> Result<serde_json::Value, String> {
-    let server_config = state.config
+    let server_config = state
+        .config
         .get_server_config(&server_name)
         .ok_or_else(|| format!("Server {} not found", server_name))?;
 
@@ -40,53 +42,8 @@ async fn get_server_config(
         .map_err(|e| format!("Failed to serialize server config: {}", e))
 }
 
-/// Execute a GraphQL query on an Unraid server
-#[tauri::command]
-async fn execute_unraid_query(
-    state: State<'_, ServerState>,
-    server_name: String,
-    query_name: String,
-    variables: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    UnraidService::execute_query(&state.config, &server_name, &query_name, variables)
-        .await
-        .map_err(|e| format!("Query execution failed: {}", e))
-}
-
-/// Execute a GraphQL mutation on an Unraid server
-#[tauri::command]
-async fn execute_unraid_mutation(
-    state: State<'_, ServerState>,
-    server_name: String,
-    mutation_name: String,
-    variables: Option<serde_json::Value>,
-) -> Result<serde_json::Value, String> {
-    UnraidService::execute_mutation(&state.config, &server_name, &mutation_name, variables)
-        .await
-        .map_err(|e| format!("Mutation execution failed: {}", e))
-}
-
-/// List all available queries for a server
-#[tauri::command]
-async fn list_unraid_queries(
-    state: State<'_, ServerState>,
-    server_name: String,
-) -> Result<Vec<String>, String> {
-    UnraidService::list_queries(&state.config, &server_name)
-        .await
-        .map_err(|e| format!("Failed to list queries: {}", e))
-}
-
-/// List all available mutations for a server
-#[tauri::command]
-async fn list_unraid_mutations(
-    state: State<'_, ServerState>,
-    server_name: String,
-) -> Result<Vec<String>, String> {
-    UnraidService::list_mutations(&state.config, &server_name)
-        .await
-        .map_err(|e| format!("Failed to list mutations: {}", e))
-}
+// Note: Individual query/mutation execution is handled by generated commands in
+// services/unraid/gen/tauri_commands.rs. Use introspection to get available operations.
 
 /// Introspect the GraphQL schema for a server
 #[tauri::command]
@@ -106,7 +63,9 @@ async fn sync_with_servers(
     server_urls: Vec<String>,
 ) -> Result<serde_json::Value, String> {
     // Get pending sync items
-    let pending_items = state.db.get_pending_sync_items()
+    let pending_items = state
+        .db
+        .get_pending_sync_items()
         .map_err(|e| format!("Failed to get pending sync items: {}", e))?;
     
     if pending_items.is_empty() {
@@ -121,11 +80,14 @@ async fn sync_with_servers(
     let mut last_error = None;
     for server_url in &server_urls {
         match sync_to_server(server_url, &pending_items).await {
-            Ok(result) => {
+            Ok(_) => {
                 // Mark items as synced
                 for item in &pending_items {
                     if let Err(e) = state.db.mark_sync_item_synced(item.id) {
-                        eprintln!("Warning: Failed to mark sync item {} as synced: {}", item.id, e);
+                        eprintln!(
+                            "Warning: Failed to mark sync item {} as synced: {}",
+                            item.id, e
+                        );
                     }
                 }
                 
@@ -173,7 +135,9 @@ async fn sync_to_server(
         return Err(format!("Server returned error: {}", response.status()));
     }
     
-    response.json().await
+    response
+        .json()
+        .await
         .map_err(|e| format!("Failed to parse response: {}", e))
 }
 
@@ -186,8 +150,8 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .setup(|app| {
             // Initialize database
-            let db = Arc::new(db::Database::init(app.handle())
-                .expect("Failed to initialize database"));
+            let db =
+                Arc::new(db::Database::init(app.handle()).expect("Failed to initialize database"));
             
             app.manage(ServerState {
                 config: Arc::new(config),
@@ -199,14 +163,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_servers,
             get_server_config,
-            execute_unraid_query,
-            execute_unraid_mutation,
-            list_unraid_queries,
-            list_unraid_mutations,
             introspect_unraid_schema,
             sync_with_servers,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
-

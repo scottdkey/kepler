@@ -66,7 +66,7 @@ install-kepler: ## Install Kepler dependencies
 
 install-global: build-cli ## Install kepler CLI globally
 	@echo "Installing kepler CLI globally..."
-	@./src-tauri/target/release/kepler install
+	@./src-tauri/target/release/kepler cli install
 
 uninstall: ## Uninstall kepler CLI globally
 	@echo "Uninstalling kepler CLI..."

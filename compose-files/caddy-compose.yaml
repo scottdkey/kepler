@@ -1,0 +1,34 @@
+services:
+  caddy:
+    container_name: caddy
+    build:
+      context: ./caddy
+      dockerfile: Dockerfile
+    # Alternative: Use pre-built image with Cloudflare plugin
+    # image: caddy:2-alpine  # Standard image (no Cloudflare plugin)
+    restart: always
+    # No port mapping - Caddy is accessible via static IP 10.10.10.214 on br0 network
+    # DNS records point to 10.10.10.214, and Caddy listens on 80/443 inside the container
+    environment:
+      # Cloudflare DNS API token for Let's Encrypt DNS challenge
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN:-}
+      # Email for Let's Encrypt certificates
+      - ACME_EMAIL=${ACME_EMAIL:-admin@scottkey.me}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - caddy_caddyfile:/etc/caddy/Caddyfile
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      caddy_network: {}
+volumes:
+  caddy_data:
+  caddy_config:
+  caddy_caddyfile:
+
+networks:
+  caddy_network:
+    driver: bridge

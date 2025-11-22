@@ -3,32 +3,14 @@ use crate::config::Config;
 use anyhow::Result;
 
 /// Get Traefik IP address from config or environment
-pub fn get_traefik_ip(config: &Config, server: &str) -> Result<String> {
-    std::env::var("TRAEFIK_IP")
-        .or_else(|_| {
-            if let Some(server_ip) = config.get_local_ip(server) {
-                let parts: Vec<&str> = server_ip.split('.').collect();
-                if parts.len() == 4 {
-                    if let Ok(last_octet) = parts[3].parse::<u8>() {
-                        Ok(format!(
-                            "{}.{}.{}.{}",
-                            parts[0],
-                            parts[1],
-                            parts[2],
-                            last_octet + 1
-                        ))
-                    } else {
-                        Ok(server_ip)
-                    }
-                } else {
-                    Ok(server_ip)
-                }
-            } else {
-                Err(std::env::VarError::NotPresent)
-            }
-        })
-        .unwrap_or_else(|_| "10.10.10.131".to_string())
-        .pipe(Ok)
+pub fn get_traefik_ip(_config: &Config, _server: &str) -> Result<String> {
+    // First check for explicit TRAEFIK_IP environment variable
+    if let Ok(traefik_ip) = std::env::var("TRAEFIK_IP") {
+        return Ok(traefik_ip);
+    }
+
+    // Default to 10.10.10.214 (as specified by user)
+    Ok("10.10.10.214".to_string())
 }
 
 /// Get Traefik subnet from IP or environment
@@ -53,8 +35,21 @@ pub fn create_traefik_env(
 ) -> Result<String> {
     let mut env_content = format!(
         "TRAEFIK_IP={}\nTRAEFIK_INTERFACE={}\nTRAEFIK_SUBNET={}\nACME_EMAIL={}\n",
-        traefik_ip, interface, subnet, config.traefik_acme_email
+        traefik_ip, interface, subnet, config.caddy_acme_email
     );
+
+    // Add Cloudflare credentials (prefer API token over email/key)
+    if let Ok(cf_token) = std::env::var("CF_DNS_API_TOKEN") {
+        env_content.push_str(&format!("CF_DNS_API_TOKEN={}\n", cf_token));
+    } else {
+        // Fall back to email + API key if token not provided
+        if let Ok(cf_email) = std::env::var("CF_API_EMAIL") {
+            env_content.push_str(&format!("CF_API_EMAIL={}\n", cf_email));
+        }
+        if let Ok(cf_key) = std::env::var("CF_API_KEY") {
+            env_content.push_str(&format!("CF_API_KEY={}\n", cf_key));
+        }
+    }
 
     if !remote_hosts.is_empty() {
         let endpoints_str = remote_hosts
@@ -67,14 +62,3 @@ pub fn create_traefik_env(
 
     Ok(env_content)
 }
-
-// Helper trait for pipe operations
-trait Pipe: Sized {
-    fn pipe<F, R>(self, f: F) -> R
-    where
-        F: FnOnce(Self) -> R,
-    {
-        f(self)
-    }
-}
-impl<T> Pipe for T {}

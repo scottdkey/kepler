@@ -1,15 +1,14 @@
 services:
   portainer:
     container_name: portainer
-    image: portainer/portainer-ee:lts
+    image: portainer/portainer-ce:latest
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - portainer_data:/data
+      - /mnt/user/appdata/portainer/data:/data
     # Direct ports (for direct access)
     ports:
-      - 9000:9000 # HTTP port for Traefik
-      - 9443:9443 # HTTPS port (direct access)
+      - 9000:9000 # HTTP port
       - 8000:8000 # Remove if you do not intend to use Edge Agents
     networks:
       - traefik_network
@@ -18,7 +17,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.portainer.rule=Host(`portainer.scottkey.me`)"
       - "traefik.http.routers.portainer.entrypoints=websecure"
-      - "traefik.http.routers.portainer.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.portainer.tls.certresolver=cloudflare"
       - "traefik.http.services.portainer.loadbalancer.server.port=9000"
       # Redirect HTTP to HTTPS
       - "traefik.http.routers.portainer-http.rule=Host(`portainer.scottkey.me`)"
@@ -26,11 +25,6 @@ services:
       - "traefik.http.routers.portainer-http.middlewares=redirect-to-https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
-
-volumes:
-  portainer_data:
-    name: portainer_data
-
 networks:
   traefik_network:
     name: traefik_network

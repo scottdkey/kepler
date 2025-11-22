@@ -6,6 +6,9 @@
 mod tauri_app;
 
 #[cfg(feature = "tauri-app")]
+mod db;
+
+#[cfg(feature = "tauri-app")]
 fn main() {
     tauri_app::run();
 }

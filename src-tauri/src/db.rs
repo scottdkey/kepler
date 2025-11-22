@@ -2,7 +2,7 @@ use anyhow::Result;
 use rusqlite::{params, Connection};
 use serde::Serialize;
 use std::sync::{Arc, Mutex};
-use tauri::{path::BaseDirectory, AppHandle};
+use tauri::AppHandle;
 
 /// Database manager for local SQLite database
 pub struct Database {
@@ -58,63 +58,6 @@ impl Database {
             conn: Arc::new(Mutex::new(conn)),
         })
     }
-
-    /// Get connection for custom queries
-    pub fn conn(&self) -> Arc<Mutex<Connection>> {
-        self.conn.clone()
-    }
-
-    /// Mark a table as synced
-    pub fn mark_table_synced(&self, table_name: &str, sync_token: Option<&str>) -> Result<()> {
-        let conn = self.conn.lock().unwrap();
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)?
-            .as_secs() as i64;
-
-        conn.execute(
-            "INSERT OR REPLACE INTO sync_metadata (table_name, last_synced_at, sync_token) VALUES (?1, ?2, ?3)",
-            params![table_name, now, sync_token],
-        )?;
-
-        Ok(())
-    }
-
-    /// Get last sync time for a table
-    pub fn get_last_sync_time(&self, table_name: &str) -> Result<Option<i64>> {
-        let conn = self.conn.lock().unwrap();
-        let mut stmt =
-            conn.prepare("SELECT last_synced_at FROM sync_metadata WHERE table_name = ?1")?;
-
-        let mut rows = stmt.query_map(params![table_name], |row| Ok(row.get::<_, i64>(0)?))?;
-
-        if let Some(row) = rows.next() {
-            Ok(Some(row?))
-        } else {
-            Ok(None)
-        }
-    }
-
-    /// Add item to sync queue
-    pub fn queue_sync(
-        &self,
-        table_name: &str,
-        record_id: &str,
-        operation: &str,
-        data: Option<&str>,
-    ) -> Result<()> {
-        let conn = self.conn.lock().unwrap();
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)?
-            .as_secs() as i64;
-
-        conn.execute(
-            "INSERT INTO sync_queue (table_name, record_id, operation, data, created_at) VALUES (?1, ?2, ?3, ?4, ?5)",
-            params![table_name, record_id, operation, data, now],
-        )?;
-
-        Ok(())
-    }
-
     /// Get pending sync items
     pub fn get_pending_sync_items(&self) -> Result<Vec<SyncItem>> {
         let conn = self.conn.lock().unwrap();

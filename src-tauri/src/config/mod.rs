@@ -6,25 +6,161 @@
 // - server.rs: Server-specific configuration methods and utilities
 // - mod.rs: Main Config struct implementation and public API
 
+mod file;
 mod loader;
 mod server;
 mod types;
 
+use colored::Colorize;
+
+// Re-export get_1password_field for use in other modules
+pub use file::get_1password_field;
+
+pub use file::load_from_file;
 pub use loader::{load_env_vars, load_from_env};
 pub use types::*;
+
+// Configuration utility functions
+use std::collections::HashMap;
+
+/// Create a minimal/default Config for use when full config cannot be loaded
+///
+/// # Arguments
+/// * `ssh_user` - SSH username (defaults to "root" if None)
+/// * `base_domain` - Base domain (defaults to "example.com" if None)
+/// * `ssh_key_path` - Optional SSH key path
+/// * `compose_dir` - Compose directory (defaults to "/opt/compose")
+/// * `backup_dir` - Optional backup directory
+/// * `caddy_acme_email` - Optional ACME email (defaults to "admin@{base_domain}")
+pub fn create_minimal_config(
+    ssh_user: Option<String>,
+    base_domain: Option<String>,
+    ssh_key_path: Option<String>,
+    compose_dir: Option<String>,
+    backup_dir: Option<String>,
+    caddy_acme_email: Option<String>,
+    portainer_port: u16,
+) -> Config {
+    let base_domain = base_domain.unwrap_or_else(|| "example.com".to_string());
+    let ssh_user = ssh_user.unwrap_or_else(|| "root".to_string());
+    let compose_dir = compose_dir.unwrap_or_else(|| "/opt/compose".to_string());
+    let caddy_acme_email = caddy_acme_email.unwrap_or_else(|| format!("admin@{}", base_domain));
+
+    Config {
+        base_email: None,
+        user_email: None,
+        tailscale_api_url: "https://api.tailscale.com".to_string(),
+        base_domain,
+        servers: vec![],
+        ssh_user,
+        caddy_server: None,
+        caddy_acme_email,
+        ssh_key_path,
+        tailnet_name: None,
+        tailscale_client_id: None,
+        tailscale_client_secret: None,
+        portainer_host: None,
+        portainer_port,
+        compose_dir,
+        backup_dir,
+        deploy_env: DeployEnv::Local,
+        project_root: PathBuf::from("."),
+        server_configs: HashMap::new(),
+        adguard_config: AdGuardConfig::default(),
+    }
+}
+
+/// Create a minimal Config with defaults, loading optional values from environment
+pub fn create_minimal_config_from_env(
+    ssh_user: Option<String>,
+    base_domain: Option<String>,
+) -> Config {
+    use std::env;
+
+    let base_domain = base_domain
+        .or_else(|| env::var("BASE_DOMAIN").ok())
+        .unwrap_or_else(|| "example.com".to_string());
+
+    let ssh_user = ssh_user
+        .or_else(|| env::var("SSH_USER").ok())
+        .unwrap_or_else(|| "root".to_string());
+
+    let caddy_acme_email = env::var("ACME_EMAIL")
+        .ok()
+        .or_else(|| get_1password_field("ACME_EMAIL"))
+        .unwrap_or_else(|| format!("admin@{}", base_domain));
+
+    let ssh_key_path = env::var("SSH_KEY_PATH")
+        .ok()
+        .or_else(|| get_1password_field("SSH_KEY_PATH"))
+        .map(|s| {
+            shellexpand::full(&s)
+                .map(|s| s.to_string())
+                .unwrap_or_else(|_| s)
+        });
+
+    let compose_dir = env::var("COMPOSE_DIR").unwrap_or_else(|_| "/opt/compose".to_string());
+
+    let backup_dir = env::var("BACKUP_DIR")
+        .ok()
+        .or_else(|| get_1password_field("BACKUP_DIR"));
+
+    let portainer_port = env::var("PORTAINER_PORT")
+        .ok()
+        .and_then(|p| p.parse().ok())
+        .unwrap_or(9000);
+
+    create_minimal_config(
+        Some(ssh_user),
+        Some(base_domain),
+        ssh_key_path,
+        Some(compose_dir),
+        backup_dir,
+        Some(caddy_acme_email),
+        portainer_port,
+    )
+}
 
 use anyhow::Result;
 use std::env;
 use std::path::PathBuf;
 
 impl Config {
-    /// Load configuration from environment variables
+    /// Load configuration from file or environment variables
     /// This is the main entry point for loading configuration
+    ///
+    /// Priority:
+    /// 1. Try to load from kepler.yaml or kepler.yml in project root
+    /// 2. Fall back to environment variables (legacy mode)
     pub fn load() -> Result<Self> {
-        // Load environment variables (from .env, 1Password, or system env)
-        load_env_vars()?;
+        // Try to load from file first
+        match load_from_file(None) {
+            Ok(config) => {
+                // Still load env vars for sensitive overrides (tokens, passwords, etc.)
+                load_env_vars().ok(); // Don't fail if env vars can't be loaded
+                return Ok(config);
+            }
+            Err(e) => {
+                // If file doesn't exist, fall back to environment variables
+                if e.to_string().contains("not found") {
+                    eprintln!(
+                        "{}",
+                        "kepler.yaml not found, falling back to environment variables".yellow()
+                    );
+                    eprintln!(
+                        "{}",
+                        "  Consider creating kepler.yaml for better configuration management"
+                            .yellow()
+                    );
+                } else {
+                    // Other error (parse error, etc.) - fail
+                    return Err(e);
+                }
+            }
+        }
 
-        // Load configuration from environment variables
+        // Fall back to environment variable loading (legacy mode)
+        load_env_vars()?;
         load_from_env()
     }
 }

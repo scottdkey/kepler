@@ -1,10 +1,10 @@
+use crate::config::Config;
+use crate::services::network::{resolve_hostname, try_resolve_dns, ResolvedTarget};
+use crate::services::unraid::ContainerManager;
+use crate::utils::SshClient;
+use crate::utils::{setup_ssh, setup_ssh_for_server, test_ssh_connection, DockerComposeCommand};
 use anyhow::Result;
 use colored::*;
-use crate::config::Config;
-use crate::utils::SshClient;
-use crate::services::unraid::ContainerManager;
-use crate::services::network::{resolve_hostname, ResolvedTarget, try_resolve_dns};
-use crate::utils::{setup_ssh, test_ssh_connection, setup_ssh_for_server, DockerComposeCommand};
 use std::path::PathBuf;
 
 /// Result of preparing a server for deployment
@@ -26,15 +26,30 @@ pub async fn prepare_server_deployment(
     // Validate server exists
     if !config.server_exists(server_name) {
         anyhow::bail!(
-            "Server '{}' not found in SERVERS list. Available: {:?}",
+            "Server '{}' not found in DOCKER_HOSTS list. Available: {:?}",
             server_name,
             config.servers
         );
     }
 
+    // For Caddy deployment, show base domain instead of server FQDN
+    // (Caddy is deployed on the base domain, not on server-specific subdomains)
     let server_fqdn = config.get_fqdn(server_name);
-    println!("{}", format!("Server: {} ({})", server_name, server_fqdn).yellow());
-    println!("{}", format!("Environment: {:?}", config.deploy_env).yellow());
+    let display_name = if let Some(caddy_server) = &config.caddy_server {
+        if caddy_server == server_name {
+            format!("{} (base domain: {})", server_name, config.base_domain)
+        } else {
+            format!("{} ({})", server_name, server_fqdn)
+        }
+    } else {
+        format!("{} ({})", server_name, server_fqdn)
+    };
+
+    println!("{}", format!("Server: {}", display_name).yellow());
+    println!(
+        "{}",
+        format!("Environment: {:?}", config.deploy_env).yellow()
+    );
     println!();
 
     // Setup SSH
@@ -52,7 +67,10 @@ pub async fn prepare_server_deployment(
             host
         }
         Some(ResolvedTarget::TailscaleHostname(host)) => {
-            println!("{}", format!("✓ Using Tailscale hostname: {}", host).green());
+            println!(
+                "{}",
+                format!("✓ Using Tailscale hostname: {}", host).green()
+            );
             host
         }
         Some(ResolvedTarget::Ip(ip)) => {
@@ -61,7 +79,10 @@ pub async fn prepare_server_deployment(
         }
         None => {
             if let Some(local_ip) = config.get_local_ip(server_name) {
-                println!("{}", format!("✓ Using local IP from config: {}", local_ip).green());
+                println!(
+                    "{}",
+                    format!("✓ Using local IP from config: {}", local_ip).green()
+                );
                 local_ip
             } else {
                 anyhow::bail!(
@@ -86,7 +107,7 @@ pub async fn prepare_server_deployment(
 
     // Create SSH client
     let ssh = SshClient::new(config, &target_host, &ssh_key);
-    
+
     // Create container manager (uses GraphQL for Unraid, Docker CLI for others)
     let container_manager = ContainerManager::new(config, server_name, ssh.clone()).await?;
 
@@ -97,17 +118,25 @@ pub async fn prepare_server_deployment(
 
     // Ensure docker compose is available (for non-Unraid or fallback)
     let compose_cmd = container_manager.ensure_docker_compose().await?;
-    
+
     // Show which method we're using
     if config.is_unraid(server_name) {
-        println!("{}", "  Using: Unraid GraphQL API (when available) or Docker CLI".green());
+        println!(
+            "{}",
+            "  Using: Unraid GraphQL API (when available) or Docker CLI".green()
+        );
     } else {
-        println!("{}", format!("  Using: {}", 
-            match compose_cmd {
-                DockerComposeCommand::Plugin => "docker compose",
-                DockerComposeCommand::Standalone => "docker-compose",
-            }
-        ).green());
+        println!(
+            "{}",
+            format!(
+                "  Using: {}",
+                match compose_cmd {
+                    DockerComposeCommand::Plugin => "docker compose",
+                    DockerComposeCommand::Standalone => "docker-compose",
+                }
+            )
+            .green()
+        );
     }
 
     Ok(DeploymentContext {
@@ -130,7 +159,7 @@ pub async fn prepare_multi_server_deployment(
     } else {
         if !config.server_exists(target) {
             anyhow::bail!(
-                "Server '{}' not found in SERVERS list. Available: {:?}",
+                "Server '{}' not found in DOCKER_HOSTS list. Available: {:?}",
                 target,
                 config.servers
             );
@@ -140,13 +169,19 @@ pub async fn prepare_multi_server_deployment(
 
     println!("{}", format!("Target: {}", target).yellow());
     println!("{}", format!("Servers: {:?}", deploy_servers).yellow());
-    println!("{}", format!("Environment: {:?}", config.deploy_env).yellow());
+    println!(
+        "{}",
+        format!("Environment: {:?}", config.deploy_env).yellow()
+    );
     println!();
 
     let mut contexts = Vec::new();
     for server_name in &deploy_servers {
         let fqdn = config.get_fqdn(server_name);
-        println!("{}", format!("Preparing {} ({})...", server_name, fqdn).yellow());
+        println!(
+            "{}",
+            format!("Preparing {} ({})...", server_name, fqdn).yellow()
+        );
 
         let context = prepare_server_deployment(config, server_name).await?;
         contexts.push(context);
@@ -154,4 +189,3 @@ pub async fn prepare_multi_server_deployment(
 
     Ok(contexts)
 }
-

@@ -1,40 +1,47 @@
 services:
-  kepler-server:
-    container_name: kepler-server
+  kepler:
+    container_name: ${KEPLER_CONTAINER_NAME:-kepler}
     image: ${KEPLER_DOCKER_IMAGE:-kepler:latest}
     restart: always
     ports:
-      - "3000:3000"
+      - "KEPLER_PORT:8080" # API port for sync (exposed on uncommon port 14000, set via KEPLER_PORT or KEPLER_API_PORT)
+      - "${KEPLER_UI_PORT:-8081}:8081" # Optional UI port (can be disabled)
     environment:
       - NODE_ENV=production
-      - KEPLER_PORT=3000
+      - KEPLER_API_PORT=${KEPLER_API_PORT:-8080}
+      - KEPLER_UI_PORT=${KEPLER_UI_PORT:-8081}
+      - KEPLER_UI_ENABLED=${KEPLER_UI_ENABLED:-true}
       - KEPLER_SECRET_KEY=${KEPLER_SECRET_KEY:-change-me-in-production}
-      - KEPLER_DATABASE_URL=${KEPLER_DATABASE_URL:-sqlite:/data/kepler.db}
+      - KEPLER_DISCOVERY_ENABLED=${KEPLER_DISCOVERY_ENABLED:-true}
     volumes:
-      - kepler_data:/data
-      - kepler_secrets:/secrets
+      - /mnt/user/appdata/kepler/data:/data
+      - /mnt/user/appdata/kepler/secrets:/secrets
+      - /mnt/user/appdata/kepler/data/kepler.db:/data/kepler.db
     networks:
-      - traefik_network
+      traefik_network: {}
     labels:
+      # Traefik labels for SSL access via web
       - "traefik.enable=true"
-      - "traefik.http.routers.kepler.rule=Host(`kepler.${BASE_DOMAIN:-scottkey.me}`)"
+      - "traefik.http.routers.kepler.rule=Host(`kepler.BASE_DOMAIN_PLACEHOLDER`)"
       - "traefik.http.routers.kepler.entrypoints=websecure"
-      - "traefik.http.routers.kepler.tls.certresolver=letsencrypt"
-      - "traefik.http.services.kepler.loadbalancer.server.port=3000"
+      - "traefik.http.routers.kepler.tls.certresolver=cloudflare"
+      - "traefik.http.routers.kepler.service=kepler"
+      - "traefik.http.services.kepler.loadbalancer.server.port=8080"
       # Redirect HTTP to HTTPS
-      - "traefik.http.routers.kepler-http.rule=Host(`kepler.${BASE_DOMAIN:-scottkey.me}`)"
+      - "traefik.http.routers.kepler-http.rule=Host(`kepler.BASE_DOMAIN_PLACEHOLDER`)"
       - "traefik.http.routers.kepler-http.entrypoints=web"
+      - "traefik.http.routers.kepler-http.service=kepler"
       - "traefik.http.routers.kepler-http.middlewares=redirect-to-https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
 
-volumes:
-  kepler_data:
-    name: kepler_data
-  kepler_secrets:
-    name: kepler_secrets
+# Using bind mounts instead of named volumes
+# Database file is mounted at /mnt/user/appdata/kepler/data/kepler.db:/data/kepler.db
 
 networks:
+  br0:
+    name: br0
+    external: true
   traefik_network:
     name: traefik_network
     external: true

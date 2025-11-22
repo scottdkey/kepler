@@ -23,7 +23,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.portainer-agent.rule=Host(`portainer-agent.scottkey.me`)"
       - "traefik.http.routers.portainer-agent.entrypoints=websecure"
-      - "traefik.http.routers.portainer-agent.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.portainer-agent.tls.certresolver=cloudflare"
       - "traefik.http.services.portainer-agent.loadbalancer.server.port=9443"
 
 volumes:
@@ -31,6 +31,9 @@ volumes:
     name: portainer_data
 
 networks:
+  br0:
+    name: br0
+    external: true
   traefik_network:
     name: traefik_network
     external: true

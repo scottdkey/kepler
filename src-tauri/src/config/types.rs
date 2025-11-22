@@ -10,11 +10,16 @@ pub struct ServerConfig {
     #[serde(default = "default_server_type")]
     pub server_type: ServerType,
     pub local_ip: Option<String>,
+    #[serde(default)]
     pub tailscale_ip: Option<String>,
     #[serde(default)]
     pub ssh: SshConfig,
     #[serde(default)]
     pub unraid: Option<UnraidConfig>,
+    #[serde(default)]
+    pub proxmox: Option<ProxmoxConfig>,
+    #[serde(default)]
+    pub opnsense: Option<OpnsenseConfig>,
     #[serde(default)]
     pub docker: DockerConfig,
 }
@@ -24,6 +29,8 @@ pub struct ServerConfig {
 pub enum ServerType {
     Unraid,
     Regular,
+    Proxmox,
+    OPNsense,
 }
 
 fn default_server_type() -> ServerType {
@@ -40,6 +47,21 @@ pub struct SshConfig {
 pub struct UnraidConfig {
     pub url: String,
     pub graphql_auth_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProxmoxConfig {
+    pub url: String,
+    pub username: Option<String>,
+    pub password: Option<String>,
+    pub api_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpnsenseConfig {
+    pub url: String,
+    pub port: Option<u16>,
+    pub use_https: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -59,6 +81,7 @@ fn default_docker_port() -> u16 {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct AdGuardConfig {
     pub host: Option<String>,
+    pub local_ip: Option<String>,
     pub username: Option<String>,
     pub password: Option<String>,
     #[serde(default = "default_adguard_network")]
@@ -89,14 +112,21 @@ fn default_true() -> bool {
 #[derive(Debug, Clone)]
 pub struct Config {
     pub base_domain: String,
+    pub base_email: Option<String>,
+    pub user_email: Option<String>,
     pub servers: Vec<String>,
     pub ssh_user: String,
-    pub traefik_server: Option<String>,
-    pub traefik_acme_email: String,
+    pub caddy_server: Option<String>,
+    pub caddy_acme_email: String,
     pub ssh_key_path: Option<String>,
+    pub tailscale_api_url: String,
     pub tailnet_name: Option<String>,
-    #[allow(dead_code)] // May be used in future
+    pub tailscale_client_id: Option<String>,
+    pub tailscale_client_secret: Option<String>,
     pub portainer_host: Option<String>,
+    pub portainer_port: u16,
+    pub compose_dir: String,
+    pub backup_dir: Option<String>,
     pub deploy_env: DeployEnv,
     pub project_root: PathBuf,
     pub server_configs: HashMap<String, ServerConfig>,

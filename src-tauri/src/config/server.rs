@@ -153,58 +153,35 @@ impl Config {
 
         // If server exists but no Unraid config, try to construct it
         if self.server_exists(hostname) {
-            // Check if this should be an Unraid server (has token or URL set)
-            let has_token = env::var(&format!("{}_UNRAID_AUTH_TOKEN", hostname.to_uppercase()))
-                .ok()
-                .filter(|s| !s.is_empty())
-                .or_else(|| {
-                    env::var(&format!("{}_UNRAID_TOKEN", hostname.to_uppercase()))
-                        .ok()
-                        .filter(|s| !s.is_empty())
-                })
-                .is_some();
-
-            let has_url = env::var(&format!("{}_UNRAID_URL", hostname.to_uppercase()))
+            // Check if this should be an Unraid server (has token set)
+            let has_token = env::var(&format!("{}_UNRAID_TOKEN", hostname.to_uppercase()))
                 .ok()
                 .filter(|s| !s.is_empty())
                 .is_some();
 
-            // Only construct config if token or URL is explicitly set, or if we can construct URL from IPs
+            // Only construct config if token is explicitly set, or if we can construct URL from IPs
             if has_token
-                || has_url
                 || self.get_local_ip(hostname).is_some()
                 || self.get_tailscale_ip(hostname).is_some()
             {
-                // Try to get URL from environment variable first
-                let unraid_url = env::var(&format!("{}_UNRAID_URL", hostname.to_uppercase()))
+                // URL is auto-constructed from local IP, Tailscale IP, or FQDN (never from env var)
+                let unraid_url = if let Some(local_ip) = self.get_local_ip(hostname) {
+                    format!("http://{}", local_ip)
+                } else if let Some(tailscale_ip) = self.get_tailscale_ip(hostname) {
+                    format!("http://{}", tailscale_ip)
+                } else {
+                    format!("http://{}.{}", hostname, self.base_domain)
+                };
+
+                // Use UNRAID_TOKEN (UNRAID_AUTH_TOKEN is deprecated)
+                let graphql_token = env::var(&format!("{}_UNRAID_TOKEN", hostname.to_uppercase()))
                     .ok()
-                    .filter(|s| !s.is_empty())
-                    .or_else(|| {
-                        // Construct from local IP or FQDN
-                        if let Some(local_ip) = self.get_local_ip(hostname) {
-                            Some(format!("http://{}", local_ip))
-                        } else if let Some(tailscale_ip) = self.get_tailscale_ip(hostname) {
-                            Some(format!("http://{}", tailscale_ip))
-                        } else {
-                            Some(format!("http://{}.{}", hostname, self.base_domain))
-                        }
-                    });
+                    .filter(|s| !s.is_empty());
 
-                // Support both UNRAID_TOKEN and UNRAID_AUTH_TOKEN for backwards compatibility
-                let graphql_token =
-                    env::var(&format!("{}_UNRAID_AUTH_TOKEN", hostname.to_uppercase()))
-                        .ok()
-                        .or_else(|| {
-                            env::var(&format!("{}_UNRAID_TOKEN", hostname.to_uppercase())).ok()
-                        })
-                        .filter(|s| !s.is_empty());
-
-                if let Some(url) = unraid_url {
-                    return Some(UnraidConfig {
-                        url,
-                        graphql_auth_token: graphql_token,
-                    });
-                }
+                return Some(UnraidConfig {
+                    url: unraid_url,
+                    graphql_auth_token: graphql_token,
+                });
             }
         }
 

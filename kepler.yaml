@@ -1,0 +1,76 @@
+# Kepler Configuration File
+# Copy this to kepler.yaml and customize for your environment
+
+# Base domain for all services
+base_domain: scottkey.me
+
+# Default SSH configuration
+ssh:
+  user: skey
+  key_path: ~/.ssh/id_rsa # Optional, can use environment variable SSH_KEY_PATH
+
+# Caddy reverse proxy configuration
+caddy:
+  server: bel # Server name where Caddy runs
+  acme_email: scottdkey@gmail.com
+
+# Tailscale configuration
+tailscale:
+  tailnet_name: bombay-pinecone.ts.net # Optional
+
+# Portainer configuration
+portainer:
+  host: bel # Server name where Portainer runs
+
+# AdGuard configuration
+adguard:
+  host: adguard.scottkey.me
+  local_ip: 10.10.10.1:80
+  # username and password loaded from 1Password if empty
+
+# Compose directory (where compose files are stored on servers)
+compose_dir: /opt/compose
+
+# Servers configuration
+servers:
+  - name: adguard
+    type: regular
+    local_ip: 10.10.10.1
+    network: auto
+    auto_detect: true
+    useTLS: false
+    adguard: true
+  - name: bel
+    type: regular
+    local_ip: 10.10.10.14
+    docker:
+      api_port: 2375
+      use_tls: false
+  - name: maple
+    type: unraid
+    local_ip: 10.10.10.130
+    tailscale_ip: 100.99.36.15 # Optional
+    docker:
+      api_port: 2375
+      use_tls: false
+    unraid:
+      url: https://10.10.10.130
+  - name: willow
+    type: unraid
+    local_ip: 10.10.10.10
+    tailscale_ip: 100.101.112.96
+    docker:
+      api_port: 2375
+      use_tls: false
+    unraid:
+      url: https://10.10.10.10
+  - name: loki
+    type: proxmox
+    local_ip: 10.10.10.100
+  - name: opn
+    type: opnsense
+    local_ip: 10.10.10.1
+    opnsense:
+      url: https://10.10.10.1:443
+      port: 443
+      use_https: true
