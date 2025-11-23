@@ -1,5 +1,5 @@
 // Cloudflare API token setup
-use super::api::get_cloudflare_token;
+use super::client::CloudflareClient;
 use super::email::configure_email_forwarding;
 use anyhow::{Context, Result};
 use colored::*;
@@ -75,6 +75,7 @@ pub async fn setup_token() -> Result<()> {
         "{}",
         "📋 Opening Cloudflare API Token creation page...".cyan()
     );
+    #[allow(unused_variables)]
     let token_url = "https://dash.cloudflare.com/profile/api-tokens";
 
     #[cfg(target_os = "macos")]
@@ -293,7 +294,9 @@ pub async fn setup_token() -> Result<()> {
 
     if configure_email.trim().to_lowercase() == "y" {
         // Get token from 1Password or environment (prefer the one we just stored)
-        let api_token = get_cloudflare_token().unwrap_or_else(|| token.to_string());
+        let api_token = CloudflareClient::from_env()
+            .map(|c| c.api_token().to_string())
+            .unwrap_or_else(|| token.to_string());
 
         // Load config to get domain and email
         let config = crate::config::Config::load().ok();

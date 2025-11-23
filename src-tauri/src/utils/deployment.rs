@@ -1,6 +1,6 @@
 use crate::config::Config;
 use crate::services::network::{resolve_hostname, try_resolve_dns, ResolvedTarget};
-use crate::services::unraid::ContainerManager;
+use crate::utils::docker::ContainerManager;
 use crate::utils::SshClient;
 use crate::utils::{setup_ssh, setup_ssh_for_server, test_ssh_connection, DockerComposeCommand};
 use anyhow::Result;

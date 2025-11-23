@@ -4,7 +4,7 @@ pub mod dynamic;
 pub mod network;
 
 use crate::config::Config;
-use crate::services::unraid::ContainerManager;
+use crate::utils::docker::ContainerManager;
 use crate::utils::docker::DockerComposeCommand;
 use crate::utils::SshClient;
 use crate::utils::{cleanup_ssh, prepare_server_deployment};

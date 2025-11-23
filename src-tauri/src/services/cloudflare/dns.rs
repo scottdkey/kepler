@@ -1,16 +1,27 @@
 // Cloudflare DNS record management
-use super::api::{get_zone_id, record_exists};
+use super::client::CloudflareClient;
 use anyhow::{Context, Result};
 use colored::*;
-use reqwest::Client;
 
 /// Create or update a DNS A record in Cloudflare
 pub async fn create_dns_record(domain: &str, ip: &str, api_token: &str) -> Result<bool> {
+    let client = CloudflareClient::new(api_token.to_string());
+
     // Get zone ID
-    let zone_id = get_zone_id(domain, api_token).await?;
+    let zone_id = client.get_zone_id(domain).await?;
 
     // Check if record already exists
-    if let Ok(Some(existing_ip)) = record_exists(&zone_id, domain, api_token).await {
+    let records_result = client
+        .list_dns_records(&zone_id, Some("A"), Some(domain))
+        .await?;
+    let empty_vec: Vec<serde_json::Value> = vec![];
+    let records = records_result
+        .get("result")
+        .and_then(|r| r.as_array())
+        .unwrap_or(&empty_vec);
+
+    if let Some(record) = records.first() {
+        if let Some(existing_ip) = record.get("content").and_then(|c| c.as_str()) {
         if existing_ip == ip {
             println!(
                 "{}",
@@ -27,6 +38,7 @@ pub async fn create_dns_record(domain: &str, ip: &str, api_token: &str) -> Resul
                 .yellow()
             );
             // We'll update it below
+            }
         }
     }
 
@@ -49,37 +61,14 @@ pub async fn create_dns_record(domain: &str, ip: &str, api_token: &str) -> Resul
             .to_string()
     };
 
-    let client = Client::new();
-    let url = format!(
-        "https://api.cloudflare.com/client/v4/zones/{}/dns_records",
-        zone_id
-    );
-
     // Check if we need to update or create
-    let check_url = format!(
-        "https://api.cloudflare.com/client/v4/zones/{}/dns_records",
-        zone_id
-    );
-    let check_response = client
-        .get(&check_url)
-        .header("Authorization", format!("Bearer {}", api_token))
-        .header("Content-Type", "application/json")
-        .query(&[("type", "A"), ("name", domain)])
-        .send()
-        .await?;
-
     let mut is_update = false;
     let mut record_id = None;
 
-    if check_response.status().is_success() {
-        let check_result: serde_json::Value = check_response.json().await?;
-        if let Some(records) = check_result.get("result").and_then(|r| r.as_array()) {
             if let Some(record) = records.first() {
                 if let Some(id) = record.get("id").and_then(|i| i.as_str()) {
                     is_update = true;
                     record_id = Some(id.to_string());
-                }
-            }
         }
     }
 
@@ -91,57 +80,19 @@ pub async fn create_dns_record(domain: &str, ip: &str, api_token: &str) -> Resul
         "proxied": false // Don't proxy through Cloudflare (needed for local access)
     });
 
-    let response = if is_update {
-        let update_url = format!(
-            "https://api.cloudflare.com/client/v4/zones/{}/dns_records/{}",
-            zone_id,
-            record_id.unwrap()
-        );
+    if is_update {
         client
-            .put(&update_url)
-            .header("Authorization", format!("Bearer {}", api_token))
-            .header("Content-Type", "application/json")
-            .json(&payload)
-            .send()
+            .update_dns_record(&zone_id, &record_id.unwrap(), &payload)
             .await
-            .context("Failed to update Cloudflare DNS record")?
+            .context("Failed to update Cloudflare DNS record")?;
     } else {
         client
-            .post(&url)
-            .header("Authorization", format!("Bearer {}", api_token))
-            .header("Content-Type", "application/json")
-            .json(&payload)
-            .send()
+            .create_dns_record(&zone_id, &payload)
             .await
-            .context("Failed to create Cloudflare DNS record")?
-    };
-
-    let status = response.status();
-    if !status.is_success() {
-        let error_text = response.text().await.unwrap_or_default();
-        anyhow::bail!("Cloudflare API error (status {}): {}", status, error_text);
+            .context("Failed to create Cloudflare DNS record")?;
     }
 
-    let result: serde_json::Value = response
-        .json()
-        .await
-        .context("Failed to parse Cloudflare API response")?;
-
-    if let Some(success) = result.get("success").and_then(|s| s.as_bool()) {
-        if !success {
-            let errors = result
-                .get("errors")
-                .and_then(|e| e.as_array())
-                .map(|e| {
-                    e.iter()
-                        .filter_map(|err| err.get("message").and_then(|m| m.as_str()))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                })
-                .unwrap_or_else(|| "Unknown error".to_string());
-            anyhow::bail!("Cloudflare API error: {}", errors);
-        }
-    }
+    // Result is already checked by client methods
 
     let action = if is_update { "Updated" } else { "Created" };
     println!(

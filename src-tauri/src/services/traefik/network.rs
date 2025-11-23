@@ -1,7 +1,7 @@
 // Network configuration for Traefik
 use crate::config::Config;
-use crate::services::unraid::ContainerManager;
 use crate::utils::docker::create_macvlan_network;
+use crate::utils::docker::ContainerManager;
 use crate::utils::SshClient;
 use anyhow::Result;
 use colored::*;

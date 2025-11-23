@@ -3,74 +3,74 @@
 
 // ===== GraphQL Enums =====
 
-export enum arrayStAte {
-  Started = 'STARTED',
-  Stopped = 'STOPPED',
-  NewArray = 'NEW_ARRAY',
-  ReconDisk = 'RECON_DISK',
-  DisableDisk = 'DISABLE_DISK',
-  SwapDsbl = 'SWAP_DSBL',
-  InvalidExpansion = 'INVALID_EXPANSION',
-  ParityNotBiggest = 'PARITY_NOT_BIGGEST',
-  TooManyMissingDisks = 'TOO_MANY_MISSING_DISKS',
-  NewDiskTooSmall = 'NEW_DISK_TOO_SMALL',
-  NoDataDisks = 'NO_DATA_DISKS',
+export enum serverStatus {
+  ONLINE = 'ONLINE',
+  OFFLINE = 'OFFLINE',
+  NeverConnected = 'NEVER_CONNECTED',
 }
 
 export enum uPSCableType {
-  Usb = 'USB',
-  Simple = 'SIMPLE',
-  Smart = 'SMART',
-  Ether = 'ETHER',
-  Custom = 'CUSTOM',
+  USB = 'USB',
+  SIMPLE = 'SIMPLE',
+  SMART = 'SMART',
+  ETHER = 'ETHER',
+  CUSTOM = 'CUSTOM',
 }
 
-export enum Role {
-  Admin = 'ADMIN',
-  Connect = 'CONNECT',
-  Guest = 'GUEST',
-  Viewer = 'VIEWER',
+export enum Temperature {
+  CELSIUS = 'CELSIUS',
+  FAHRENHEIT = 'FAHRENHEIT',
 }
 
-export enum uPSServiceStAte {
-  Enable = 'ENABLE',
-  Disable = 'DISABLE',
+export enum minigraphStatus {
+  PreInit = 'PRE_INIT',
+  CONNECTING = 'CONNECTING',
+  CONNECTED = 'CONNECTED',
+  PingFailure = 'PING_FAILURE',
+  ErrorRetrying = 'ERROR_RETRYING',
 }
 
-export enum uPSType {
-  Usb = 'USB',
-  Apcsmart = 'APCSMART',
-  Net = 'NET',
-  Snmp = 'SNMP',
-  Dumb = 'DUMB',
-  Pcnet = 'PCNET',
-  Modbus = 'MODBUS',
+export enum parityCheckStatus {
+  NeverRun = 'NEVER_RUN',
+  RUNNING = 'RUNNING',
+  PAUSED = 'PAUSED',
+  COMPLETED = 'COMPLETED',
+  CANCELLED = 'CANCELLED',
+  FAILED = 'FAILED',
 }
 
-export enum arrayStAteInputStAte {
-  Start = 'START',
-  Stop = 'STOP',
+export enum authorizationRuleMode {
+  OR = 'OR',
+  AND = 'AND',
 }
 
-export enum urlType {
-  Lan = 'LAN',
-  Wireguard = 'WIREGUARD',
-  Wan = 'WAN',
-  Mdns = 'MDNS',
-  Other = 'OTHER',
-  Default = 'DEFAULT',
+export enum registrationType {
+  BASIC = 'BASIC',
+  PLUS = 'PLUS',
+  PRO = 'PRO',
+  STARTER = 'STARTER',
+  UNLEASHED = 'UNLEASHED',
+  LIFETIME = 'LIFETIME',
+  INVALID = 'INVALID',
+  TRIAL = 'TRIAL',
 }
 
-export enum diskSmartStatus {
-  Ok = 'OK',
-  Unknown = 'UNKNOWN',
+export enum arrayStateInputState {
+  START = 'START',
+  STOP = 'STOP',
 }
 
-export enum themeName {
-  Azure = 'azure',
-  Black = 'black',
-  Gray = 'gray',
-  White = 'white',
+export enum configErrorState {
+  UnknownError = 'UNKNOWN_ERROR',
+  INELIGIBLE = 'INELIGIBLE',
+  INVALID = 'INVALID',
+  NoKeyServer = 'NO_KEY_SERVER',
+  WITHDRAWN = 'WITHDRAWN',
+}
+
+export enum notificationType {
+  UNREAD = 'UNREAD',
+  ARCHIVE = 'ARCHIVE',
 }
 
 export enum arrayDiskFsColor {
@@ -85,94 +85,185 @@ export enum arrayDiskFsColor {
   GreyOff = 'GREY_OFF',
 }
 
-export enum Typekind {
-  Scalar = 'SCALAR',
-  Object = 'OBJECT',
-  Interface = 'INTERFACE',
-  Union = 'UNION',
-  Enum = 'ENUM',
-  InputObject = 'INPUT_OBJECT',
-  List = 'LIST',
-  NonNull = 'NON_NULL',
+export enum registrationState {
+  TRIAL = 'TRIAL',
+  BASIC = 'BASIC',
+  PLUS = 'PLUS',
+  PRO = 'PRO',
+  STARTER = 'STARTER',
+  UNLEASHED = 'UNLEASHED',
+  LIFETIME = 'LIFETIME',
+  EEXPIRED = 'EEXPIRED',
+  EGUID = 'EGUID',
+  EGUID1 = 'EGUID1',
+  ETRIAL = 'ETRIAL',
+  ENOKEYFILE = 'ENOKEYFILE',
+  ENOKEYFILE1 = 'ENOKEYFILE1',
+  ENOKEYFILE2 = 'ENOKEYFILE2',
+  ENOFLASH = 'ENOFLASH',
+  ENOFLASH1 = 'ENOFLASH1',
+  ENOFLASH2 = 'ENOFLASH2',
+  ENOFLASH3 = 'ENOFLASH3',
+  ENOFLASH4 = 'ENOFLASH4',
+  ENOFLASH5 = 'ENOFLASH5',
+  ENOFLASH6 = 'ENOFLASH6',
+  ENOFLASH7 = 'ENOFLASH7',
+  EBLACKLISTED = 'EBLACKLISTED',
+  EBLACKLISTED1 = 'EBLACKLISTED1',
+  EBLACKLISTED2 = 'EBLACKLISTED2',
+  ENOCONN = 'ENOCONN',
 }
 
-export enum parityCheckStatus {
-  NeverRun = 'NEVER_RUN',
-  Running = 'RUNNING',
-  Paused = 'PAUSED',
-  Completed = 'COMPLETED',
-  Cancelled = 'CANCELLED',
-  Failed = 'FAILED',
+export enum diskFsType {
+  XFS = 'XFS',
+  BTRFS = 'BTRFS',
+  VFAT = 'VFAT',
+  ZFS = 'ZFS',
+  EXT4 = 'EXT4',
+  NTFS = 'NTFS',
 }
 
-export enum authorizationOperator {
-  Equals = 'EQUALS',
-  Contains = 'CONTAINS',
-  EndsWith = 'ENDS_WITH',
-  StartsWith = 'STARTS_WITH',
-}
-
-export enum configErrorStAte {
-  UnknownError = 'UNKNOWN_ERROR',
-  Ineligible = 'INELIGIBLE',
-  Invalid = 'INVALID',
-  NoKeyServer = 'NO_KEY_SERVER',
-  Withdrawn = 'WITHDRAWN',
-}
-
-export enum notificationImportance {
-  Alert = 'ALERT',
-  Info = 'INFO',
-  Warning = 'WARNING',
-}
-
-export enum notificationType {
-  Unread = 'UNREAD',
-  Archive = 'ARCHIVE',
-}
-
-export enum dynamicRemoteAccessType {
-  Static = 'STATIC',
-  Upnp = 'UPNP',
-  Disabled = 'DISABLED',
+export enum vmState {
+  NOSTATE = 'NOSTATE',
+  RUNNING = 'RUNNING',
+  IDLE = 'IDLE',
+  PAUSED = 'PAUSED',
+  SHUTDOWN = 'SHUTDOWN',
+  SHUTOFF = 'SHUTOFF',
+  CRASHED = 'CRASHED',
+  PMSUSPENDED = 'PMSUSPENDED',
 }
 
 export enum Directivelocation {
-  Query = 'QUERY',
-  Mutation = 'MUTATION',
-  Subscription = 'SUBSCRIPTION',
-  Field = 'FIELD',
+  QUERY = 'QUERY',
+  MUTATION = 'MUTATION',
+  SUBSCRIPTION = 'SUBSCRIPTION',
+  FIELD = 'FIELD',
   FragmentDefinition = 'FRAGMENT_DEFINITION',
   FragmentSpread = 'FRAGMENT_SPREAD',
   InlineFragment = 'INLINE_FRAGMENT',
   VariableDefinition = 'VARIABLE_DEFINITION',
-  Schema = 'SCHEMA',
-  Scalar = 'SCALAR',
-  Object = 'OBJECT',
+  SCHEMA = 'SCHEMA',
+  SCALAR = 'SCALAR',
+  OBJECT = 'OBJECT',
   FieldDefinition = 'FIELD_DEFINITION',
   ArgumentDefinition = 'ARGUMENT_DEFINITION',
-  Interface = 'INTERFACE',
-  Union = 'UNION',
-  Enum = 'ENUM',
+  INTERFACE = 'INTERFACE',
+  UNION = 'UNION',
+  ENUM = 'ENUM',
   EnumValue = 'ENUM_VALUE',
   InputObject = 'INPUT_OBJECT',
   InputFieldDefinition = 'INPUT_FIELD_DEFINITION',
 }
 
-export enum diskFsType {
-  Xfs = 'XFS',
-  Btrfs = 'BTRFS',
-  Vfat = 'VFAT',
-  Zfs = 'ZFS',
-  Ext4 = 'EXT4',
-  Ntfs = 'NTFS',
+export enum updateStatus {
+  UpToDate = 'UP_TO_DATE',
+  UpdateAvailable = 'UPDATE_AVAILABLE',
+  RebuildReady = 'REBUILD_READY',
+  UNKNOWN = 'UNKNOWN',
 }
 
-export enum arrayDiskType {
-  Data = 'DATA',
-  Parity = 'PARITY',
-  Flash = 'FLASH',
-  Cache = 'CACHE',
+export enum Resource {
+  ActivationCode = 'ACTIVATION_CODE',
+  ApiKey = 'API_KEY',
+  ARRAY = 'ARRAY',
+  CLOUD = 'CLOUD',
+  CONFIG = 'CONFIG',
+  CONNECT = 'CONNECT',
+  ConnectRemoteAccess = 'CONNECT__REMOTE_ACCESS',
+  CUSTOMIZATIONS = 'CUSTOMIZATIONS',
+  DASHBOARD = 'DASHBOARD',
+  DISK = 'DISK',
+  DISPLAY = 'DISPLAY',
+  DOCKER = 'DOCKER',
+  FLASH = 'FLASH',
+  INFO = 'INFO',
+  LOGS = 'LOGS',
+  ME = 'ME',
+  NETWORK = 'NETWORK',
+  NOTIFICATIONS = 'NOTIFICATIONS',
+  ONLINE = 'ONLINE',
+  OS = 'OS',
+  OWNER = 'OWNER',
+  PERMISSION = 'PERMISSION',
+  REGISTRATION = 'REGISTRATION',
+  SERVERS = 'SERVERS',
+  SERVICES = 'SERVICES',
+  SHARE = 'SHARE',
+  VARS = 'VARS',
+  VMS = 'VMS',
+  WELCOME = 'WELCOME',
+}
+
+export enum arrayState {
+  STARTED = 'STARTED',
+  STOPPED = 'STOPPED',
+  NewArray = 'NEW_ARRAY',
+  ReconDisk = 'RECON_DISK',
+  DisableDisk = 'DISABLE_DISK',
+  SwapDsbl = 'SWAP_DSBL',
+  InvalidExpansion = 'INVALID_EXPANSION',
+  ParityNotBiggest = 'PARITY_NOT_BIGGEST',
+  TooManyMissingDisks = 'TOO_MANY_MISSING_DISKS',
+  NewDiskTooSmall = 'NEW_DISK_TOO_SMALL',
+  NoDataDisks = 'NO_DATA_DISKS',
+}
+
+export enum Role {
+  ADMIN = 'ADMIN',
+  CONNECT = 'CONNECT',
+  GUEST = 'GUEST',
+  VIEWER = 'VIEWER',
+}
+
+export enum diskInterfaceType {
+  SAS = 'SAS',
+  SATA = 'SATA',
+  USB = 'USB',
+  PCIE = 'PCIE',
+  UNKNOWN = 'UNKNOWN',
+}
+
+export enum diskSmartStatus {
+  OK = 'OK',
+  UNKNOWN = 'UNKNOWN',
+}
+
+export enum themeName {
+  Azure = 'azure',
+  Black = 'black',
+  Gray = 'gray',
+  White = 'white',
+}
+
+export enum wanForwardType {
+  UPNP = 'UPNP',
+  STATIC = 'STATIC',
+}
+
+export enum notificationImportance {
+  ALERT = 'ALERT',
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+}
+
+export enum uPSKillPower {
+  YES = 'YES',
+  NO = 'NO',
+}
+
+export enum urlType {
+  LAN = 'LAN',
+  WIREGUARD = 'WIREGUARD',
+  WAN = 'WAN',
+  MDNS = 'MDNS',
+  OTHER = 'OTHER',
+  DEFAULT = 'DEFAULT',
+}
+
+export enum containerPortType {
+  TCP = 'TCP',
+  UDP = 'UDP',
 }
 
 export enum arrayDiskStatus {
@@ -187,70 +278,40 @@ export enum arrayDiskStatus {
   DiskNew = 'DISK_NEW',
 }
 
-export enum miniGraphStatus {
-  PreInit = 'PRE_INIT',
-  Connecting = 'CONNECTING',
-  Connected = 'CONNECTED',
-  PingFailure = 'PING_FAILURE',
-  ErrorRetrying = 'ERROR_RETRYING',
+export enum wanAccessType {
+  DYNAMIC = 'DYNAMIC',
+  ALWAYS = 'ALWAYS',
+  DISABLED = 'DISABLED',
 }
 
-export enum wanForwardType {
-  Upnp = 'UPNP',
-  Static = 'STATIC',
+export enum dynamicRemoteAccessType {
+  STATIC = 'STATIC',
+  UPNP = 'UPNP',
+  DISABLED = 'DISABLED',
 }
 
-export enum uPSKillPower {
-  Yes = 'YES',
-  No = 'NO',
+export enum uPSServiceState {
+  ENABLE = 'ENABLE',
+  DISABLE = 'DISABLE',
 }
 
-export enum vmStAte {
-  Nostate = 'NOSTATE',
-  Running = 'RUNNING',
-  Idle = 'IDLE',
-  Paused = 'PAUSED',
-  Shutdown = 'SHUTDOWN',
-  Shutoff = 'SHUTOFF',
-  Crashed = 'CRASHED',
-  Pmsuspended = 'PMSUSPENDED',
+export enum Typekind {
+  SCALAR = 'SCALAR',
+  OBJECT = 'OBJECT',
+  INTERFACE = 'INTERFACE',
+  UNION = 'UNION',
+  ENUM = 'ENUM',
+  InputObject = 'INPUT_OBJECT',
+  LIST = 'LIST',
+  NonNull = 'NON_NULL',
 }
 
-export enum registrationStAte {
-  Trial = 'TRIAL',
-  Basic = 'BASIC',
-  Plus = 'PLUS',
-  Pro = 'PRO',
-  Starter = 'STARTER',
-  Unleashed = 'UNLEASHED',
-  Lifetime = 'LIFETIME',
-  Eexpired = 'EEXPIRED',
-  Eguid = 'EGUID',
-  Eguid1 = 'EGUID1',
-  Etrial = 'ETRIAL',
-  Enokeyfile = 'ENOKEYFILE',
-  Enokeyfile1 = 'ENOKEYFILE1',
-  Enokeyfile2 = 'ENOKEYFILE2',
-  Enoflash = 'ENOFLASH',
-  Enoflash1 = 'ENOFLASH1',
-  Enoflash2 = 'ENOFLASH2',
-  Enoflash3 = 'ENOFLASH3',
-  Enoflash4 = 'ENOFLASH4',
-  Enoflash5 = 'ENOFLASH5',
-  Enoflash6 = 'ENOFLASH6',
-  Enoflash7 = 'ENOFLASH7',
-  Eblacklisted = 'EBLACKLISTED',
-  Eblacklisted1 = 'EBLACKLISTED1',
-  Eblacklisted2 = 'EBLACKLISTED2',
-  Enoconn = 'ENOCONN',
+export enum containerState {
+  RUNNING = 'RUNNING',
+  EXITED = 'EXITED',
 }
 
-export enum containerStAte {
-  Running = 'RUNNING',
-  Exited = 'EXITED',
-}
-
-export enum authActiOn {
+export enum authAction {
   CreateAny = 'CREATE_ANY',
   CreateOwn = 'CREATE_OWN',
   ReadAny = 'READ_ANY',
@@ -261,88 +322,27 @@ export enum authActiOn {
   DeleteOwn = 'DELETE_OWN',
 }
 
-export enum updAteStatus {
-  UpToDate = 'UP_TO_DATE',
-  UpdateAvailable = 'UPDATE_AVAILABLE',
-  RebuildReady = 'REBUILD_READY',
-  Unknown = 'UNKNOWN',
+export enum arrayDiskType {
+  DATA = 'DATA',
+  PARITY = 'PARITY',
+  FLASH = 'FLASH',
+  CACHE = 'CACHE',
 }
 
-export enum Temperature {
-  Celsius = 'CELSIUS',
-  Fahrenheit = 'FAHRENHEIT',
+export enum authorizationOperator {
+  EQUALS = 'EQUALS',
+  CONTAINS = 'CONTAINS',
+  EndsWith = 'ENDS_WITH',
+  StartsWith = 'STARTS_WITH',
 }
 
-export enum diskInterfaceType {
-  Sas = 'SAS',
-  Sata = 'SATA',
-  Usb = 'USB',
-  Pcie = 'PCIE',
-  Unknown = 'UNKNOWN',
-}
-
-export enum containerPortType {
-  Tcp = 'TCP',
-  Udp = 'UDP',
-}
-
-export enum authorizationRuleMode {
-  Or = 'OR',
-  And = 'AND',
-}
-
-export enum wanAccessType {
-  Dynamic = 'DYNAMIC',
-  Always = 'ALWAYS',
-  Disabled = 'DISABLED',
-}
-
-export enum Resource {
-  ActivationCode = 'ACTIVATION_CODE',
-  ApiKey = 'API_KEY',
-  Array = 'ARRAY',
-  Cloud = 'CLOUD',
-  Config = 'CONFIG',
-  Connect = 'CONNECT',
-  ConnectRemoteAccess = 'CONNECT__REMOTE_ACCESS',
-  Customizations = 'CUSTOMIZATIONS',
-  Dashboard = 'DASHBOARD',
-  Disk = 'DISK',
-  Display = 'DISPLAY',
-  Docker = 'DOCKER',
-  Flash = 'FLASH',
-  Info = 'INFO',
-  Logs = 'LOGS',
-  Me = 'ME',
-  Network = 'NETWORK',
-  Notifications = 'NOTIFICATIONS',
-  Online = 'ONLINE',
-  Os = 'OS',
-  Owner = 'OWNER',
-  Permission = 'PERMISSION',
-  Registration = 'REGISTRATION',
-  Servers = 'SERVERS',
-  Services = 'SERVICES',
-  Share = 'SHARE',
-  Vars = 'VARS',
-  Vms = 'VMS',
-  Welcome = 'WELCOME',
-}
-
-export enum registrationType {
-  Basic = 'BASIC',
-  Plus = 'PLUS',
-  Pro = 'PRO',
-  Starter = 'STARTER',
-  Unleashed = 'UNLEASHED',
-  Lifetime = 'LIFETIME',
-  Invalid = 'INVALID',
-  Trial = 'TRIAL',
-}
-
-export enum serverStatus {
-  Online = 'ONLINE',
-  Offline = 'OFFLINE',
-  NeverConnected = 'NEVER_CONNECTED',
+export enum uPSType {
+  USB = 'USB',
+  APCSMART = 'APCSMART',
+  NET = 'NET',
+  SNMP = 'SNMP',
+  DUMB = 'DUMB',
+  PCNET = 'PCNET',
+  MODBUS = 'MODBUS',
 }
 

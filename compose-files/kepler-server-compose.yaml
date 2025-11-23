@@ -1,6 +1,10 @@
 services:
   kepler:
     container_name: ${KEPLER_CONTAINER_NAME:-kepler}
+    # Build from Dockerfile by default, or use KEPLER_DOCKER_IMAGE if set
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: ${KEPLER_DOCKER_IMAGE:-kepler:latest}
     restart: always
     ports:

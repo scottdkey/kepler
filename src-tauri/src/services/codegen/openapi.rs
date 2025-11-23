@@ -1,6 +1,6 @@
 // OpenAPI/Swagger code generation module
+use crate::utils::logger::{print_info, print_success, print_warning, progress_msg};
 use anyhow::{Context, Result};
-use colored::*;
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
@@ -8,7 +8,7 @@ use std::process::Command;
 pub struct OpenApiGenerator;
 
 impl OpenApiGenerator {
-    /// Generate Rust client from OpenAPI/Swagger spec
+    /// Generate Rust client from OpenAPI/Swagger spec (legacy Java-based generator)
     ///
     /// # Arguments
     /// * `spec_url` - URL to the OpenAPI/Swagger spec (JSON or YAML)
@@ -19,10 +19,10 @@ impl OpenApiGenerator {
         output_dir: &PathBuf,
         package_name: &str,
     ) -> Result<()> {
-        println!(
-            "{}",
-            format!("Generating Rust client from OpenAPI spec: {}", spec_url).cyan()
-        );
+        progress_msg(&format!(
+            "Generating Rust client from OpenAPI spec: {}",
+            spec_url
+        ));
 
         // Check if openapi-generator is installed
         let generator_available = Command::new("openapi-generator-cli")
@@ -31,10 +31,7 @@ impl OpenApiGenerator {
             .is_ok();
 
         if !generator_available {
-            println!(
-                "{}",
-                "⚠ openapi-generator-cli not found. Installing...".yellow()
-            );
+            print_warning("openapi-generator-cli not found. Installing...");
             Self::install_generator()?;
         }
 
@@ -42,8 +39,13 @@ impl OpenApiGenerator {
         fs::create_dir_all(output_dir).context("Failed to create output directory")?;
 
         // Generate Rust client using openapi-generator
-        println!("{}", "  Generating Rust client...".yellow());
-        let output = Command::new("openapi-generator-cli")
+        // Note: Don't use print_info here as it may conflict with spinners
+        progress_msg(
+            "Running openapi-generator-cli (this may take several minutes for large specs)...",
+        );
+
+        // Spawn the process
+        let child = Command::new("openapi-generator-cli")
             .arg("generate")
             .arg("-i")
             .arg(spec_url)
@@ -55,20 +57,34 @@ impl OpenApiGenerator {
             .arg(package_name)
             .arg("--library")
             .arg("reqwest")
+            .arg("--skip-validate-spec")
             .arg("--additional-properties")
             .arg("supportAsync=true,useSingleRequestParameter=true")
-            .output()
-            .context("Failed to run openapi-generator-cli")?;
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .context("Failed to spawn openapi-generator-cli")?;
+
+        // Wait for the process (blocking, no timeout for now)
+        let output = child
+            .wait_with_output()
+            .context("Failed to wait for openapi-generator-cli")?;
 
         if !output.status.success() {
+            let stdout = String::from_utf8_lossy(&output.stdout);
             let stderr = String::from_utf8_lossy(&output.stderr);
-            anyhow::bail!("OpenAPI generator failed: {}", stderr);
+            anyhow::bail!(
+                "OpenAPI generator failed with status {}:\nstdout: {}\nstderr: {}",
+                output.status,
+                stdout,
+                stderr
+            );
         }
 
-        println!(
-            "{}",
-            format!("✓ Generated Rust client at {}", output_dir.display()).green()
-        );
+        print_success(&format!(
+            "Generated Rust client at {}",
+            output_dir.display()
+        ));
         Ok(())
     }
 
@@ -82,16 +98,22 @@ impl OpenApiGenerator {
             anyhow::bail!("OpenAPI spec file not found: {}", spec_path.display());
         }
 
-        let spec_url = format!("file://{}", spec_path.canonicalize()?.display());
-        Self::generate_from_url(&spec_url, output_dir, package_name)
+        // Canonicalize the path to get an absolute path
+        let canonical_path = spec_path
+            .canonicalize()
+            .with_context(|| format!("Failed to canonicalize path: {}", spec_path.display()))?;
+
+        // Try using the path directly first (openapi-generator-cli accepts local file paths)
+        // If that doesn't work, fall back to file:// URL format
+        let path_str = canonical_path.to_string_lossy();
+
+        // Use the absolute path directly - openapi-generator-cli should handle it
+        Self::generate_from_url(&path_str, output_dir, package_name)
     }
 
     /// Install openapi-generator-cli (using npm)
     fn install_generator() -> Result<()> {
-        println!(
-            "{}",
-            "  Installing openapi-generator-cli via npm...".yellow()
-        );
+        print_info("Installing openapi-generator-cli via npm...");
 
         let output = Command::new("npm")
             .arg("install")
@@ -105,7 +127,7 @@ impl OpenApiGenerator {
             anyhow::bail!("Failed to install openapi-generator-cli: {}", stderr);
         }
 
-        println!("{}", "✓ openapi-generator-cli installed".green());
+        print_success("openapi-generator-cli installed");
         Ok(())
     }
 }

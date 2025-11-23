@@ -1,4 +1,8 @@
 // Generic Docker Compose YAML preparation utilities
+use super::helpers::{
+    create_bridge_network_mapping, ensure_external_network, get_or_create_networks_section,
+    get_or_create_services_section,
+};
 use anyhow::Result;
 use colored::*;
 use serde_yaml::Value;
@@ -43,8 +47,8 @@ pub fn prepare_unraid_compose_yaml(
     // 3. Keep standard ports (80, 443) - no filtering
 
     // Update networks section - remove specified networks, ensure br0 exists
-    let networks = compose.get_mut("networks");
-    if let Some(networks_map) = networks.and_then(|n| n.as_mapping_mut()) {
+    let networks_map = get_or_create_networks_section(compose);
+
         // Remove specified networks
         if let Some(nets_to_remove) = remove_networks {
             for net_name in nets_to_remove {
@@ -53,37 +57,14 @@ pub fn prepare_unraid_compose_yaml(
         }
 
         // Ensure br0 is marked as external
-        if let Some(br0_config) = networks_map.get_mut("br0") {
-            if let Some(br0_map) = br0_config.as_mapping_mut() {
-                br0_map.insert(
-                    Value::String("name".to_string()),
-                    Value::String("br0".to_string()),
-                );
-                br0_map.insert(Value::String("external".to_string()), Value::Bool(true));
-            }
-        } else {
-            // br0 doesn't exist in networks section, add it
-            let mut br0_map = serde_yaml::Mapping::new();
-            br0_map.insert(
-                Value::String("name".to_string()),
-                Value::String("br0".to_string()),
-            );
-            br0_map.insert(Value::String("external".to_string()), Value::Bool(true));
-            networks_map.insert(Value::String("br0".to_string()), Value::Mapping(br0_map));
-        }
+    ensure_external_network(networks_map, "br0");
 
         // Add bridge network if specified (for host.docker.internal access)
         if let Some(bridge_name) = bridge_network {
             if networks_map.get(bridge_name).is_none() {
-                let mut bridge_map = serde_yaml::Mapping::new();
-                bridge_map.insert(
-                    Value::String("driver".to_string()),
-                    Value::String("bridge".to_string()),
-                );
-                // Preserve any existing IPAM configuration from the compose file
                 networks_map.insert(
                     Value::String(bridge_name.to_string()),
-                    Value::Mapping(bridge_map),
+                create_bridge_network_mapping(),
                 );
             } else {
                 // Bridge network exists - ensure it has driver set if missing
@@ -95,42 +76,11 @@ pub fn prepare_unraid_compose_yaml(
                         );
                     }
                 }
-            }
-        }
-    } else {
-        // Networks section doesn't exist, create it with br0
-        let mut networks_map = serde_yaml::Mapping::new();
-        let mut br0_map = serde_yaml::Mapping::new();
-        br0_map.insert(
-            Value::String("name".to_string()),
-            Value::String("br0".to_string()),
-        );
-        br0_map.insert(Value::String("external".to_string()), Value::Bool(true));
-        networks_map.insert(Value::String("br0".to_string()), Value::Mapping(br0_map));
-
-        // Add bridge network if specified
-        if let Some(bridge_name) = bridge_network {
-            let mut bridge_map = serde_yaml::Mapping::new();
-            bridge_map.insert(
-                Value::String("driver".to_string()),
-                Value::String("bridge".to_string()),
-            );
-            networks_map.insert(
-                Value::String(bridge_name.to_string()),
-                Value::Mapping(bridge_map),
-            );
-        }
-
-        if let Some(compose_map) = compose.as_mapping_mut() {
-            compose_map.insert(
-                Value::String("networks".to_string()),
-                Value::Mapping(networks_map),
-            );
         }
     }
 
     // Update services to ensure br0 network with correct IP
-    if let Some(services) = compose.get_mut("services").and_then(|s| s.as_mapping_mut()) {
+    if let Some(services) = get_or_create_services_section(compose) {
         for (_service_name, service_config) in services {
             if let Some(service_map) = service_config.as_mapping_mut() {
                 // Update networks - ensure br0 has the correct IP, remove specified networks
@@ -210,35 +160,12 @@ pub fn prepare_non_unraid_compose_yaml(compose: &mut Value, custom_network: &str
     // 3. Remove br0 from all services, keep custom_network
 
     // Update networks section - remove br0, ensure custom_network exists
-    if let Some(networks) = compose.get_mut("networks").and_then(|n| n.as_mapping_mut()) {
+    let networks = get_or_create_networks_section(compose);
         networks.remove("br0");
-
-        // Ensure custom_network is marked as external
-        if let Some(custom_net_config) = networks.get_mut(custom_network) {
-            if let Some(custom_net_map) = custom_net_config.as_mapping_mut() {
-                custom_net_map.insert(
-                    Value::String("name".to_string()),
-                    Value::String(custom_network.to_string()),
-                );
-                custom_net_map.insert(Value::String("external".to_string()), Value::Bool(true));
-            }
-        } else {
-            // Add custom_network if it doesn't exist
-            let mut custom_net_map = serde_yaml::Mapping::new();
-            custom_net_map.insert(
-                Value::String("name".to_string()),
-                Value::String(custom_network.to_string()),
-            );
-            custom_net_map.insert(Value::String("external".to_string()), Value::Bool(true));
-            networks.insert(
-                Value::String(custom_network.to_string()),
-                Value::Mapping(custom_net_map),
-            );
-        }
-    }
+    ensure_external_network(networks, custom_network);
 
     // Update services to remove br0 network, keep custom_network
-    if let Some(services) = compose.get_mut("services").and_then(|s| s.as_mapping_mut()) {
+    if let Some(services) = get_or_create_services_section(compose) {
         for (_service_name, service_config) in services {
             if let Some(service_map) = service_config.as_mapping_mut() {
                 // Update networks - remove br0, handle custom_network

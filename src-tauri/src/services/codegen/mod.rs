@@ -2,7 +2,9 @@
 pub mod graphql_rust;
 pub mod naming;
 pub mod openapi;
+pub mod openapi_rust;
 pub mod rust;
+pub mod tauri;
 pub mod types;
 pub mod typescript;
 
@@ -51,8 +53,8 @@ impl CodegenService {
         );
         println!();
 
-        // Generate the TypeScript types, enums, functions, Rust code, and Tauri commands
-        let (types_code, enums_code, functions_code, rust_code, tauri_commands_code) =
+        // Generate the TypeScript types, enums, functions, and Rust code
+        let (types_code, enums_code, functions_code, rust_code) =
             Self::generate_code(&schema, &schema_json)?;
 
         // Determine output directories
@@ -81,7 +83,6 @@ impl CodegenService {
 
         // Rust files
         let rust_path = rust_gen_dir.join("generated.rs");
-        let tauri_commands_path = rust_gen_dir.join("tauri_commands.rs");
 
         // Create the gen directories
         fs::create_dir_all(&ts_gen_dir).context("Failed to create TypeScript gen directory")?;
@@ -139,28 +140,6 @@ impl CodegenService {
             format!("✓ Generated Rust code at {}", rust_path.display()).green()
         );
 
-        // Write Tauri commands
-        println!(
-            "{}",
-            format!(
-                "Writing Tauri commands to {}...",
-                tauri_commands_path.display()
-            )
-            .yellow()
-        );
-        fs::write(&tauri_commands_path, tauri_commands_code).context(format!(
-            "Failed to write Tauri commands to {}",
-            tauri_commands_path.display()
-        ))?;
-        println!(
-            "{}",
-            format!(
-                "✓ Generated Tauri commands at {}",
-                tauri_commands_path.display()
-            )
-            .green()
-        );
-
         println!();
         println!("{}", "✓ Generation complete!".green());
         println!(
@@ -173,23 +152,17 @@ impl CodegenService {
     }
 
     /// Generate code for TypeScript and Rust
-    /// Returns (types_code, enums_code, functions_code, rust_code, tauri_commands_code)
+    /// Returns (types_code, enums_code, functions_code, rust_code)
     pub fn generate_code(
         schema: &GraphQLSchema,
         introspection: &Value,
-    ) -> Result<(String, String, String, String, String)> {
+    ) -> Result<(String, String, String, String)> {
         let types_map = types::extract_all_types(introspection)?;
 
         let (types_code, enums_code, functions_code) =
             typescript::generate_typescript_code(schema, &types_map)?;
-        let (rust_code, tauri_commands_code) = rust::generate_rust_code(schema, &types_map)?;
+        let rust_code = rust::generate_rust_code(schema, &types_map)?;
 
-        Ok((
-            types_code,
-            enums_code,
-            functions_code,
-            rust_code,
-            tauri_commands_code,
-        ))
+        Ok((types_code, enums_code, functions_code, rust_code))
     }
 }

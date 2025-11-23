@@ -3,403 +3,603 @@
 
 import { invoke } from '@tauri-apps/api/core';
 import * as Enums from './enums';
-import type * as Types from './types';
+/// <reference types="./types" />
 
 // ===== Typed Client =====
 
 export class UnraidClient {
   constructor(private serverName: string) {}
 
-  private async invoke<T>(queryName: string, variables?: any): Promise<T> {
-    return invoke<T>('execute_unraid_query', {
-      serverName: this.serverName,
-      queryName,
-      variables,
-    });
-  }
-
   // ===== Queries =====
 
-  async owner(): Promise<Owner> {
-    const response = await this.invoke<Types.OwnerQueryResponse>('owner', undefined);
-    return response.data;
-  }
-
-  async servers(): Promise<[Server!]> {
-    const response = await this.invoke<Types.ServersQueryResponse>('servers', undefined);
-    return response.data;
-  }
-
-  async parity_his_tory(): Promise<[ParityCheck!]> {
-    const response = await this.invoke<Types.ParityhistoryQueryResponse>('parityHistory', undefined);
-    return response.data;
-  }
-
-  async array_query(): Promise<unraidArray> {
-    const response = await this.invoke<Types.ArrayQueryResponse>('array', undefined);
-    return response.data;
-  }
-
-  async vars(): Promise<Vars> {
-    const response = await this.invoke<Types.VarsQueryResponse>('vars', undefined);
-    return response.data;
-  }
-
-  async config(): Promise<Config> {
-    const response = await this.invoke<Types.ConfigQueryResponse>('config', undefined);
-    return response.data;
-  }
-
-  async public_theme(): Promise<Theme> {
-    const response = await this.invoke<Types.PublicthemeQueryResponse>('publicTheme', undefined);
-    return response.data;
-  }
-
-  async log_files(): Promise<[LogFile!]> {
-    const response = await this.invoke<Types.LogfilesQueryResponse>('logFiles', undefined);
-    return response.data;
-  }
-
-  async metrics(): Promise<Metrics> {
-    const response = await this.invoke<Types.MetricsQueryResponse>('metrics', undefined);
-    return response.data;
-  }
-
-  async server(): Promise<Server> {
-    const response = await this.invoke<Types.ServerQueryResponse>('server', undefined);
+  async apiKeys(): Promise<apiKey[]> {
+    const response = await invoke<apiKeysQueryResponse>('unraid_api_keys', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
   async notifications(): Promise<Notifications> {
-    const response = await this.invoke<Types.NotificationsQueryResponse>('notifications', undefined);
+    const response = await invoke<notificationsQueryResponse>('unraid_notifications', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async services(): Promise<[Service!]> {
-    const response = await this.invoke<Types.ServicesQueryResponse>('services', undefined);
+  async config(): Promise<Config> {
+    const response = await invoke<configQueryResponse>('unraid_config', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async shares(): Promise<[Share!]> {
-    const response = await this.invoke<Types.SharesQueryResponse>('shares', undefined);
+  async apiKeyPossiblePermissions(): Promise<Permission[]> {
+    const response = await invoke<apiKeyPossiblePermissionsQueryResponse>('unraid_api_key_possible_permissions', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async customization(): Promise<Customization> {
-    const response = await this.invoke<Types.CustomizationQueryResponse>('customization', undefined);
+  async server(): Promise<Server> {
+    const response = await invoke<serverQueryResponse>('unraid_server', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async onl_ine(): Promise<boolean> {
-    const response = await this.invoke<Types.OnlineQueryResponse>('online', undefined);
+  async publicPartnerInfo(): Promise<publicPartnerInfo> {
+    const response = await invoke<publicPartnerInfoQueryResponse>('unraid_public_partner_info', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async public_partner_info(): Promise<publicPartnerInfo> {
-    const response = await this.invoke<Types.PublicpartnerinfoQueryResponse>('publicPartnerInfo', undefined);
+  async vars(): Promise<Vars> {
+    const response = await invoke<varsQueryResponse>('unraid_vars', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async api_key_possible_permissions(): Promise<[Permission!]> {
-    const response = await this.invoke<Types.ApikeypossiblepermissionsQueryResponse>('apiKeyPossiblePermissions', undefined);
+  async logFile(input: logFileInput): Promise<logFileContent> {
+    const response = await invoke<logFileQueryResponse>('unraid_log_file', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async get_available_auth_acti_ons(): Promise<[AuthAction!]> {
-    const response = await this.invoke<Types.GetavailableauthactionsQueryResponse>('getAvailableAuthActions', undefined);
+  async rcloneQuery(): Promise<rCloneBackupSettings> {
+    const response = await invoke<rcloneQueryResponse>('unraid_rclone_query', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async disk(input: Types.DiskInput): Promise<Disk> {
-    const response = await this.invoke<Types.DiskQueryResponse>('disk', input);
+  async plugins(): Promise<Plugin[]> {
+    const response = await invoke<pluginsQueryResponse>('unraid_plugins', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async rcl_one_query(): Promise<rClOneBackupSettings> {
-    const response = await this.invoke<Types.RcloneQueryResponse>('rclone', undefined);
+  async owner(): Promise<Owner> {
+    const response = await invoke<ownerQueryResponse>('unraid_owner', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async me(): Promise<userAccount> {
-    const response = await this.invoke<Types.MeQueryResponse>('me', undefined);
-    return response.data;
-  }
-
-  async disks(): Promise<[Disk!]> {
-    const response = await this.invoke<Types.DisksQueryResponse>('disks', undefined);
+  async apiKeyPossibleRoles(): Promise<Enums.Role[]> {
+    const response = await invoke<apiKeyPossibleRolesQueryResponse>('unraid_api_key_possible_roles', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
   async info(): Promise<Info> {
-    const response = await this.invoke<Types.InfoQueryResponse>('info', undefined);
+    const response = await invoke<infoQueryResponse>('unraid_info', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async public_oidc_providers(): Promise<[PublicOidcProvider!]> {
-    const response = await this.invoke<Types.PublicoidcprovidersQueryResponse>('publicOidcProviders', undefined);
+  async oidcProviders(): Promise<oidcProvider[]> {
+    const response = await invoke<oidcProvidersQueryResponse>('unraid_oidc_providers', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async log_file(input: Types.LogfileInput): Promise<logFileCOntent> {
-    const response = await this.invoke<Types.LogfileQueryResponse>('logFile', input);
+  async oidcProvider(input: oidcProviderInput): Promise<oidcProvider> {
+    const response = await invoke<oidcProviderQueryResponse>('unraid_oidc_provider', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async oidc_provider(input: Types.OidcproviderInput): Promise<oidcProvider> {
-    const response = await this.invoke<Types.OidcproviderQueryResponse>('oidcProvider', input);
-    return response.data;
-  }
-
-  async ups_device_by_id(input: Types.UpsdevicebyidInput): Promise<uPSDevice> {
-    const response = await this.invoke<Types.UpsdevicebyidQueryResponse>('upsDeviceById', input);
-    return response.data;
-  }
-
-  async plug_ins(): Promise<[Plugin!]> {
-    const response = await this.invoke<Types.PluginsQueryResponse>('plugins', undefined);
-    return response.data;
-  }
-
-  async c_onnect(): Promise<Connect> {
-    const response = await this.invoke<Types.ConnectQueryResponse>('connect', undefined);
-    return response.data;
-  }
-
-  async get_permissions_for_roles(input: Types.GetpermissionsforrolesInput): Promise<[Permission!]> {
-    const response = await this.invoke<Types.GetpermissionsforrolesQueryResponse>('getPermissionsForRoles', input);
-    return response.data;
-  }
-
-  async vms(): Promise<Vms> {
-    const response = await this.invoke<Types.VmsQueryResponse>('vms', undefined);
-    return response.data;
-  }
-
-  async oidc_providers(): Promise<[OidcProvider!]> {
-    const response = await this.invoke<Types.OidcprovidersQueryResponse>('oidcProviders', undefined);
+  async oidcConfiguration(): Promise<oidcConfiguration> {
+    const response = await invoke<oidcConfigurationQueryResponse>('unraid_oidc_configuration', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
   async registration(): Promise<Registration> {
-    const response = await this.invoke<Types.RegistrationQueryResponse>('registration', undefined);
+    const response = await invoke<registrationQueryResponse>('unraid_registration', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async settings(): Promise<Settings> {
-    const response = await this.invoke<Types.SettingsQueryResponse>('settings', undefined);
+  async parityHistory(): Promise<parityCheck[]> {
+    const response = await invoke<parityHistoryQueryResponse>('unraid_parity_history', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async preview_effective_permissions(input: Types.PrevieweffectivepermissionsInput): Promise<[Permission!]> {
-    const response = await this.invoke<Types.PrevieweffectivepermissionsQueryResponse>('previewEffectivePermissions', input);
+  async upsDevices(): Promise<uPSDevice[]> {
+    const response = await invoke<upsDevicesQueryResponse>('unraid_ups_devices', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async docker_query(): Promise<Docker> {
-    const response = await this.invoke<Types.DockerQueryResponse>('docker', undefined);
+  async validateOidcSession(input: validateOidcSessionInput): Promise<oidcSessionValidation> {
+    const response = await invoke<validateOidcSessionQueryResponse>('unraid_validate_oidc_session', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async remote_access(): Promise<remoteAccess> {
-    const response = await this.invoke<Types.RemoteaccessQueryResponse>('remoteAccess', undefined);
+  async disks(): Promise<Disk[]> {
+    const response = await invoke<disksQueryResponse>('unraid_disks', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async flash(): Promise<Flash> {
-    const response = await this.invoke<Types.FlashQueryResponse>('flash', undefined);
+  async servers(): Promise<Server[]> {
+    const response = await invoke<serversQueryResponse>('unraid_servers', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async api_key_possible_roles(): Promise<[Role!]> {
-    const response = await this.invoke<Types.ApikeypossiblerolesQueryResponse>('apiKeyPossibleRoles', undefined);
+  async apiKeyQuery(input: apiKeyInput): Promise<apiKey> {
+    const response = await invoke<apiKeyQueryResponse>('unraid_api_key_query', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async ups_devices(): Promise<[UPSDevice!]> {
-    const response = await this.invoke<Types.UpsdevicesQueryResponse>('upsDevices', undefined);
+  async me(): Promise<userAccount> {
+    const response = await invoke<meQueryResponse>('unraid_me', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async api_keys(): Promise<[ApiKey!]> {
-    const response = await this.invoke<Types.ApikeysQueryResponse>('apiKeys', undefined);
+  async isSSOEnabled(): Promise<boolean> {
+    const response = await invoke<isSSOEnabledQueryResponse>('unraid_is_s_s_o_enabled', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async api_key_query(input: Types.ApikeyInput): Promise<apiKey> {
-    const response = await this.invoke<Types.ApikeyQueryResponse>('apiKey', input);
+  async getPermissionsForRoles(input: getPermissionsForRolesInput): Promise<Permission[]> {
+    const response = await invoke<getPermissionsForRolesQueryResponse>('unraid_get_permissions_for_roles', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async get_api_key_cre_ati_on_form_schema(): Promise<apiKeyFormSettings> {
-    const response = await this.invoke<Types.GetapikeycreationformschemaQueryResponse>('getApiKeyCreationFormSchema', undefined);
+  async publicOidcProviders(): Promise<publicOidcProvider[]> {
+    const response = await invoke<publicOidcProvidersQueryResponse>('unraid_public_oidc_providers', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async is_initial_setup(): Promise<boolean> {
-    const response = await this.invoke<Types.IsinitialsetupQueryResponse>('isInitialSetup', undefined);
+  async getApiKeyCreationFormSchema(): Promise<apiKeyFormSettings> {
+    const response = await invoke<getApiKeyCreationFormSchemaQueryResponse>('unraid_get_api_key_creation_form_schema', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async network(): Promise<Network> {
-    const response = await this.invoke<Types.NetworkQueryResponse>('network', undefined);
+  async upsDeviceById(input: upsDeviceByIdInput): Promise<uPSDevice> {
+    const response = await invoke<upsDeviceByIdQueryResponse>('unraid_ups_device_by_id', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async valid_ate_oidc_session(input: Types.ValidateoidcsessionInput): Promise<oidcSessionValidation> {
-    const response = await this.invoke<Types.ValidateoidcsessionQueryResponse>('validateOidcSession', input);
+  async customization(): Promise<Customization> {
+    const response = await invoke<customizationQueryResponse>('unraid_customization', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async ups_configuration(): Promise<uPSConfiguration> {
-    const response = await this.invoke<Types.UpsconfigurationQueryResponse>('upsConfiguration', undefined);
+  async disk(input: diskInput): Promise<Disk> {
+    const response = await invoke<diskQueryResponse>('unraid_disk', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
   async cloud(): Promise<Cloud> {
-    const response = await this.invoke<Types.CloudQueryResponse>('cloud', undefined);
+    const response = await invoke<cloudQueryResponse>('unraid_cloud', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async oidc_configuration(): Promise<oidcConfiguration> {
-    const response = await this.invoke<Types.OidcconfigurationQueryResponse>('oidcConfiguration', undefined);
+  async shares(): Promise<Share[]> {
+    const response = await invoke<sharesQueryResponse>('unraid_shares', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async is_s_s_o_enabled(): Promise<boolean> {
-    const response = await this.invoke<Types.IsssoenabledQueryResponse>('isSSOEnabled', undefined);
+  async online(): Promise<boolean> {
+    const response = await invoke<onlineQueryResponse>('unraid_online', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async vms(): Promise<Vms> {
+    const response = await invoke<vmsQueryResponse>('unraid_vms', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async logFiles(): Promise<logFile[]> {
+    const response = await invoke<logFilesQueryResponse>('unraid_log_files', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async publicTheme(): Promise<Theme> {
+    const response = await invoke<publicThemeQueryResponse>('unraid_public_theme', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async isInitialSetup(): Promise<boolean> {
+    const response = await invoke<isInitialSetupQueryResponse>('unraid_is_initial_setup', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async connect(): Promise<Connect> {
+    const response = await invoke<connectQueryResponse>('unraid_connect', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async settings(): Promise<Settings> {
+    const response = await invoke<settingsQueryResponse>('unraid_settings', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async previewEffectivePermissions(input: previewEffectivePermissionsInput): Promise<Permission[]> {
+    const response = await invoke<previewEffectivePermissionsQueryResponse>('unraid_preview_effective_permissions', {
+      serverName: this.serverName,
+      input,
+    });
+    return response.data;
+  }
+
+  async getAvailableAuthActions(): Promise<Enums.authAction[]> {
+    const response = await invoke<getAvailableAuthActionsQueryResponse>('unraid_get_available_auth_actions', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async dockerQuery(): Promise<Docker> {
+    const response = await invoke<dockerQueryResponse>('unraid_docker_query', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async metrics(): Promise<Metrics> {
+    const response = await invoke<metricsQueryResponse>('unraid_metrics', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async remoteAccess(): Promise<remoteAccess> {
+    const response = await invoke<remoteAccessQueryResponse>('unraid_remote_access', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async network(): Promise<Network> {
+    const response = await invoke<networkQueryResponse>('unraid_network', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async arrayQuery(): Promise<unraidArray> {
+    const response = await invoke<arrayQueryResponse>('unraid_array_query', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async upsConfiguration(): Promise<uPSConfiguration> {
+    const response = await invoke<upsConfigurationQueryResponse>('unraid_ups_configuration', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async services(): Promise<Service[]> {
+    const response = await invoke<servicesQueryResponse>('unraid_services', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async flash(): Promise<Flash> {
+    const response = await invoke<flashQueryResponse>('unraid_flash', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
   // ===== Mutations =====
 
-  async rcl_one_mutation(): Promise<rClOneMutations> {
-    const response = await this.invoke<Types.RcloneMutationResponse>('rclone', undefined);
+  async arrayMutation(): Promise<arrayMutations> {
+    const response = await invoke<arrayMutationResponse>('unraid_array_mutation', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async initi_ate_flash_backup(input: Types.InitiateflashbackupInput): Promise<flashBackupStatus> {
-    const response = await this.invoke<Types.InitiateflashbackupMutationResponse>('initiateFlashBackup', input);
+  async archiveAll(input: archiveAllInput): Promise<notificationOverview> {
+    const response = await invoke<archiveAllMutationResponse>('unraid_archive_all', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async remove_plug_in(input: Types.RemovepluginInput): Promise<boolean> {
-    const response = await this.invoke<Types.RemovepluginMutationResponse>('removePlugin', input);
+  async archiveNotifications(input: archiveNotificationsInput): Promise<notificationOverview> {
+    const response = await invoke<archiveNotificationsMutationResponse>('unraid_archive_notifications', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async c_onnect_sign_in(input: Types.ConnectsigninInput): Promise<boolean> {
-    const response = await this.invoke<Types.ConnectsigninMutationResponse>('connectSignIn', input);
+  async unarchiveAll(input: unarchiveAllInput): Promise<notificationOverview> {
+    const response = await invoke<unarchiveAllMutationResponse>('unraid_unarchive_all', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async archive_all(input: Types.ArchiveallInput): Promise<notificationOverview> {
-    const response = await this.invoke<Types.ArchiveallMutationResponse>('archiveAll', input);
+  async recalculateOverview(): Promise<notificationOverview> {
+    const response = await invoke<recalculateOverviewMutationResponse>('unraid_recalculate_overview', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async archive_notifications(input: Types.ArchivenotificationsInput): Promise<notificationOverview> {
-    const response = await this.invoke<Types.ArchivenotificationsMutationResponse>('archiveNotifications', input);
+  async dockerMutation(): Promise<dockerMutations> {
+    const response = await invoke<dockerMutationResponse>('unraid_docker_mutation', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async unarchiveNotifications(input: unarchiveNotificationsInput): Promise<notificationOverview> {
+    const response = await invoke<unarchiveNotificationsMutationResponse>('unraid_unarchive_notifications', {
+      serverName: this.serverName,
+      input,
+    });
+    return response.data;
+  }
+
+  async rcloneMutation(): Promise<rCloneMutations> {
+    const response = await invoke<rcloneMutationResponse>('unraid_rclone_mutation', {
+      serverName: this.serverName,
+    });
+    return response.data;
+  }
+
+  async initiateFlashBackup(input: initiateFlashBackupInput): Promise<flashBackupStatus> {
+    const response = await invoke<initiateFlashBackupMutationResponse>('unraid_initiate_flash_backup', {
+      serverName: this.serverName,
+      input,
+    });
+    return response.data;
+  }
+
+  async createNotification(input: createNotificationInput): Promise<Notification> {
+    const response = await invoke<createNotificationMutationResponse>('unraid_create_notification', {
+      serverName: this.serverName,
+      input,
+    });
+    return response.data;
+  }
+
+  async unreadNotification(input: unreadNotificationInput): Promise<Notification> {
+    const response = await invoke<unreadNotificationMutationResponse>('unraid_unread_notification', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
   async vm(): Promise<vmMutations> {
-    const response = await this.invoke<Types.VmMutationResponse>('vm', undefined);
+    const response = await invoke<vmMutationResponse>('unraid_vm', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async parity_check(): Promise<parityCheckMutations> {
-    const response = await this.invoke<Types.ParitycheckMutationResponse>('parityCheck', undefined);
+  async deleteNotification(input: deleteNotificationInput): Promise<notificationOverview> {
+    const response = await invoke<deleteNotificationMutationResponse>('unraid_delete_notification', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async api_key_mutation(): Promise<apiKeyMutations> {
-    const response = await this.invoke<Types.ApikeyMutationResponse>('apiKey', undefined);
+  async updateSettings(input: updateSettingsInput): Promise<updateSettingsResponse> {
+    const response = await invoke<updateSettingsMutationResponse>('unraid_update_settings', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async setup_remote_access(input: Types.SetupremoteaccessInput): Promise<boolean> {
-    const response = await this.invoke<Types.SetupremoteaccessMutationResponse>('setupRemoteAccess', input);
+  async configureUps(input: configureUpsInput): Promise<boolean> {
+    const response = await invoke<configureUpsMutationResponse>('unraid_configure_ups', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async cre_ate_notification(input: Types.CreatenotificationInput): Promise<Notification> {
-    const response = await this.invoke<Types.CreatenotificationMutationResponse>('createNotification', input);
+  async connectSignOut(): Promise<boolean> {
+    const response = await invoke<connectSignOutMutationResponse>('unraid_connect_sign_out', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async upd_ate_api_settings(input: Types.UpdateapisettingsInput): Promise<cOnnectSettingsValues> {
-    const response = await this.invoke<Types.UpdateapisettingsMutationResponse>('updateApiSettings', input);
+  async connectSignIn(input: connectSignInInput): Promise<boolean> {
+    const response = await invoke<connectSignInMutationResponse>('unraid_connect_sign_in', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async archive_notification(input: Types.ArchivenotificationInput): Promise<Notification> {
-    const response = await this.invoke<Types.ArchivenotificationMutationResponse>('archiveNotification', input);
+  async archiveNotification(input: archiveNotificationInput): Promise<Notification> {
+    const response = await invoke<archiveNotificationMutationResponse>('unraid_archive_notification', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async configure_ups(input: Types.ConfigureupsInput): Promise<boolean> {
-    const response = await this.invoke<Types.ConfigureupsMutationResponse>('configureUps', input);
+  async parityCheck(): Promise<parityCheckMutations> {
+    const response = await invoke<parityCheckMutationResponse>('unraid_parity_check', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async add_plug_in(input: Types.AddpluginInput): Promise<boolean> {
-    const response = await this.invoke<Types.AddpluginMutationResponse>('addPlugin', input);
+  async removePlugin(input: removePluginInput): Promise<boolean> {
+    const response = await invoke<removePluginMutationResponse>('unraid_remove_plugin', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async enable_dynamic_remote_access(input: Types.EnabledynamicremoteaccessInput): Promise<boolean> {
-    const response = await this.invoke<Types.EnabledynamicremoteaccessMutationResponse>('enableDynamicRemoteAccess', input);
+  async addPlugin(input: addPluginInput): Promise<boolean> {
+    const response = await invoke<addPluginMutationResponse>('unraid_add_plugin', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async delete_notification(input: Types.DeletenotificationInput): Promise<notificationOverview> {
-    const response = await this.invoke<Types.DeletenotificationMutationResponse>('deleteNotification', input);
+  async updateApiSettings(input: updateApiSettingsInput): Promise<connectSettingsValues> {
+    const response = await invoke<updateApiSettingsMutationResponse>('unraid_update_api_settings', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async c_onnect_sign_out(): Promise<boolean> {
-    const response = await this.invoke<Types.ConnectsignoutMutationResponse>('connectSignOut', undefined);
+  async setupRemoteAccess(input: setupRemoteAccessInput): Promise<boolean> {
+    const response = await invoke<setupRemoteAccessMutationResponse>('unraid_setup_remote_access', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async docker_mutation(): Promise<dockerMutations> {
-    const response = await this.invoke<Types.DockerMutationResponse>('docker', undefined);
+  async apiKeyMutation(): Promise<apiKeyMutations> {
+    const response = await invoke<apiKeyMutationResponse>('unraid_api_key_mutation', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async unarchive_notifications(input: Types.UnarchivenotificationsInput): Promise<notificationOverview> {
-    const response = await this.invoke<Types.UnarchivenotificationsMutationResponse>('unarchiveNotifications', input);
+  async enableDynamicRemoteAccess(input: enableDynamicRemoteAccessInput): Promise<boolean> {
+    const response = await invoke<enableDynamicRemoteAccessMutationResponse>('unraid_enable_dynamic_remote_access', {
+      serverName: this.serverName,
+      input,
+    });
     return response.data;
   }
 
-  async upd_ate_settings(input: Types.UpdatesettingsInput): Promise<updAteSettingsResponse> {
-    const response = await this.invoke<Types.UpdatesettingsMutationResponse>('updateSettings', input);
+  async deleteArchivedNotifications(): Promise<notificationOverview> {
+    const response = await invoke<deleteArchivedNotificationsMutationResponse>('unraid_delete_archived_notifications', {
+      serverName: this.serverName,
+    });
     return response.data;
   }
 
-  async unread_notification(input: Types.UnreadnotificationInput): Promise<Notification> {
-    const response = await this.invoke<Types.UnreadnotificationMutationResponse>('unreadNotification', input);
-    return response.data;
+  // ===== Batch Operations =====
+
+  /**
+   * Execute multiple queries in a single request
+   * @param queries Array of [queryName, variables] tuples
+   */
+  async batchQueries(
+    queries: Array<[string, any?]>
+  ): Promise<any> {
+    return invoke('unraid_batch_queries', {
+      serverName: this.serverName,
+      queries,
+    });
   }
 
-  async delete_archived_notifications(): Promise<notificationOverview> {
-    const response = await this.invoke<Types.DeletearchivednotificationsMutationResponse>('deleteArchivedNotifications', undefined);
-    return response.data;
+  // ===== Convenience Methods =====
+
+  /**
+   * Get server information (convenience method)
+   */
+  async getServerInfo() {
+    return this.info();
   }
 
-  async recalcul_ate_overview(): Promise<notificationOverview> {
-    const response = await this.invoke<Types.RecalculateoverviewMutationResponse>('recalculateOverview', undefined);
-    return response.data;
-  }
-
-  async array_mutation(): Promise<arrayMutations> {
-    const response = await this.invoke<Types.ArrayMutationResponse>('array', undefined);
-    return response.data;
-  }
-
-  async unarchive_all(input: Types.UnarchiveallInput): Promise<notificationOverview> {
-    const response = await this.invoke<Types.UnarchiveallMutationResponse>('unarchiveAll', input);
-    return response.data;
+  /**
+   * Get all servers (convenience method)
+   */
+  async getServers() {
+    return this.servers();
   }
 
 }

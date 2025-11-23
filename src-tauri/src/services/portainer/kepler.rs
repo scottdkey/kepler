@@ -74,20 +74,27 @@ pub async fn deploy_kepler_via_portainer(
         format!("  Using base domain: {} for Traefik routing", base_domain).cyan()
     );
 
-    // Replace Docker image name if KEPLER_DOCKER_IMAGE is set
+    // Replace Docker image configuration if KEPLER_DOCKER_IMAGE is set
     if let Ok(docker_image) = std::env::var("KEPLER_DOCKER_IMAGE") {
         println!(
             "{}",
             format!("  Using Docker image: {}", docker_image).cyan()
         );
-        compose_content =
-            compose_content.replace("${KEPLER_DOCKER_IMAGE:-kepler:latest}", &docker_image);
+        // Replace the build/image configuration with just the image
+        compose_content = compose_content.replace(
+            "${KEPLER_DOCKER_IMAGE:+image: ${KEPLER_DOCKER_IMAGE}}\n    ${KEPLER_DOCKER_IMAGE:-build: .}\n    ${KEPLER_DOCKER_IMAGE:-image: kepler:latest}",
+            &format!("image: {}", docker_image)
+        );
     } else {
-        println!("{}", "  Using default Docker image: kepler:latest".yellow());
         println!(
             "{}",
-            "  ⚠ Note: Use --docker flag to build and push image first".yellow()
+            "  Building Docker image from Dockerfile locally".yellow()
         );
+        println!(
+            "{}",
+            "  ⚠ Note: Use --docker flag to build and push image to registry first".yellow()
+        );
+        // Keep the build configuration (build from Dockerfile)
     }
 
     // Set UI enabled/disabled

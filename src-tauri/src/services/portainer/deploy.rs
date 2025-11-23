@@ -1,5 +1,5 @@
 use crate::config::Config;
-use crate::services::unraid::ContainerManager;
+use crate::utils::docker::ContainerManager;
 use crate::utils::{cleanup_ssh, prepare_multi_server_deployment};
 use anyhow::{Context, Result};
 use colored::*;

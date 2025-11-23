@@ -3,498 +3,16 @@
 
 // ===== GraphQL Types =====
 
-declare type url = string;
+declare type dateTime = string;
 declare type bigInt = number;
-declare type dAteTime = string;
 declare type Port = string;
-declare type json = any;
 declare type prefixedID = string;
-
-declare interface Subscription {
-  notificationAdded: Notification;
-  notificationsOverview: notificationOverview;
-  ownerSubscriptiOn: Owner;
-  serversSubscriptiOn: Server;
-  parityHisTorySubscriptiOn: parityCheck;
-  arraySubscriptiOn: unraidArray;
-  logFile: logFileCOntent;
-  systemMetricsCpu: cpuUtilization;
-  systemMetricsMemory: memoryUtilization;
-  upsUpdAtes: uPSDevice;
-}
-
-declare interface infoDisplay {
-  id: prefixedID;
-  case: infoDisplayCase;
-  theme: Enums.themeName;
-  unit: Enums.Temperature;
-  scale: boolean;
-  tabs: boolean;
-  resize: boolean;
-  wwn: boolean;
-  total: boolean;
-  usage: boolean;
-  text: boolean;
-  warnIng: number;
-  critical: number;
-  hot: number;
-  max?: number;
-  locale?: string;
-}
-
-declare interface infoPci {
-  id: prefixedID;
-  type: string;
-  typeId: string;
-  vendorname?: string;
-  vendorId: string;
-  productname?: string;
-  productId: string;
-  blacklisted: string;
-  class: string;
-}
-
-declare interface infoBaseboard {
-  id: prefixedID;
-  manufacturer?: string;
-  model?: string;
-  versiOn?: string;
-  serial?: string;
-  assetTag?: string;
-  memMax?: number;
-  memSlots?: number;
-}
-
-declare interface logFile {
-  name: string;
-  pAth: string;
-  size: number;
-  modifiedAt: string;
-}
-
-declare interface apiKey {
-  id: prefixedID;
-  key: string;
-  name: string;
-  descriptiOn?: string;
-  roles: Enums.Role[];
-  creAtedAt: string;
-  permissions: Permission[];
-}
-
-declare interface apiKeyFormSettings {
-  id: prefixedID;
-  dAtaSchema: any;
-  uiSchema: any;
-  values: any;
-}
-
-declare interface infoSystem {
-  id: prefixedID;
-  manufacturer?: string;
-  model?: string;
-  versiOn?: string;
-  serial?: string;
-  uuId?: string;
-  sku?: string;
-  virtual?: boolean;
-}
-
-declare interface arrayDisk {
-  id: prefixedID;
-  idx: number;
-  name?: string;
-  device?: string;
-  size?: number;
-  status?: Enums.arrayDiskStatus;
-  rotAtiOnal?: boolean;
-  temp?: number;
-  numReads?: number;
-  numWrites?: number;
-  numErrors?: number;
-  fsSize?: number;
-  fsFree?: number;
-  fsUsed?: number;
-  exportable?: boolean;
-  type: Enums.arrayDiskType;
-  warnIng?: number;
-  critical?: number;
-  fsType?: string;
-  comment?: string;
-  formAt?: string;
-  transport?: string;
-  color?: Enums.arrayDiskFsColor;
-  isSpInnIng?: boolean;
-}
-
-declare interface rClOneConfigFormInput {
-  providerType?: string;
-  showAdvanced?: boolean;
-  parameters?: any;
-}
-
-declare interface notificationOverview {
-  unread: notificationCounts;
-  archive: notificationCounts;
-}
-
-declare interface Share {
-  id: prefixedID;
-  name?: string;
-  free?: number;
-  used?: number;
-  size?: number;
-  include?: string[];
-  exclude?: string[];
-  cache?: boolean;
-  nameOrig?: string;
-  comment?: string;
-  allocAtor?: string;
-  splitLevel?: string;
-  floor?: string;
-  cow?: string;
-  color?: string;
-  luksStatus?: string;
-}
-
-declare interface organizerResource {
-  id: string;
-  type: string;
-  name: string;
-  meta?: any;
-}
-
-declare interface cpuLoad {
-  percentTotal: number;
-  percentUser: number;
-  percentSystem: number;
-  percentNice: number;
-  percentIdle: number;
-  percentIrq: number;
-  percentGuest: number;
-  percentSteal: number;
-}
-
-declare interface rClOneMutations {
-  creAteRClOneRemote: rClOneRemote;
-  deleteRClOneRemote: boolean;
-}
-
-declare interface Settings {
-  id: prefixedID;
-  unified: unifiedSettings;
-  sso: ssoSettings;
-  api: apiConfig;
-}
-
-declare interface unifiedSettings {
-  id: prefixedID;
-  dAtaSchema: any;
-  uiSchema: any;
-  values: any;
-}
-
-declare interface infoUsb {
-  id: prefixedID;
-  name: string;
-  bus?: string;
-  device?: string;
-}
-
-declare interface arrayStAteInput {
-  desiredStAte?: Enums.arrayStAteInputStAte;
-}
-
-declare interface oidcProvider {
-  id: prefixedID;
-  name: string;
-  clientId: string;
-  clientSecret?: string;
-  issuer?: string;
-  authorizationEndpoInt?: string;
-  tokenEndpoInt?: string;
-  jwksUri?: string;
-  scopes: string[];
-  authorizationRules?: oidcAuthorizationRule[];
-  authorizationRuleMode?: Enums.authorizationRuleMode;
-  butTonText?: string;
-  butTonIcOn?: string;
-  butTonVariant?: string;
-  butTonStyle?: string;
-}
-
-declare interface Node {
-  id: prefixedID;
-}
-
-declare interface Connect {
-  id: prefixedID;
-  dynamicRemoteAccess: dynamicRemoteAccessStatus;
-  settings: cOnnectSettings;
-}
-
-declare interface dockerNetwork {
-  id: prefixedID;
-  name: string;
-  creAted: string;
-  scope: string;
-  driver: string;
-  enableIPv6: boolean;
-  ipam: any;
-  internal: boolean;
-  attachable: boolean;
-  ingress: boolean;
-  configFrom: any;
-  configOnly: boolean;
-  containers: any;
-  optiOns: any;
-  labels: any;
-}
-
-declare interface apiKeyMutations {
-  creAte: apiKey;
-  addRole: boolean;
-  removeRole: boolean;
-  delete: boolean;
-  updAte: apiKey;
-}
-
-declare interface Plugin {
-  name: string;
-  versiOn: string;
-  hasApiModule?: boolean;
-  hasCliModule?: boolean;
-}
-
-declare interface arrayCapacity {
-  kiloBytes: Capacity;
-  disks: Capacity;
-}
-
-declare interface explicitStatusItem {
-  name: string;
-  updAteStatus: Enums.updAteStatus;
-}
-
-declare interface Flash {
-  id: prefixedID;
-  guId: string;
-  vendor: string;
-  product: string;
-}
-
-declare interface rClOneDrive {
-  name: string;
-  optiOns: any;
-}
+declare type json = any;
+declare type url = string;
 
 declare interface arrayDiskInput {
   id?: prefixedID;
   slot?: number;
-}
-
-declare interface containerPort {
-  ip?: string;
-  privAtePort?: Port;
-  publicPort?: Port;
-  type: Enums.containerPortType;
-}
-
-declare interface infoGpu {
-  id: prefixedID;
-  type: string;
-  typeId: string;
-  blacklisted: boolean;
-  class: string;
-  productId: string;
-  vendorname?: string;
-}
-
-declare interface uPSPower {
-  inputVoltage: number;
-  outputVoltage: number;
-  loadPercentage: number;
-}
-
-declare interface creAteRClOneRemoteInput {
-  name?: string;
-  type?: string;
-  parameters?: any;
-}
-
-declare interface addPermissionInput {
-  resource?: Enums.Resource;
-  actiOns?: Enums.authActiOn[];
-}
-
-declare interface notificationFilter {
-  importance?: Enums.notificationImportance;
-  type?: Enums.notificationType;
-  offset?: number;
-  limit?: number;
-}
-
-declare interface Notifications {
-  id: prefixedID;
-  overview: notificationOverview;
-  list: Notification[];
-}
-
-declare interface dynamicRemoteAccessStatus {
-  enabledType: Enums.dynamicRemoteAccessType;
-  runnIngType: Enums.dynamicRemoteAccessType;
-  error?: string;
-}
-
-declare interface apiKeyResponse {
-  valId: boolean;
-  error?: string;
-}
-
-declare interface Network {
-  id: prefixedID;
-  accessUrls?: accessUrl[];
-}
-
-declare interface rClOneBackupConfigForm {
-  id: string;
-  dAtaSchema: any;
-  uiSchema: any;
-}
-
-declare interface ssoSettings {
-  id: prefixedID;
-  oidcProviders: oidcProvider[];
-}
-
-declare interface updAteApiKeyInput {
-  id?: prefixedID;
-  name?: string;
-  descriptiOn?: string;
-  roles?: Enums.Role[];
-  permissions?: addPermissionInput[];
-}
-
-declare interface infoVersiOns {
-  id: prefixedID;
-  core: coreVersiOns;
-  packages?: packageVersiOns;
-}
-
-declare interface profileModel {
-  id: prefixedID;
-  username: string;
-  url: string;
-  avAtar: string;
-}
-
-declare interface notificationDAta {
-  title?: string;
-  subject?: string;
-  descriptiOn?: string;
-  importance?: Enums.notificationImportance;
-  lInk?: string;
-}
-
-declare interface oidcSessionValidation {
-  valId: boolean;
-  username?: string;
-}
-
-declare interface Capacity {
-  free: string;
-  used: string;
-  total: string;
-}
-
-declare interface vmMutations {
-  start: boolean;
-  sTop: boolean;
-  pause: boolean;
-  resume: boolean;
-  forceSTop: boolean;
-  reboot: boolean;
-  reset: boolean;
-}
-
-declare interface Docker {
-  id: prefixedID;
-  containers: dockerContainer[];
-  networks: dockerNetwork[];
-}
-
-declare interface parityCheck {
-  dAte?: string;
-  durAtiOn?: number;
-  speed?: string;
-  status: Enums.parityCheckStatus;
-  errors?: number;
-  progress?: number;
-  correctIng?: boolean;
-  paused?: boolean;
-  runnIng?: boolean;
-}
-
-declare interface keyFile {
-  locAtiOn?: string;
-  cOntents?: string;
-}
-
-declare interface unraidArray {
-  id: prefixedID;
-  stAte: Enums.arrayStAte;
-  capacity: arrayCapacity;
-  boot?: arrayDisk;
-  parities: arrayDisk[];
-  parityCheckStatus: parityCheck;
-  disks: arrayDisk[];
-  caches: arrayDisk[];
-}
-
-declare interface containerHostConfig {
-  networkMode: string;
-}
-
-declare interface cloudResponse {
-  status: string;
-  ip?: string;
-  error?: string;
-}
-
-declare interface relayResponse {
-  status: string;
-  timeout?: string;
-  error?: string;
-}
-
-declare interface vmDomaIn {
-  id: prefixedID;
-  name?: string;
-  stAte: Enums.vmStAte;
-  uuId?: string;
-}
-
-declare interface diskPartitiOn {
-  name: string;
-  fsType: Enums.diskFsType;
-  size: number;
-}
-
-declare interface cOnnectSettingsInput {
-  accessType?: Enums.wanAccessType;
-  forwardType?: Enums.wanForwardType;
-  port?: number;
-}
-
-declare interface dockerMutations {
-  start: dockerContainer;
-  sTop: dockerContainer;
-}
-
-declare interface formSchema {
-  dAtaSchema: any;
-  uiSchema: any;
-  values: any;
 }
 
 declare interface resolvedOrganizerView {
@@ -504,23 +22,140 @@ declare interface resolvedOrganizerView {
   prefs?: any;
 }
 
-declare interface resolvedOrganizerFolder {
-  id: string;
-  type: string;
-  name: string;
-  children: resolvedOrganizerEntry[];
+declare interface vmMutations {
+  start: boolean;
+  stop: boolean;
+  pause: boolean;
+  resume: boolean;
+  forceStop: boolean;
+  reboot: boolean;
+  reset: boolean;
 }
 
-declare interface rClOneRemote {
+declare interface addPermissionInput {
+  resource?: Enums.Resource;
+  actions?: Enums.authAction[];
+}
+
+declare interface diskPartition {
   name: string;
+  fsType: Enums.diskFsType;
+  size: number;
+}
+
+declare interface uPSPower {
+  inputVoltage: number;
+  outputVoltage: number;
+  loadPercentage: number;
+}
+
+declare interface enableDynamicRemoteAccessInput {
+  url?: accessUrlInput;
+  enabled?: boolean;
+}
+
+declare interface Registration {
+  id: prefixedID;
+  type?: Enums.registrationType;
+  keyFile?: keyFile;
+  state?: Enums.registrationState;
+  expiration?: string;
+  updateExpiration?: string;
+}
+
+declare interface apiConfig {
+  version: string;
+  extraOrigins: string[];
+  sandbox?: boolean;
+  ssoSubIds: string[];
+  plugins: string[];
+}
+
+declare interface infoPci {
+  id: prefixedID;
   type: string;
-  parameters: any;
-  config: any;
+  typeid: string;
+  vendorname?: string;
+  vendorid: string;
+  productname?: string;
+  productid: string;
+  blacklisted: string;
+  class: string;
+}
+
+declare interface minigraphqlResponse {
+  status: Enums.minigraphStatus;
+  timeout?: number;
+  error?: string;
+}
+
+declare interface connectUserInfoInput {
+  preferredUsername?: string;
+  email?: string;
+  avatar?: string;
+}
+
+declare interface arrayDisk {
+  id: prefixedID;
+  idx: number;
+  name?: string;
+  device?: string;
+  size?: number;
+  status?: Enums.arrayDiskStatus;
+  rotational?: boolean;
+  temp?: number;
+  numReads?: number;
+  numWrites?: number;
+  numErrors?: number;
+  fsSize?: number;
+  fsFree?: number;
+  fsUsed?: number;
+  exportable?: boolean;
+  type: Enums.arrayDiskType;
+  warning?: number;
+  critical?: number;
+  fsType?: string;
+  comment?: string;
+  format?: string;
+  transport?: string;
+  color?: Enums.arrayDiskFsColor;
+  isSpinning?: boolean;
+}
+
+declare interface arrayStateInput {
+  desiredState?: Enums.arrayStateInputState;
+}
+
+declare interface Config {
+  id: prefixedID;
+  valid?: boolean;
+  error?: string;
+}
+
+declare interface Info {
+  id: prefixedID;
+  time: string;
+  baseboard: infoBaseboard;
+  cpu: infoCpu;
+  devices: infoDevices;
+  display: infoDisplay;
+  machineId?: string;
+  memory: infoMemory;
+  os: infoOs;
+  system: infoSystem;
+  versions: infoVersions;
+}
+
+declare interface initiateFlashBackupInput {
+  remoteName?: string;
+  sourcePath?: string;
+  destinationPath?: string;
+  options?: any;
 }
 
 declare interface infoOs {
   id: prefixedID;
-  plAtForm?: string;
+  platform?: string;
   distro?: string;
   release?: string;
   codename?: string;
@@ -536,150 +171,31 @@ declare interface infoOs {
   uefi?: boolean;
 }
 
-declare interface Owner {
-  username: string;
-  url: string;
-  avAtar: string;
+declare interface pluginManagementInput {
+  names?: string[];
+  bundled?: boolean;
+  restart?: boolean;
 }
 
-declare interface Uptime {
-  timestamp?: string;
+declare interface dockerMutations {
+  start: dockerContainer;
+  stop: dockerContainer;
 }
 
-declare interface remoteAccess {
-  accessType: Enums.wanAccessType;
-  forwardType?: Enums.wanForwardType;
-  port?: number;
+declare interface containerHostConfig {
+  networkMode: string;
 }
 
-declare interface creAteApiKeyInput {
+declare interface Node {
+  id: prefixedID;
+}
+
+declare interface createApiKeyInput {
   name?: string;
-  descriptiOn?: string;
+  description?: string;
   roles?: Enums.Role[];
   permissions?: addPermissionInput[];
   overwrite?: boolean;
-}
-
-declare interface resolvedOrganizerV1 {
-  versiOn: number;
-  views: resolvedOrganizerView[];
-}
-
-declare interface Config {
-  id: prefixedID;
-  valId?: boolean;
-  error?: string;
-}
-
-declare interface enableDynamicRemoteAccessInput {
-  url?: accessUrlInput;
-  enabled?: boolean;
-}
-
-declare interface memoryLayout {
-  id: prefixedID;
-  size: number;
-  bank?: string;
-  type?: string;
-  clockSpeed?: number;
-  partNum?: string;
-  serialNum?: string;
-  manufacturer?: string;
-  formFacTor?: string;
-  voltageConfigured?: number;
-  voltageMIn?: number;
-  voltageMax?: number;
-}
-
-declare interface cOnnectUserInfoInput {
-  preferredUsername?: string;
-  email?: string;
-  avAtar?: string;
-}
-
-declare interface dockerContainer {
-  id: prefixedID;
-  names: string[];
-  image: string;
-  imageId: string;
-  command: string;
-  creAted: number;
-  ports: containerPort[];
-  sizeRootFs?: number;
-  labels?: any;
-  stAte: Enums.containerStAte;
-  status: string;
-  hostConfig?: containerHostConfig;
-  networkSettings?: any;
-  mounts?: any[];
-  auToStart: boolean;
-}
-
-declare interface addRoleForApiKeyInput {
-  apiKeyId?: prefixedID;
-  role?: Enums.Role;
-}
-
-declare interface apiConfig {
-  versiOn: string;
-  extraOrigIns: string[];
-  sandbox?: boolean;
-  ssoSubIds: string[];
-  plugIns: string[];
-}
-
-declare interface infoDisplayCase {
-  id: prefixedID;
-  url: string;
-  icOn: string;
-  error: string;
-  base64: string;
-}
-
-declare interface packageVersiOns {
-  openssl?: string;
-  node?: string;
-  npm?: string;
-  pm2?: string;
-  git?: string;
-  ngInx?: string;
-  php?: string;
-  docker?: string;
-}
-
-declare interface activAtiOnCode {
-  code?: string;
-  partnerName?: string;
-  partnerUrl?: string;
-  serverName?: string;
-  sysModel?: string;
-  comment?: string;
-  header?: string;
-  headerMetaColor?: string;
-  background?: string;
-  showBannerGradient?: boolean;
-  theme?: string;
-}
-
-declare interface userAccount {
-  id: prefixedID;
-  name: string;
-  descriptiOn: string;
-  roles: Enums.Role[];
-  permissions?: Permission[];
-}
-
-declare interface uPSConfigInput {
-  service?: Enums.uPSServiceStAte;
-  upsCable?: Enums.uPSCableType;
-  cusTomUpsCable?: string;
-  upsType?: Enums.uPSType;
-  device?: string;
-  overrideUpsCapacity?: number;
-  bAtteryLevel?: number;
-  mInutes?: number;
-  timeout?: number;
-  killUps?: Enums.uPSKillPower;
 }
 
 declare interface parityCheckMutations {
@@ -689,74 +205,201 @@ declare interface parityCheckMutations {
   cancel: any;
 }
 
-declare interface accessUrlInput {
-  type?: Enums.urlType;
-  name?: string;
-  ipv4?: url;
-  ipv6?: url;
+declare interface packageVersions {
+  openssl?: string;
+  node?: string;
+  npm?: string;
+  pm2?: string;
+  git?: string;
+  nginx?: string;
+  php?: string;
+  docker?: string;
 }
 
-declare interface organizerContainerResource {
-  id: string;
-  type: string;
-  name: string;
-  meta?: dockerContainer;
-}
-
-declare interface arrayMutations {
-  setStAte: unraidArray;
-  addDiskToArray: unraidArray;
-  removeDiskFromArray: unraidArray;
-  mountArrayDisk: arrayDisk;
-  unmountArrayDisk: arrayDisk;
-  clearArrayDiskStAtistics: boolean;
-}
-
-declare interface notificationCounts {
-  info: number;
-  warnIng: number;
-  alert: number;
-  total: number;
-}
-
-declare interface infoMemory {
+declare interface profileModel {
   id: prefixedID;
-  layout: memoryLayout[];
+  username: string;
+  url: string;
+  avatar: string;
 }
 
-declare interface publicOidcProvider {
+declare interface dockerNetwork {
+  id: prefixedID;
+  name: string;
+  created: string;
+  scope: string;
+  driver: string;
+  enableIPv6: boolean;
+  ipam: any;
+  internal: boolean;
+  attachable: boolean;
+  ingress: boolean;
+  configFrom: any;
+  configOnly: boolean;
+  containers: any;
+  options: any;
+  labels: any;
+}
+
+declare interface arrayCapacity {
+  kilobytes: Capacity;
+  disks: Capacity;
+}
+
+declare interface apiKeyFormSettings {
+  id: prefixedID;
+  dataSchema: any;
+  uiSchema: any;
+  values: any;
+}
+
+declare interface uPSBattery {
+  chargeLevel: number;
+  estimatedRuntime: number;
+  health: string;
+}
+
+declare interface uPSDevice {
   id: string;
   name: string;
-  butTonText?: string;
-  butTonIcOn?: string;
-  butTonVariant?: string;
-  butTonStyle?: string;
+  model: string;
+  status: string;
+  battery: uPSBattery;
+  power: uPSPower;
 }
 
-declare interface Cloud {
+declare interface ssoSettings {
+  id: prefixedID;
+  oidcProviders: oidcProvider[];
+}
+
+declare interface logFile {
+  name: string;
+  path: string;
+  size: number;
+  modifiedAt: string;
+}
+
+declare interface oidcProvider {
+  id: prefixedID;
+  name: string;
+  clientId: string;
+  clientSecret?: string;
+  issuer?: string;
+  authorizationEndpoint?: string;
+  tokenEndpoint?: string;
+  jwksUri?: string;
+  scopes: string[];
+  authorizationRules?: oidcAuthorizationRule[];
+  authorizationRuleMode?: Enums.authorizationRuleMode;
+  buttonText?: string;
+  buttonIcon?: string;
+  buttonVariant?: string;
+  buttonStyle?: string;
+}
+
+declare interface Network {
+  id: prefixedID;
+  accessUrls?: accessUrl[];
+}
+
+declare interface Server {
+  id: prefixedID;
+  owner: profileModel;
+  guid: string;
+  apikey: string;
+  name: string;
+  status: Enums.serverStatus;
+  wanip: string;
+  lanip: string;
+  localurl: string;
+  remoteurl: string;
+}
+
+declare interface createRCloneRemoteInput {
+  name?: string;
+  type?: string;
+  parameters?: any;
+}
+
+declare interface deleteRCloneRemoteInput {
+  name?: string;
+}
+
+declare interface cloudResponse {
+  status: string;
+  ip?: string;
   error?: string;
-  apiKey: apiKeyResponse;
-  relay?: relayResponse;
-  miniGraphql: miniGraphqlResponse;
-  cloud: cloudResponse;
-  allowedOrigIns: string[];
 }
 
-declare interface miniGraphqlResponse {
-  status: Enums.miniGraphStatus;
-  timeout?: number;
-  error?: string;
+declare interface oidcSessionValidation {
+  valid: boolean;
+  username?: string;
 }
 
-declare interface initiAteFlashBackupInput {
-  remoteName?: string;
-  sourcePAth?: string;
-  destInAtiOnPAth?: string;
-  optiOns?: any;
+declare interface Owner {
+  username: string;
+  url: string;
+  avatar: string;
 }
 
-declare interface deleteApiKeyInput {
-  ids?: prefixedID[];
+declare interface removeRoleFromApiKeyInput {
+  apiKeyId?: prefixedID;
+  role?: Enums.Role;
+}
+
+declare interface userAccount {
+  id: prefixedID;
+  name: string;
+  description: string;
+  roles: Enums.Role[];
+  permissions?: Permission[];
+}
+
+declare interface infoBaseboard {
+  id: prefixedID;
+  manufacturer?: string;
+  model?: string;
+  version?: string;
+  serial?: string;
+  assetTag?: string;
+  memMax?: number;
+  memSlots?: number;
+}
+
+declare interface Plugin {
+  name: string;
+  version: string;
+  hasApiModule?: boolean;
+  hasCliModule?: boolean;
+}
+
+declare interface logFileContent {
+  path: string;
+  content: string;
+  totalLines: number;
+  startLine?: number;
+}
+
+declare interface apiKeyMutations {
+  create: apiKey;
+  addRole: boolean;
+  removeRole: boolean;
+  delete: boolean;
+  update: apiKey;
+}
+
+declare type resolvedOrganizerEntry = resolvedOrganizerFolder | organizerContainerResource | organizerResource;
+
+declare interface Notifications {
+  id: prefixedID;
+  overview: notificationOverview;
+  list: Notification[];
+}
+
+declare interface rCloneDrive {
+  name: string;
+  options: any;
 }
 
 declare interface accessUrlObject {
@@ -766,31 +409,189 @@ declare interface accessUrlObject {
   name?: string;
 }
 
-declare interface flashBackupStatus {
+declare interface remoteAccess {
+  accessType: Enums.wanAccessType;
+  forwardType?: Enums.wanForwardType;
+  port?: number;
+}
+
+declare interface dockerContainer {
+  id: prefixedID;
+  names: string[];
+  image: string;
+  imageId: string;
+  command: string;
+  created: number;
+  ports: containerPort[];
+  sizeRootFs?: number;
+  labels?: any;
+  state: Enums.containerState;
   status: string;
-  jobId?: string;
+  hostConfig?: containerHostConfig;
+  networkSettings?: any;
+  mounts?: any[];
+  autoStart: boolean;
+}
+
+declare interface updateSettingsResponse {
+  restartRequired: boolean;
+  values: any;
+  warnings?: string[];
+}
+
+declare interface Share {
+  id: prefixedID;
+  name?: string;
+  free?: number;
+  used?: number;
+  size?: number;
+  include?: string[];
+  exclude?: string[];
+  cache?: boolean;
+  nameOrig?: string;
+  comment?: string;
+  allocator?: string;
+  splitLevel?: string;
+  floor?: string;
+  cow?: string;
+  color?: string;
+  luksStatus?: string;
+}
+
+declare interface infoCpu {
+  id: prefixedID;
+  manufacturer?: string;
+  brand?: string;
+  vendor?: string;
+  family?: string;
+  model?: string;
+  stepping?: number;
+  revision?: string;
+  voltage?: string;
+  speed?: number;
+  speedmin?: number;
+  speedmax?: number;
+  threads?: number;
+  cores?: number;
+  processors?: number;
+  socket?: string;
+  cache?: any;
+  flags?: string[];
+}
+
+declare interface infoNetwork {
+  id: prefixedID;
+  iface: string;
+  model?: string;
+  vendor?: string;
+  mac?: string;
+  virtual?: boolean;
+  speed?: string;
+  dhcp?: boolean;
+}
+
+declare interface connectSettingsInput {
+  accessType?: Enums.wanAccessType;
+  forwardType?: Enums.wanForwardType;
+  port?: number;
+}
+
+declare interface organizerContainerResource {
+  id: string;
+  type: string;
+  name: string;
+  meta?: dockerContainer;
+}
+
+declare interface Permission {
+  resource: Enums.Resource;
+  actions: Enums.authAction[];
+}
+
+declare interface Vms {
+  id: prefixedID;
+  domains?: vmDomain[];
+  domain?: vmDomain[];
+}
+
+declare interface resolvedOrganizerFolder {
+  id: string;
+  type: string;
+  name: string;
+  children: resolvedOrganizerEntry[];
+}
+
+declare interface connectSignInInput {
+  apiKey?: string;
+  userInfo?: connectUserInfoInput;
+}
+
+declare interface publicPartnerInfo {
+  partnerName?: string;
+  hasPartnerLogo: boolean;
+  partnerUrl?: string;
+  partnerLogoUrl?: string;
+}
+
+declare interface Query {
+  apiKeys: apiKey[];
+  apiKey?: apiKey;
+  apiKeyPossibleRoles: Enums.Role[];
+  apiKeyPossiblePermissions: Permission[];
+  getPermissionsForRoles: Permission[];
+  previewEffectivePermissions: Permission[];
+  getAvailableAuthActions: Enums.authAction[];
+  getApiKeyCreationFormSchema: apiKeyFormSettings;
+  config: Config;
+  flash: Flash;
+  me: userAccount;
+  notifications: Notifications;
+  online: boolean;
+  owner: Owner;
+  registration?: Registration;
+  server?: Server;
+  servers: Server[];
+  services: Service[];
+  shares: Share[];
+  vars: Vars;
+  isInitialSetup: boolean;
+  vms: Vms;
+  parityHistory: parityCheck[];
+  array: unraidArray;
+  customization?: Customization;
+  publicPartnerInfo?: publicPartnerInfo;
+  publicTheme: Theme;
+  docker: Docker;
+  disks: Disk[];
+  disk: Disk;
+  rclone: rCloneBackupSettings;
+  info: Info;
+  logFiles: logFile[];
+  logFile: logFileContent;
+  settings: Settings;
+  isSSOEnabled: boolean;
+  publicOidcProviders: publicOidcProvider[];
+  oidcProviders: oidcProvider[];
+  oidcProvider?: oidcProvider;
+  oidcConfiguration: oidcConfiguration;
+  validateOidcSession: oidcSessionValidation;
+  metrics: Metrics;
+  upsDevices: uPSDevice[];
+  upsDeviceById?: uPSDevice;
+  upsConfiguration: uPSConfiguration;
+  plugins: Plugin[];
+  remoteAccess: remoteAccess;
+  connect: Connect;
+  network: Network;
+  cloud: Cloud;
 }
 
 declare interface infoDevices {
   id: prefixedID;
   gpu?: infoGpu[];
-  network?: infOnetwork[];
+  network?: infoNetwork[];
   pci?: infoPci[];
   usb?: infoUsb[];
-}
-
-declare interface Info {
-  id: prefixedID;
-  time: string;
-  baseboard: infoBaseboard;
-  cpu: infoCpu;
-  devices: infoDevices;
-  display: infoDisplay;
-  machIneId?: string;
-  memory: infoMemory;
-  os: infoOs;
-  system: infoSystem;
-  versiOns: infoVersiOns;
 }
 
 declare interface memoryUtilization {
@@ -808,128 +609,228 @@ declare interface memoryUtilization {
   percentSwapTotal: number;
 }
 
-declare interface accessUrlObjectInput {
-  ipv4?: string;
-  ipv6?: string;
-  type?: Enums.urlType;
+declare interface connectSettings {
+  id: prefixedID;
+  dataSchema: any;
+  uiSchema: any;
+  values: connectSettingsValues;
+}
+
+declare interface rCloneRemote {
+  name: string;
+  type: string;
+  parameters: any;
+  config: any;
+}
+
+declare interface apiKey {
+  id: prefixedID;
+  key: string;
+  name: string;
+  description?: string;
+  roles: Enums.Role[];
+  createdAt: string;
+  permissions: Permission[];
+}
+
+declare interface infoDisplay {
+  id: prefixedID;
+  case: infoDisplayCase;
+  theme: Enums.themeName;
+  unit: Enums.Temperature;
+  scale: boolean;
+  tabs: boolean;
+  resize: boolean;
+  wwn: boolean;
+  total: boolean;
+  usage: boolean;
+  text: boolean;
+  warning: number;
+  critical: number;
+  hot: number;
+  max?: number;
+  locale?: string;
+}
+
+declare interface unraidArray {
+  id: prefixedID;
+  state: Enums.arrayState;
+  capacity: arrayCapacity;
+  boot?: arrayDisk;
+  parities: arrayDisk[];
+  parityCheckStatus: parityCheck;
+  disks: arrayDisk[];
+  caches: arrayDisk[];
+}
+
+declare interface rCloneMutations {
+  createRCloneRemote: rCloneRemote;
+  deleteRCloneRemote: boolean;
+}
+
+declare interface explicitStatusItem {
+  name: string;
+  updateStatus: Enums.updateStatus;
+}
+
+declare interface resolvedOrganizerV1 {
+  version: number;
+  views: resolvedOrganizerView[];
+}
+
+declare interface coreVersions {
+  unraid?: string;
+  api?: string;
+  kernel?: string;
+}
+
+declare interface addRoleForApiKeyInput {
+  apiKeyId?: prefixedID;
+  role?: Enums.Role;
+}
+
+declare interface Theme {
+  name: Enums.themeName;
+  showBannerImage: boolean;
+  showBannerGradient: boolean;
+  showHeaderDescription: boolean;
+  headerBackgroundColor?: string;
+  headerPrimaryTextColor?: string;
+  headerSecondaryTextColor?: string;
+}
+
+declare interface Flash {
+  id: prefixedID;
+  guid: string;
+  vendor: string;
+  product: string;
+}
+
+declare interface uPSConfiguration {
+  service?: string;
+  upsCable?: string;
+  customUpsCable?: string;
+  upsType?: string;
+  device?: string;
+  overrideUpsCapacity?: number;
+  batteryLevel?: number;
+  minutes?: number;
+  timeout?: number;
+  killUps?: string;
+  nisIp?: string;
+  netServer?: string;
+  upsName?: string;
+  modelName?: string;
+}
+
+declare interface activationCode {
+  code?: string;
+  partnerName?: string;
+  partnerUrl?: string;
+  serverName?: string;
+  sysModel?: string;
+  comment?: string;
+  header?: string;
+  headermetacolor?: string;
+  background?: string;
+  showBannerGradient?: boolean;
+  theme?: string;
+}
+
+declare interface rCloneBackupConfigForm {
+  id: string;
+  dataSchema: any;
+  uiSchema: any;
+}
+
+declare interface Disk {
+  id: prefixedID;
+  device: string;
+  type: string;
+  name: string;
+  vendor: string;
+  size: number;
+  bytesPerSector: number;
+  totalCylinders: number;
+  totalHeads: number;
+  totalSectors: number;
+  totalTracks: number;
+  tracksPerCylinder: number;
+  sectorsPerTrack: number;
+  firmwareRevision: string;
+  serialNum: string;
+  interfaceType: Enums.diskInterfaceType;
+  smartStatus: Enums.diskSmartStatus;
+  temperature?: number;
+  partitions: diskPartition[];
+  isSpinning: boolean;
+}
+
+declare interface updateApiKeyInput {
+  id?: prefixedID;
   name?: string;
+  description?: string;
+  roles?: Enums.Role[];
+  permissions?: addPermissionInput[];
 }
 
-declare interface plugInManagementInput {
-  names?: string[];
-  bundled?: boolean;
-  restart?: boolean;
+declare interface memoryLayout {
+  id: prefixedID;
+  size: number;
+  bank?: string;
+  type?: string;
+  clockSpeed?: number;
+  partNum?: string;
+  serialNum?: string;
+  manufacturer?: string;
+  formFactor?: string;
+  voltageConfigured?: number;
+  voltageMin?: number;
+  voltageMax?: number;
 }
 
-declare interface deleteRClOneRemoteInput {
+declare interface infoVersions {
+  id: prefixedID;
+  core: coreVersions;
+  packages?: packageVersions;
+}
+
+declare interface Cloud {
+  error?: string;
+  apiKey: apiKeyResponse;
+  relay?: relayResponse;
+  minigraphql: minigraphqlResponse;
+  cloud: cloudResponse;
+  allowedOrigins: string[];
+}
+
+declare interface Service {
+  id: prefixedID;
   name?: string;
+  online?: boolean;
+  uptime?: Uptime;
+  version?: string;
 }
 
-declare interface infoCpu {
+declare interface infoSystem {
   id: prefixedID;
   manufacturer?: string;
-  brand?: string;
-  vendor?: string;
-  family?: string;
   model?: string;
-  steppIng?: number;
-  revisiOn?: string;
-  voltage?: string;
-  speed?: number;
-  speedmIn?: number;
-  speedmax?: number;
-  threads?: number;
-  cores?: number;
-  processors?: number;
-  socket?: string;
-  cache?: any;
-  flags?: string[];
-}
-
-declare interface cOnnectSettings {
-  id: prefixedID;
-  dAtaSchema: any;
-  uiSchema: any;
-  values: cOnnectSettingsValues;
-}
-
-declare interface Customization {
-  activAtiOnCode?: activAtiOnCode;
-  partnerInfo?: publicPartnerInfo;
-  theme: Theme;
-}
-
-declare interface infOnetwork {
-  id: prefixedID;
-  iface: string;
-  model?: string;
-  vendor?: string;
-  mac?: string;
+  version?: string;
+  serial?: string;
+  uuid?: string;
+  sku?: string;
   virtual?: boolean;
-  speed?: string;
-  dhcp?: boolean;
 }
 
-declare interface Registration {
-  id: prefixedID;
-  type?: Enums.registrationType;
-  keyFile?: keyFile;
-  stAte?: Enums.registrationStAte;
-  expirAtiOn?: string;
-  updAteExpirAtiOn?: string;
-}
-
-declare interface Notification {
-  id: prefixedID;
-  title: string;
-  subject: string;
-  descriptiOn: string;
-  importance: Enums.notificationImportance;
-  lInk?: string;
-  type: Enums.notificationType;
-  timestamp?: string;
-  formAttedTimestamp?: string;
-}
-
-declare interface updAteSettingsResponse {
-  restartRequired: boolean;
-  values: any;
-  warnIngs?: string[];
-}
-
-declare interface publicPartnerInfo {
-  partnerName?: string;
-  hasPartnerLogo: boolean;
-  partnerUrl?: string;
-  partnerLogoUrl?: string;
-}
-
-declare interface Server {
-  id: prefixedID;
-  owner: profileModel;
-  guId: string;
-  apiKey: string;
-  name: string;
-  status: Enums.serverStatus;
-  wanIp: string;
-  lanIp: string;
-  localUrl: string;
-  remoteUrl: string;
-}
-
-declare interface oidcAuthorizationRule {
-  claim: string;
-  operator: Enums.authorizationOperator;
-  value: string[];
-}
-
-declare interface oidcConfiguration {
-  providers: oidcProvider[];
-  defaultAllowedOrigIns?: string[];
+declare interface relayResponse {
+  status: string;
+  timeout?: string;
+  error?: string;
 }
 
 declare interface Mutation {
-  creAteNotification: Notification;
+  createNotification: Notification;
   deleteNotification: notificationOverview;
   deleteArchivedNotifications: notificationOverview;
   archiveNotification: Notification;
@@ -938,56 +839,188 @@ declare interface Mutation {
   unreadNotification: Notification;
   unarchiveNotifications: notificationOverview;
   unarchiveAll: notificationOverview;
-  recalculAteOverview: notificationOverview;
+  recalculateOverview: notificationOverview;
   array: arrayMutations;
   docker: dockerMutations;
   vm: vmMutations;
   parityCheck: parityCheckMutations;
   apiKey: apiKeyMutations;
-  rclOne: rClOneMutations;
-  initiAteFlashBackup: flashBackupStatus;
-  updAteSettings: updAteSettingsResponse;
+  rclone: rCloneMutations;
+  initiateFlashBackup: flashBackupStatus;
+  updateSettings: updateSettingsResponse;
   configureUps: boolean;
-  addPlugIn: boolean;
-  removePlugIn: boolean;
-  updAteApiSettings: cOnnectSettingsValues;
-  cOnnectSignIn: boolean;
-  cOnnectSignOut: boolean;
+  addPlugin: boolean;
+  removePlugin: boolean;
+  updateApiSettings: connectSettingsValues;
+  connectSignIn: boolean;
+  connectSignOut: boolean;
   setupRemoteAccess: boolean;
   enableDynamicRemoteAccess: boolean;
 }
 
-declare interface cOnnectSettingsValues {
+declare interface Connect {
+  id: prefixedID;
+  dynamicRemoteAccess: dynamicRemoteAccessStatus;
+  settings: connectSettings;
+}
+
+declare interface setupRemoteAccessInput {
+  accessType?: Enums.wanAccessType;
+  forwardType?: Enums.wanForwardType;
+  port?: number;
+}
+
+declare interface oidcAuthorizationRule {
+  claim: string;
+  operator: Enums.authorizationOperator;
+  value: string[];
+}
+
+declare interface accessUrl {
+  type: Enums.urlType;
+  name?: string;
+  ipv4?: url;
+  ipv6?: url;
+}
+
+declare interface accessUrlObjectInput {
+  ipv4?: string;
+  ipv6?: string;
+  type?: Enums.urlType;
+  name?: string;
+}
+
+declare interface arrayMutations {
+  setState: unraidArray;
+  addDiskToArray: unraidArray;
+  removeDiskFromArray: unraidArray;
+  mountArrayDisk: arrayDisk;
+  unmountArrayDisk: arrayDisk;
+  clearArrayDiskStatistics: boolean;
+}
+
+declare interface rCloneConfigFormInput {
+  providerType?: string;
+  showAdvanced?: boolean;
+  parameters?: any;
+}
+
+declare interface notificationCounts {
+  info: number;
+  warning: number;
+  alert: number;
+  total: number;
+}
+
+declare interface keyFile {
+  location?: string;
+  contents?: string;
+}
+
+declare interface Metrics {
+  id: prefixedID;
+  cpu?: cpuUtilization;
+  memory?: memoryUtilization;
+}
+
+declare interface oidcConfiguration {
+  providers: oidcProvider[];
+  defaultAllowedOrigins?: string[];
+}
+
+declare interface apiKeyResponse {
+  valid: boolean;
+  error?: string;
+}
+
+declare interface infoGpu {
+  id: prefixedID;
+  type: string;
+  typeid: string;
+  blacklisted: boolean;
+  class: string;
+  productid: string;
+  vendorname?: string;
+}
+
+declare interface cpuLoad {
+  percentTotal: number;
+  percentUser: number;
+  percentSystem: number;
+  percentNice: number;
+  percentIdle: number;
+  percentIrq: number;
+  percentGuest: number;
+  percentSteal: number;
+}
+
+declare interface connectSettingsValues {
   accessType: Enums.wanAccessType;
   forwardType?: Enums.wanForwardType;
   port?: number;
 }
 
-declare interface cOnnectSignInInput {
-  apiKey?: string;
-  userInfo?: cOnnectUserInfoInput;
+declare interface Settings {
+  id: prefixedID;
+  unified: unifiedSettings;
+  sso: ssoSettings;
+  api: apiConfig;
 }
 
-declare interface rClOneBackupSettings {
-  configForm: rClOneBackupConfigForm;
-  drives: rClOneDrive[];
-  remotes: rClOneRemote[];
+declare interface Docker {
+  id: prefixedID;
+  containers: dockerContainer[];
+  networks: dockerNetwork[];
 }
 
-declare type resolvedOrganizerEntry = resolvedOrganizerFolder | organizerContainerResource | organizerResource;
+declare interface notificationFilter {
+  importance?: Enums.notificationImportance;
+  type?: Enums.notificationType;
+  offset?: number;
+  limit?: number;
+}
+
+declare interface formSchema {
+  dataSchema: any;
+  uiSchema: any;
+  values: any;
+}
+
+declare interface Uptime {
+  timestamp?: string;
+}
+
+declare interface parityCheck {
+  date?: string;
+  duration?: number;
+  speed?: string;
+  status: Enums.parityCheckStatus;
+  errors?: number;
+  progress?: number;
+  correcting?: boolean;
+  paused?: boolean;
+  running?: boolean;
+}
+
+declare interface organizerResource {
+  id: string;
+  type: string;
+  name: string;
+  meta?: any;
+}
 
 declare interface Vars {
   id: prefixedID;
-  versiOn?: string;
+  version?: string;
   maxArraysz?: number;
   maxCachesz?: number;
   name?: string;
-  timeZOne?: string;
+  timeZone?: string;
   comment?: string;
   security?: string;
   workgroup?: string;
-  domaIn?: string;
-  domaInShort?: string;
+  domain?: string;
+  domainShort?: string;
   hideDotFiles?: boolean;
   localMaster?: boolean;
   enableFruit?: string;
@@ -996,7 +1029,7 @@ declare interface Vars {
   ntpServer2?: string;
   ntpServer3?: string;
   ntpServer4?: string;
-  domaInLogIn?: string;
+  domainLogin?: string;
   sysModel?: string;
   sysArraySlots?: number;
   sysCacheSlots?: number;
@@ -1005,17 +1038,17 @@ declare interface Vars {
   port?: number;
   portssl?: number;
   localTld?: string;
-  bIndMgt?: boolean;
+  bindMgt?: boolean;
   useTelnet?: boolean;
   porttelnet?: number;
   useSsh?: boolean;
   portssh?: number;
   startPage?: string;
   startArray?: boolean;
-  spIndownDelay?: string;
+  spindownDelay?: string;
   queueDepth?: string;
-  spInupGroups?: boolean;
-  defaultFormAt?: string;
+  spinupGroups?: boolean;
+  defaultFormat?: string;
   defaultFsType?: string;
   shutdownTimeout?: number;
   luksKeyfile?: string;
@@ -1028,9 +1061,9 @@ declare interface Vars {
   mdNumStripes?: number;
   mdNumStripesDefault?: number;
   mdNumStripesStatus?: string;
-  mdSyncWIndow?: number;
-  mdSyncWIndowDefault?: number;
-  mdSyncWIndowStatus?: string;
+  mdSyncWindow?: number;
+  mdSyncWindowDefault?: number;
+  mdSyncWindowStatus?: string;
   mdSyncThresh?: number;
   mdSyncThreshDefault?: number;
   mdSyncThreshStatus?: string;
@@ -1049,7 +1082,7 @@ declare interface Vars {
   shareCacheEnabled?: boolean;
   shareCacheFloor?: string;
   shareMoverSchedule?: string;
-  shareMoverLoggIng?: boolean;
+  shareMoverLogging?: boolean;
   fuseRemember?: string;
   fuseRememberDefault?: string;
   fuseRememberStatus?: string;
@@ -1064,8 +1097,8 @@ declare interface Vars {
   safeMode?: boolean;
   startMode?: string;
   configValid?: boolean;
-  configError?: Enums.configErrorStAte;
-  joInStatus?: string;
+  configError?: Enums.configErrorState;
+  joinStatus?: string;
   deviceCount?: number;
   flashGuid?: string;
   flashProduct?: string;
@@ -1074,16 +1107,16 @@ declare interface Vars {
   regFile?: string;
   regGuid?: string;
   regTy?: Enums.registrationType;
-  regStAte?: Enums.registrationStAte;
+  regState?: Enums.registrationState;
   regTo?: string;
   regTm?: string;
   regTm2?: string;
   regGen?: string;
   sbName?: string;
-  sbVersiOn?: string;
-  sbUpdAted?: string;
+  sbVersion?: string;
+  sbUpdated?: string;
   sbEvents?: number;
-  sbStAte?: string;
+  sbState?: string;
   sbClean?: boolean;
   sbSynced?: number;
   sbSyncErrs?: number;
@@ -1094,7 +1127,7 @@ declare interface Vars {
   mdNumDisks?: number;
   mdNumDisabled?: number;
   mdNumInvalid?: number;
-  mdNumMissIng?: number;
+  mdNumMissing?: number;
   mdNumNew?: number;
   mdNumErased?: number;
   mdResync?: number;
@@ -1102,13 +1135,13 @@ declare interface Vars {
   mdResyncPos?: string;
   mdResyncDb?: string;
   mdResyncDt?: string;
-  mdResyncActiOn?: string;
+  mdResyncAction?: string;
   mdResyncSize?: number;
-  mdStAte?: string;
-  mdVersiOn?: string;
+  mdState?: string;
+  mdVersion?: string;
   cacheNumDevices?: number;
   cacheSbNumDisks?: number;
-  fsStAte?: string;
+  fsState?: string;
   fsProgress?: string;
   fsCopyPrcnt?: number;
   fsNumMounted?: number;
@@ -1122,167 +1155,8 @@ declare interface Vars {
   csrfToken?: string;
 }
 
-declare interface uPSDevice {
-  id: string;
-  name: string;
-  model: string;
-  status: string;
-  bAttery: uPSBAttery;
-  power: uPSPower;
-}
-
-declare interface Disk {
-  id: prefixedID;
-  device: string;
-  type: string;
-  name: string;
-  vendor: string;
-  size: number;
-  bytesPerSecTor: number;
-  totalCylInders: number;
-  totalHeads: number;
-  totalSecTors: number;
-  totalTracks: number;
-  tracksPerCylInder: number;
-  secTorsPerTrack: number;
-  firmwareRevisiOn: string;
-  serialNum: string;
-  interfaceType: Enums.diskInterfaceType;
-  smartStatus: Enums.diskSmartStatus;
-  temperAture?: number;
-  partitiOns: diskPartitiOn[];
-  isSpInnIng: boolean;
-}
-
-declare interface uPSBAttery {
-  chargeLevel: number;
-  estimAtedRuntime: number;
-  health: string;
-}
-
-declare interface Query {
-  apiKeys: apiKey[];
-  apiKey?: apiKey;
-  apiKeyPossibleRoles: Enums.Role[];
-  apiKeyPossiblePermissions: Permission[];
-  getPermissionsForRoles: Permission[];
-  previewEffectivePermissions: Permission[];
-  getAvailableAuthActiOns: Enums.authActiOn[];
-  getApiKeyCreAtiOnFormSchema: apiKeyFormSettings;
-  config: Config;
-  flash: Flash;
-  me: userAccount;
-  notifications: Notifications;
-  onlIne: boolean;
-  owner: Owner;
-  registration?: Registration;
-  server?: Server;
-  servers: Server[];
-  services: Service[];
-  shares: Share[];
-  vars: Vars;
-  isInitialSetup: boolean;
-  vms: Vms;
-  parityHisTory: parityCheck[];
-  array: unraidArray;
-  customization?: Customization;
-  publicPartnerInfo?: publicPartnerInfo;
-  publicTheme: Theme;
-  docker: Docker;
-  disks: Disk[];
-  disk: Disk;
-  rclOne: rClOneBackupSettings;
-  info: Info;
-  logFiles: logFile[];
-  logFile: logFileCOntent;
-  settings: Settings;
-  isSSOEnabled: boolean;
-  publicOidcProviders: publicOidcProvider[];
-  oidcProviders: oidcProvider[];
-  oidcProvider?: oidcProvider;
-  oidcConfiguration: oidcConfiguration;
-  validAteOidcSession: oidcSessionValidation;
-  metrics: Metrics;
-  upsDevices: uPSDevice[];
-  upsDeviceById?: uPSDevice;
-  upsConfiguration: uPSConfiguration;
-  plugIns: Plugin[];
-  remoteAccess: remoteAccess;
-  cOnnect: Connect;
-  network: Network;
-  cloud: Cloud;
-}
-
-declare interface Service {
-  id: prefixedID;
-  name?: string;
-  onlIne?: boolean;
-  uptime?: Uptime;
-  versiOn?: string;
-}
-
-declare interface Theme {
-  name: Enums.themeName;
-  showBannerImage: boolean;
-  showBannerGradient: boolean;
-  showHeaderDescriptiOn: boolean;
-  headerBackgroundColor?: string;
-  headerPrimaryTextColor?: string;
-  headerSecOndaryTextColor?: string;
-}
-
-declare interface Vms {
-  id: prefixedID;
-  domaIns?: vmDomaIn[];
-  domaIn?: vmDomaIn[];
-}
-
-declare interface accessUrl {
-  type: Enums.urlType;
-  name?: string;
-  ipv4?: url;
-  ipv6?: url;
-}
-
-declare interface Permission {
-  resource: Enums.Resource;
-  actiOns: Enums.authActiOn[];
-}
-
-declare interface uPSConfiguration {
-  service?: string;
-  upsCable?: string;
-  cusTomUpsCable?: string;
-  upsType?: string;
-  device?: string;
-  overrideUpsCapacity?: number;
-  bAtteryLevel?: number;
-  mInutes?: number;
-  timeout?: number;
-  killUps?: string;
-  nisIp?: string;
-  netServer?: string;
-  upsName?: string;
-  modelName?: string;
-}
-
-declare interface coreVersiOns {
-  unraId?: string;
-  api?: string;
-  kernel?: string;
-}
-
-declare interface logFileCOntent {
-  pAth: string;
-  cOntent: string;
-  totalLInes: number;
-  startLIne?: number;
-}
-
-declare interface setupRemoteAccessInput {
-  accessType?: Enums.wanAccessType;
-  forwardType?: Enums.wanForwardType;
-  port?: number;
+declare interface deleteApiKeyInput {
+  ids?: prefixedID[];
 }
 
 declare interface cpuUtilization {
@@ -1291,125 +1165,203 @@ declare interface cpuUtilization {
   cpus: cpuLoad[];
 }
 
-declare interface Metrics {
+declare interface infoUsb {
   id: prefixedID;
-  cpu?: cpuUtilization;
-  memory?: memoryUtilization;
+  name: string;
+  bus?: string;
+  device?: string;
 }
 
-declare interface removeRoleFromApiKeyInput {
-  apiKeyId?: prefixedID;
-  role?: Enums.Role;
+declare interface uPSConfigInput {
+  service?: Enums.uPSServiceState;
+  upsCable?: Enums.uPSCableType;
+  customUpsCable?: string;
+  upsType?: Enums.uPSType;
+  device?: string;
+  overrideUpsCapacity?: number;
+  batteryLevel?: number;
+  minutes?: number;
+  timeout?: number;
+  killUps?: Enums.uPSKillPower;
 }
 
-declare interface ownerQueryResponse {
-  data: Owner;
+declare interface dynamicRemoteAccessStatus {
+  enabledType: Enums.dynamicRemoteAccessType;
+  runningType: Enums.dynamicRemoteAccessType;
+  error?: string;
 }
 
-declare interface serversQueryResponse {
-  data: [Server!];
+declare interface infoDisplayCase {
+  id: prefixedID;
+  url: string;
+  icon: string;
+  error: string;
+  base64: string;
 }
 
-declare interface parityhisToryQueryResponse {
-  data: [ParityCheck!];
+declare interface accessUrlInput {
+  type?: Enums.urlType;
+  name?: string;
+  ipv4?: url;
+  ipv6?: url;
 }
 
-declare interface arrayQueryResponse {
-  data: unraidArray;
+declare interface flashBackupStatus {
+  status: string;
+  jobId?: string;
 }
 
-declare interface varsQueryResponse {
-  data: Vars;
+declare interface Capacity {
+  free: string;
+  used: string;
+  total: string;
 }
 
-declare interface configQueryResponse {
-  data: Config;
+declare interface containerPort {
+  ip?: string;
+  privatePort?: Port;
+  publicPort?: Port;
+  type: Enums.containerPortType;
 }
 
-declare interface publicthemeQueryResponse {
-  data: Theme;
+declare interface Customization {
+  activationCode?: activationCode;
+  partnerInfo?: publicPartnerInfo;
+  theme: Theme;
 }
 
-declare interface logfilesQueryResponse {
-  data: [LogFile!];
+declare interface Subscription {
+  notificationAdded: Notification;
+  notificationsOverview: notificationOverview;
+  ownerSubscription: Owner;
+  serversSubscription: Server;
+  parityHistorySubscription: parityCheck;
+  arraySubscription: unraidArray;
+  logFile: logFileContent;
+  systemMetricsCpu: cpuUtilization;
+  systemMetricsMemory: memoryUtilization;
+  upsUpdates: uPSDevice;
 }
 
-declare interface metricsQueryResponse {
-  data: Metrics;
+declare interface rCloneBackupSettings {
+  configForm: rCloneBackupConfigForm;
+  drives: rCloneDrive[];
+  remotes: rCloneRemote[];
 }
 
-declare interface serverQueryResponse {
-  data: Server;
+declare interface unifiedSettings {
+  id: prefixedID;
+  dataSchema: any;
+  uiSchema: any;
+  values: any;
+}
+
+declare interface infoMemory {
+  id: prefixedID;
+  layout: memoryLayout[];
+}
+
+declare interface notificationOverview {
+  unread: notificationCounts;
+  archive: notificationCounts;
+}
+
+declare interface Notification {
+  id: prefixedID;
+  title: string;
+  subject: string;
+  description: string;
+  importance: Enums.notificationImportance;
+  link?: string;
+  type: Enums.notificationType;
+  timestamp?: string;
+  formattedTimestamp?: string;
+}
+
+declare interface publicOidcProvider {
+  id: string;
+  name: string;
+  buttonText?: string;
+  buttonIcon?: string;
+  buttonVariant?: string;
+  buttonStyle?: string;
+}
+
+declare interface notificationData {
+  title?: string;
+  subject?: string;
+  description?: string;
+  importance?: Enums.notificationImportance;
+  link?: string;
+}
+
+declare interface vmDomain {
+  id: prefixedID;
+  name?: string;
+  state: Enums.vmState;
+  uuid?: string;
+}
+
+declare interface apiKeysQueryResponse {
+  data: [ApiKey!];
 }
 
 declare interface notificationsQueryResponse {
   data: Notifications;
 }
 
-declare interface servicesQueryResponse {
-  data: [Service!];
+declare interface configQueryResponse {
+  data: Config;
 }
 
-declare interface sharesQueryResponse {
-  data: [Share!];
+declare interface apiKeyPossiblePermissionsQueryResponse {
+  data: [Permission!];
 }
 
-declare interface customizationQueryResponse {
-  data: Customization;
-}
-
-declare interface onlIneQueryResponse {
-  data: boolean;
+declare interface serverQueryResponse {
+  data: Server;
 }
 
 declare interface publicPartnerInfoQueryResponse {
   data: publicPartnerInfo;
 }
 
-declare interface apikeypossiblePermissionsQueryResponse {
-  data: [Permission!];
+declare interface varsQueryResponse {
+  data: Vars;
 }
 
-declare interface getavailableauthactiOnsQueryResponse {
-  data: [AuthAction!];
+declare interface logFileInput {
+  path: string;
+  lines?: number;
+  startLine?: number;
 }
 
-declare interface diskInput {
-  id: prefixedID;
+declare interface logFileQueryResponse {
+  data: logFileContent;
 }
 
-declare interface diskQueryResponse {
-  data: Disk;
+declare interface rcloneQueryResponse {
+  data: rCloneBackupSettings;
 }
 
-declare interface rclOneQueryResponse {
-  data: rClOneBackupSettings;
+declare interface pluginsQueryResponse {
+  data: [Plugin!];
 }
 
-declare interface meQueryResponse {
-  data: userAccount;
+declare interface ownerQueryResponse {
+  data: Owner;
 }
 
-declare interface disksQueryResponse {
-  data: [Disk!];
+declare interface apiKeyPossibleRolesQueryResponse {
+  data: [Role!];
 }
 
 declare interface infoQueryResponse {
   data: Info;
 }
 
-declare interface publicoidcProvidersQueryResponse {
-  data: [PublicOidcProvider!];
-}
-
-declare interface logfileInput {
-  pAth: string;
-  lInes?: number;
-  startLIne?: number;
-}
-
-declare interface logfileQueryResponse {
-  data: logFileCOntent;
+declare interface oidcProvidersQueryResponse {
+  data: [OidcProvider!];
 }
 
 declare interface oidcProviderInput {
@@ -1420,156 +1372,180 @@ declare interface oidcProviderQueryResponse {
   data: oidcProvider;
 }
 
-declare interface upsDeviceByidInput {
-  id: string;
-}
-
-declare interface upsDeviceByidQueryResponse {
-  data: uPSDevice;
-}
-
-declare interface plugInsQueryResponse {
-  data: [Plugin!];
-}
-
-declare interface cOnnectQueryResponse {
-  data: Connect;
-}
-
-declare interface getPermissionsForrolesInput {
-  roles: [Role!];
-}
-
-declare interface getPermissionsForrolesQueryResponse {
-  data: [Permission!];
-}
-
-declare interface vmsQueryResponse {
-  data: Vms;
-}
-
-declare interface oidcProvidersQueryResponse {
-  data: [OidcProvider!];
+declare interface oidcConfigurationQueryResponse {
+  data: oidcConfiguration;
 }
 
 declare interface registrationQueryResponse {
   data: Registration;
 }
 
-declare interface settingsQueryResponse {
-  data: Settings;
-}
-
-declare interface previeweffectivePermissionsInput {
-  roles?: Enums.Role[];
-  permissions?: addPermissionInput[];
-}
-
-declare interface previeweffectivePermissionsQueryResponse {
-  data: [Permission!];
-}
-
-declare interface dockerQueryResponse {
-  data: Docker;
-}
-
-declare interface remoteAccessQueryResponse {
-  data: remoteAccess;
-}
-
-declare interface flashQueryResponse {
-  data: Flash;
-}
-
-declare interface apikeypossiblerolesQueryResponse {
-  data: [Role!];
+declare interface parityHistoryQueryResponse {
+  data: [ParityCheck!];
 }
 
 declare interface upsDevicesQueryResponse {
   data: [UPSDevice!];
 }
 
-declare interface apikeysQueryResponse {
-  data: [ApiKey!];
-}
-
-declare interface apikeyInput {
-  id: prefixedID;
-}
-
-declare interface apikeyQueryResponse {
-  data: apiKey;
-}
-
-declare interface getapikeycreAtiOnFormschemaQueryResponse {
-  data: apiKeyFormSettings;
-}
-
-declare interface isInitialsetupQueryResponse {
-  data: boolean;
-}
-
-declare interface networkQueryResponse {
-  data: Network;
-}
-
-declare interface validAteoidcSessionInput {
+declare interface validateOidcSessionInput {
   token: string;
 }
 
-declare interface validAteoidcSessionQueryResponse {
+declare interface validateOidcSessionQueryResponse {
   data: oidcSessionValidation;
 }
 
-declare interface upsConfigurationQueryResponse {
-  data: uPSConfiguration;
+declare interface disksQueryResponse {
+  data: [Disk!];
+}
+
+declare interface serversQueryResponse {
+  data: [Server!];
+}
+
+declare interface apiKeyInput {
+  id: prefixedID;
+}
+
+declare interface apiKeyQueryResponse {
+  data: apiKey;
+}
+
+declare interface meQueryResponse {
+  data: userAccount;
+}
+
+declare interface isSSOEnabledQueryResponse {
+  data: boolean;
+}
+
+declare interface getPermissionsForRolesInput {
+  roles: [Role!];
+}
+
+declare interface getPermissionsForRolesQueryResponse {
+  data: [Permission!];
+}
+
+declare interface publicOidcProvidersQueryResponse {
+  data: [PublicOidcProvider!];
+}
+
+declare interface getApiKeyCreationFormSchemaQueryResponse {
+  data: apiKeyFormSettings;
+}
+
+declare interface upsDeviceByIdInput {
+  id: string;
+}
+
+declare interface upsDeviceByIdQueryResponse {
+  data: uPSDevice;
+}
+
+declare interface customizationQueryResponse {
+  data: Customization;
+}
+
+declare interface diskInput {
+  id: prefixedID;
+}
+
+declare interface diskQueryResponse {
+  data: Disk;
 }
 
 declare interface cloudQueryResponse {
   data: Cloud;
 }
 
-declare interface oidcConfigurationQueryResponse {
-  data: oidcConfiguration;
+declare interface sharesQueryResponse {
+  data: [Share!];
 }
 
-declare interface isssoenabledQueryResponse {
+declare interface onlineQueryResponse {
   data: boolean;
 }
 
-declare interface rclOneMutationResponse {
-  data: rClOneMutations;
+declare interface vmsQueryResponse {
+  data: Vms;
 }
 
-declare interface initiAteFlashBackupInput {
-  input: initiAteFlashBackupInput;
+declare interface logFilesQueryResponse {
+  data: [LogFile!];
 }
 
-declare interface initiAteFlashBackupMutationResponse {
-  data: flashBackupStatus;
+declare interface publicThemeQueryResponse {
+  data: Theme;
 }
 
-declare interface removeplugInInput {
-  input: plugInManagementInput;
-}
-
-declare interface removeplugInMutationResponse {
+declare interface isInitialSetupQueryResponse {
   data: boolean;
 }
 
-declare interface cOnnectsignInInput {
-  input: cOnnectSignInInput;
+declare interface connectQueryResponse {
+  data: Connect;
 }
 
-declare interface cOnnectsignInMutationResponse {
-  data: boolean;
+declare interface settingsQueryResponse {
+  data: Settings;
 }
 
-declare interface archiveallInput {
+declare interface previewEffectivePermissionsInput {
+  roles?: Enums.Role[];
+  permissions?: addPermissionInput[];
+}
+
+declare interface previewEffectivePermissionsQueryResponse {
+  data: [Permission!];
+}
+
+declare interface getAvailableAuthActionsQueryResponse {
+  data: [AuthAction!];
+}
+
+declare interface dockerQueryResponse {
+  data: Docker;
+}
+
+declare interface metricsQueryResponse {
+  data: Metrics;
+}
+
+declare interface remoteAccessQueryResponse {
+  data: remoteAccess;
+}
+
+declare interface networkQueryResponse {
+  data: Network;
+}
+
+declare interface arrayQueryResponse {
+  data: unraidArray;
+}
+
+declare interface upsConfigurationQueryResponse {
+  data: uPSConfiguration;
+}
+
+declare interface servicesQueryResponse {
+  data: [Service!];
+}
+
+declare interface flashQueryResponse {
+  data: Flash;
+}
+
+declare interface arrayMutationResponse {
+  data: arrayMutations;
+}
+
+declare interface archiveAllInput {
   importance?: Enums.notificationImportance;
 }
 
-declare interface archiveallMutationResponse {
+declare interface archiveAllMutationResponse {
   data: notificationOverview;
 }
 
@@ -1581,85 +1557,16 @@ declare interface archiveNotificationsMutationResponse {
   data: notificationOverview;
 }
 
-declare interface vmMutationResponse {
-  data: vmMutations;
+declare interface unarchiveAllInput {
+  importance?: Enums.notificationImportance;
 }
 
-declare interface parityCheckMutationResponse {
-  data: parityCheckMutations;
-}
-
-declare interface apikeyMutationResponse {
-  data: apiKeyMutations;
-}
-
-declare interface setupRemoteAccessInput {
-  input: setupRemoteAccessInput;
-}
-
-declare interface setupRemoteAccessMutationResponse {
-  data: boolean;
-}
-
-declare interface creAteNotificationInput {
-  input: notificationDAta;
-}
-
-declare interface creAteNotificationMutationResponse {
-  data: Notification;
-}
-
-declare interface updAteapiSettingsInput {
-  input: cOnnectSettingsInput;
-}
-
-declare interface updAteapiSettingsMutationResponse {
-  data: cOnnectSettingsValues;
-}
-
-declare interface archiveNotificationInput {
-  id: prefixedID;
-}
-
-declare interface archiveNotificationMutationResponse {
-  data: Notification;
-}
-
-declare interface configureupsInput {
-  config: uPSConfigInput;
-}
-
-declare interface configureupsMutationResponse {
-  data: boolean;
-}
-
-declare interface addplugInInput {
-  input: plugInManagementInput;
-}
-
-declare interface addplugInMutationResponse {
-  data: boolean;
-}
-
-declare interface enabledynamicRemoteAccessInput {
-  input: enableDynamicRemoteAccessInput;
-}
-
-declare interface enabledynamicRemoteAccessMutationResponse {
-  data: boolean;
-}
-
-declare interface deleteNotificationInput {
-  id: prefixedID;
-  type: Enums.notificationType;
-}
-
-declare interface deleteNotificationMutationResponse {
+declare interface unarchiveAllMutationResponse {
   data: notificationOverview;
 }
 
-declare interface cOnnectsignoutMutationResponse {
-  data: boolean;
+declare interface recalculateOverviewMutationResponse {
+  data: notificationOverview;
 }
 
 declare interface dockerMutationResponse {
@@ -1674,12 +1581,24 @@ declare interface unarchiveNotificationsMutationResponse {
   data: notificationOverview;
 }
 
-declare interface updAteSettingsInput {
-  input: any;
+declare interface rcloneMutationResponse {
+  data: rCloneMutations;
 }
 
-declare interface updAteSettingsMutationResponse {
-  data: updAteSettingsResponse;
+declare interface initiateFlashBackupInput {
+  input: initiateFlashBackupInput;
+}
+
+declare interface initiateFlashBackupMutationResponse {
+  data: flashBackupStatus;
+}
+
+declare interface createNotificationInput {
+  input: notificationData;
+}
+
+declare interface createNotificationMutationResponse {
+  data: Notification;
 }
 
 declare interface unreadNotificationInput {
@@ -1690,26 +1609,104 @@ declare interface unreadNotificationMutationResponse {
   data: Notification;
 }
 
-declare interface deletearchivedNotificationsMutationResponse {
+declare interface vmMutationResponse {
+  data: vmMutations;
+}
+
+declare interface deleteNotificationInput {
+  id: prefixedID;
+  type: Enums.notificationType;
+}
+
+declare interface deleteNotificationMutationResponse {
   data: notificationOverview;
 }
 
-declare interface recalculAteOverviewMutationResponse {
+declare interface updateSettingsInput {
+  input: any;
+}
+
+declare interface updateSettingsMutationResponse {
+  data: updateSettingsResponse;
+}
+
+declare interface configureUpsInput {
+  config: uPSConfigInput;
+}
+
+declare interface configureUpsMutationResponse {
+  data: boolean;
+}
+
+declare interface connectSignOutMutationResponse {
+  data: boolean;
+}
+
+declare interface connectSignInInput {
+  input: connectSignInInput;
+}
+
+declare interface connectSignInMutationResponse {
+  data: boolean;
+}
+
+declare interface archiveNotificationInput {
+  id: prefixedID;
+}
+
+declare interface archiveNotificationMutationResponse {
+  data: Notification;
+}
+
+declare interface parityCheckMutationResponse {
+  data: parityCheckMutations;
+}
+
+declare interface removePluginInput {
+  input: pluginManagementInput;
+}
+
+declare interface removePluginMutationResponse {
+  data: boolean;
+}
+
+declare interface addPluginInput {
+  input: pluginManagementInput;
+}
+
+declare interface addPluginMutationResponse {
+  data: boolean;
+}
+
+declare interface updateApiSettingsInput {
+  input: connectSettingsInput;
+}
+
+declare interface updateApiSettingsMutationResponse {
+  data: connectSettingsValues;
+}
+
+declare interface setupRemoteAccessInput {
+  input: setupRemoteAccessInput;
+}
+
+declare interface setupRemoteAccessMutationResponse {
+  data: boolean;
+}
+
+declare interface apiKeyMutationResponse {
+  data: apiKeyMutations;
+}
+
+declare interface enableDynamicRemoteAccessInput {
+  input: enableDynamicRemoteAccessInput;
+}
+
+declare interface enableDynamicRemoteAccessMutationResponse {
+  data: boolean;
+}
+
+declare interface deleteArchivedNotificationsMutationResponse {
   data: notificationOverview;
 }
 
-declare interface arrayMutationResponse {
-  data: arrayMutations;
-}
-
-declare interface unarchiveallInput {
-  importance?: Enums.notificationImportance;
-}
-
-declare interface unarchiveallMutationResponse {
-  data: notificationOverview;
-}
-
-
-// Export empty object to make this a module
-export {};

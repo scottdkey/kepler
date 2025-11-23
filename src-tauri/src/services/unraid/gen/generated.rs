@@ -6,126 +6,193 @@ use serde_json::Value;
 
 // ===== Type Aliases (Fallback) =====
 
-pub type UpsdevicebyidInput = serde_json::Value;
-pub type UpsdevicebyidQueryResponse = serde_json::Value;
-pub type PluginsQueryResponse = serde_json::Value;
-pub type ApikeypossiblerolesQueryResponse = serde_json::Value;
-pub type ServersQueryResponse = serde_json::Value;
-pub type SharesQueryResponse = serde_json::Value;
-pub type IsssoenabledQueryResponse = serde_json::Value;
-pub type VmsQueryResponse = serde_json::Value;
-pub type ConfigQueryResponse = serde_json::Value;
-pub type ArrayQueryResponse = serde_json::Value;
-pub type RcloneQueryResponse = serde_json::Value;
-pub type IsinitialsetupQueryResponse = serde_json::Value;
-pub type LogfilesQueryResponse = serde_json::Value;
-pub type PublicoidcprovidersQueryResponse = serde_json::Value;
-pub type DockerQueryResponse = serde_json::Value;
-pub type ApikeypossiblepermissionsQueryResponse = serde_json::Value;
-pub type PrevieweffectivepermissionsInput = serde_json::Value;
-pub type PrevieweffectivepermissionsQueryResponse = serde_json::Value;
+pub type ApiKeysQueryResponse = serde_json::Value;
 pub type NotificationsQueryResponse = serde_json::Value;
-pub type OwnerQueryResponse = serde_json::Value;
-pub type GetapikeycreationformschemaQueryResponse = serde_json::Value;
-pub type RegistrationQueryResponse = serde_json::Value;
-pub type FlashQueryResponse = serde_json::Value;
-pub type CustomizationQueryResponse = serde_json::Value;
-pub type DisksQueryResponse = serde_json::Value;
-pub type GetavailableauthactionsQueryResponse = serde_json::Value;
-pub type ValidateoidcsessionInput = serde_json::Value;
-pub type ValidateoidcsessionQueryResponse = serde_json::Value;
-pub type VarsQueryResponse = serde_json::Value;
-pub type NetworkQueryResponse = serde_json::Value;
-pub type LogfileInput = serde_json::Value;
-pub type LogfileQueryResponse = serde_json::Value;
-pub type UpsconfigurationQueryResponse = serde_json::Value;
-pub type GetpermissionsforrolesInput = serde_json::Value;
-pub type GetpermissionsforrolesQueryResponse = serde_json::Value;
-pub type InfoQueryResponse = serde_json::Value;
-pub type ParityhistoryQueryResponse = serde_json::Value;
-pub type PublicthemeQueryResponse = serde_json::Value;
-pub type OidcprovidersQueryResponse = serde_json::Value;
-pub type OidcconfigurationQueryResponse = serde_json::Value;
-pub type ApikeysQueryResponse = serde_json::Value;
-pub type OidcproviderInput = serde_json::Value;
-pub type OidcproviderQueryResponse = serde_json::Value;
-pub type MetricsQueryResponse = serde_json::Value;
-pub type ServicesQueryResponse = serde_json::Value;
-pub type ApikeyInput = serde_json::Value;
-pub type ApikeyQueryResponse = serde_json::Value;
-pub type SettingsQueryResponse = serde_json::Value;
-pub type CloudQueryResponse = serde_json::Value;
-pub type MeQueryResponse = serde_json::Value;
+pub type ConfigQueryResponse = serde_json::Value;
+pub type ApiKeyPossiblePermissionsQueryResponse = serde_json::Value;
 pub type ServerQueryResponse = serde_json::Value;
-pub type PublicpartnerinfoQueryResponse = serde_json::Value;
-pub type UpsdevicesQueryResponse = serde_json::Value;
+pub type PublicPartnerInfoQueryResponse = serde_json::Value;
+pub type VarsQueryResponse = serde_json::Value;
+pub type LogFileInput = serde_json::Value;
+pub type LogFileQueryResponse = serde_json::Value;
+pub type RcloneQueryResponse = serde_json::Value;
+pub type PluginsQueryResponse = serde_json::Value;
+pub type OwnerQueryResponse = serde_json::Value;
+pub type ApiKeyPossibleRolesQueryResponse = serde_json::Value;
+pub type InfoQueryResponse = serde_json::Value;
+pub type OidcProvidersQueryResponse = serde_json::Value;
+pub type OidcProviderInput = serde_json::Value;
+pub type OidcProviderQueryResponse = serde_json::Value;
+pub type OidcConfigurationQueryResponse = serde_json::Value;
+pub type RegistrationQueryResponse = serde_json::Value;
+pub type ParityHistoryQueryResponse = serde_json::Value;
+pub type UpsDevicesQueryResponse = serde_json::Value;
+pub type ValidateOidcSessionInput = serde_json::Value;
+pub type ValidateOidcSessionQueryResponse = serde_json::Value;
+pub type DisksQueryResponse = serde_json::Value;
+pub type ServersQueryResponse = serde_json::Value;
+pub type ApiKeyInput = serde_json::Value;
+pub type ApiKeyQueryResponse = serde_json::Value;
+pub type MeQueryResponse = serde_json::Value;
+pub type IsSSOEnabledQueryResponse = serde_json::Value;
+pub type GetPermissionsForRolesInput = serde_json::Value;
+pub type GetPermissionsForRolesQueryResponse = serde_json::Value;
+pub type PublicOidcProvidersQueryResponse = serde_json::Value;
+pub type GetApiKeyCreationFormSchemaQueryResponse = serde_json::Value;
+pub type UpsDeviceByIdInput = serde_json::Value;
+pub type UpsDeviceByIdQueryResponse = serde_json::Value;
+pub type CustomizationQueryResponse = serde_json::Value;
 pub type DiskInput = serde_json::Value;
 pub type DiskQueryResponse = serde_json::Value;
-pub type RemoteaccessQueryResponse = serde_json::Value;
-pub type ConnectQueryResponse = serde_json::Value;
+pub type CloudQueryResponse = serde_json::Value;
+pub type SharesQueryResponse = serde_json::Value;
 pub type OnlineQueryResponse = serde_json::Value;
-pub type RemovepluginInput = serde_json::Value;
-pub type RemovepluginMutationResponse = serde_json::Value;
-pub type SetupremoteaccessInput = serde_json::Value;
-pub type SetupremoteaccessMutationResponse = serde_json::Value;
-pub type EnabledynamicremoteaccessInput = serde_json::Value;
-pub type EnabledynamicremoteaccessMutationResponse = serde_json::Value;
-pub type VmMutationResponse = serde_json::Value;
-pub type ConnectsignoutMutationResponse = serde_json::Value;
-pub type DeletenotificationInput = serde_json::Value;
-pub type DeletenotificationMutationResponse = serde_json::Value;
+pub type VmsQueryResponse = serde_json::Value;
+pub type LogFilesQueryResponse = serde_json::Value;
+pub type PublicThemeQueryResponse = serde_json::Value;
+pub type IsInitialSetupQueryResponse = serde_json::Value;
+pub type ConnectQueryResponse = serde_json::Value;
+pub type SettingsQueryResponse = serde_json::Value;
+pub type PreviewEffectivePermissionsInput = serde_json::Value;
+pub type PreviewEffectivePermissionsQueryResponse = serde_json::Value;
+pub type GetAvailableAuthActionsQueryResponse = serde_json::Value;
+pub type DockerQueryResponse = serde_json::Value;
+pub type MetricsQueryResponse = serde_json::Value;
+pub type RemoteAccessQueryResponse = serde_json::Value;
+pub type NetworkQueryResponse = serde_json::Value;
+pub type ArrayQueryResponse = serde_json::Value;
+pub type UpsConfigurationQueryResponse = serde_json::Value;
+pub type ServicesQueryResponse = serde_json::Value;
+pub type FlashQueryResponse = serde_json::Value;
 pub type ArrayMutationResponse = serde_json::Value;
-pub type UnreadnotificationInput = serde_json::Value;
-pub type UnreadnotificationMutationResponse = serde_json::Value;
-pub type ConfigureupsInput = serde_json::Value;
-pub type ConfigureupsMutationResponse = serde_json::Value;
-pub type UnarchivenotificationsInput = serde_json::Value;
-pub type UnarchivenotificationsMutationResponse = serde_json::Value;
-pub type CreatenotificationInput = serde_json::Value;
-pub type CreatenotificationMutationResponse = serde_json::Value;
-pub type UpdatesettingsInput = serde_json::Value;
-pub type UpdatesettingsMutationResponse = serde_json::Value;
-pub type ConnectsigninInput = serde_json::Value;
-pub type ConnectsigninMutationResponse = serde_json::Value;
+pub type ArchiveAllInput = serde_json::Value;
+pub type ArchiveAllMutationResponse = serde_json::Value;
+pub type ArchiveNotificationsInput = serde_json::Value;
+pub type ArchiveNotificationsMutationResponse = serde_json::Value;
+pub type UnarchiveAllInput = serde_json::Value;
+pub type UnarchiveAllMutationResponse = serde_json::Value;
+pub type RecalculateOverviewMutationResponse = serde_json::Value;
 pub type DockerMutationResponse = serde_json::Value;
-pub type AddpluginInput = serde_json::Value;
-pub type AddpluginMutationResponse = serde_json::Value;
-pub type UpdateapisettingsInput = serde_json::Value;
-pub type UpdateapisettingsMutationResponse = serde_json::Value;
-pub type InitiateflashbackupInput = serde_json::Value;
-pub type InitiateflashbackupMutationResponse = serde_json::Value;
-pub type UnarchiveallInput = serde_json::Value;
-pub type UnarchiveallMutationResponse = serde_json::Value;
-pub type ApikeyMutationResponse = serde_json::Value;
-pub type RecalculateoverviewMutationResponse = serde_json::Value;
-pub type DeletearchivednotificationsMutationResponse = serde_json::Value;
-pub type ArchivenotificationInput = serde_json::Value;
-pub type ArchivenotificationMutationResponse = serde_json::Value;
-pub type ArchiveallInput = serde_json::Value;
-pub type ArchiveallMutationResponse = serde_json::Value;
-pub type ArchivenotificationsInput = serde_json::Value;
-pub type ArchivenotificationsMutationResponse = serde_json::Value;
+pub type UnarchiveNotificationsInput = serde_json::Value;
+pub type UnarchiveNotificationsMutationResponse = serde_json::Value;
 pub type RcloneMutationResponse = serde_json::Value;
-pub type ParitycheckMutationResponse = serde_json::Value;
+pub type InitiateFlashBackupInput = serde_json::Value;
+pub type InitiateFlashBackupMutationResponse = serde_json::Value;
+pub type CreateNotificationInput = serde_json::Value;
+pub type CreateNotificationMutationResponse = serde_json::Value;
+pub type UnreadNotificationInput = serde_json::Value;
+pub type UnreadNotificationMutationResponse = serde_json::Value;
+pub type VmMutationResponse = serde_json::Value;
+pub type DeleteNotificationInput = serde_json::Value;
+pub type DeleteNotificationMutationResponse = serde_json::Value;
+pub type UpdateSettingsInput = serde_json::Value;
+pub type UpdateSettingsMutationResponse = serde_json::Value;
+pub type ConfigureUpsInput = serde_json::Value;
+pub type ConfigureUpsMutationResponse = serde_json::Value;
+pub type ConnectSignOutMutationResponse = serde_json::Value;
+pub type ConnectSignInInput = serde_json::Value;
+pub type ConnectSignInMutationResponse = serde_json::Value;
+pub type ArchiveNotificationInput = serde_json::Value;
+pub type ArchiveNotificationMutationResponse = serde_json::Value;
+pub type ParityCheckMutationResponse = serde_json::Value;
+pub type RemovePluginInput = serde_json::Value;
+pub type RemovePluginMutationResponse = serde_json::Value;
+pub type AddPluginInput = serde_json::Value;
+pub type AddPluginMutationResponse = serde_json::Value;
+pub type UpdateApiSettingsInput = serde_json::Value;
+pub type UpdateApiSettingsMutationResponse = serde_json::Value;
+pub type SetupRemoteAccessInput = serde_json::Value;
+pub type SetupRemoteAccessMutationResponse = serde_json::Value;
+pub type ApiKeyMutationResponse = serde_json::Value;
+pub type EnableDynamicRemoteAccessInput = serde_json::Value;
+pub type EnableDynamicRemoteAccessMutationResponse = serde_json::Value;
+pub type DeleteArchivedNotificationsMutationResponse = serde_json::Value;
 pub type Resolvedorganizerentry = serde_json::Value;
 
 // ===== Rust Enums =====
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Dynamicremoteaccesstype {
-    Static,
-    Upnp,
-    Disabled,
+pub enum ServerStatus {
+    ONLINE,
+    OFFLINE,
+    NeverConnected,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Upskillpower {
-    Yes,
-    No,
+pub enum UPSCableType {
+    USB,
+    SIMPLE,
+    SMART,
+    ETHER,
+    CUSTOM,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Arraydiskfscolor {
+pub enum Temperature {
+    CELSIUS,
+    FAHRENHEIT,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum MinigraphStatus {
+    PreInit,
+    CONNECTING,
+    CONNECTED,
+    PingFailure,
+    ErrorRetrying,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum ParityCheckStatus {
+    NeverRun,
+    RUNNING,
+    PAUSED,
+    COMPLETED,
+    CANCELLED,
+    FAILED,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum AuthorizationRuleMode {
+    OR,
+    AND,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum RegistrationType {
+    BASIC,
+    PLUS,
+    PRO,
+    STARTER,
+    UNLEASHED,
+    LIFETIME,
+    INVALID,
+    TRIAL,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum ArrayStateInputState {
+    START,
+    STOP,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum ConfigErrorState {
+    UnknownError,
+    INELIGIBLE,
+    INVALID,
+    NoKeyServer,
+    WITHDRAWN,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum NotificationType {
+    UNREAD,
+    ARCHIVE,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum ArrayDiskFsColor {
     GreenOn,
     GreenBlink,
     BlueOn,
@@ -138,191 +205,125 @@ pub enum Arraydiskfscolor {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Authorizationrulemode {
-    Or,
-    And,
+pub enum RegistrationState {
+    TRIAL,
+    BASIC,
+    PLUS,
+    PRO,
+    STARTER,
+    UNLEASHED,
+    LIFETIME,
+    EEXPIRED,
+    EGUID,
+    EGUID1,
+    ETRIAL,
+    ENOKEYFILE,
+    ENOKEYFILE1,
+    ENOKEYFILE2,
+    ENOFLASH,
+    ENOFLASH1,
+    ENOFLASH2,
+    ENOFLASH3,
+    ENOFLASH4,
+    ENOFLASH5,
+    ENOFLASH6,
+    ENOFLASH7,
+    EBLACKLISTED,
+    EBLACKLISTED1,
+    EBLACKLISTED2,
+    ENOCONN,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Registrationstate {
-    Trial,
-    Basic,
-    Plus,
-    Pro,
-    Starter,
-    Unleashed,
-    Lifetime,
-    Eexpired,
-    Eguid,
-    Eguid1,
-    Etrial,
-    Enokeyfile,
-    Enokeyfile1,
-    Enokeyfile2,
-    Enoflash,
-    Enoflash1,
-    Enoflash2,
-    Enoflash3,
-    Enoflash4,
-    Enoflash5,
-    Enoflash6,
-    Enoflash7,
-    Eblacklisted,
-    Eblacklisted1,
-    Eblacklisted2,
-    Enoconn,
+pub enum DiskFsType {
+    XFS,
+    BTRFS,
+    VFAT,
+    ZFS,
+    EXT4,
+    NTFS,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Registrationtype {
-    Basic,
-    Plus,
-    Pro,
-    Starter,
-    Unleashed,
-    Lifetime,
-    Invalid,
-    Trial,
+pub enum VmState {
+    NOSTATE,
+    RUNNING,
+    IDLE,
+    PAUSED,
+    SHUTDOWN,
+    SHUTOFF,
+    CRASHED,
+    PMSUSPENDED,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Paritycheckstatus {
-    NeverRun,
-    Running,
-    Paused,
-    Completed,
-    Cancelled,
-    Failed,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Themename {
-    Azure,
-    Black,
-    Gray,
-    White,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Serverstatus {
-    Online,
-    Offline,
-    NeverConnected,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Notificationimportance {
-    Alert,
-    Info,
-    Warning,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Upscabletype {
-    Usb,
-    Simple,
-    Smart,
-    Ether,
-    Custom,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Typekind {
-    Scalar,
-    Object,
-    Interface,
-    Union,
-    Enum,
+pub enum Directivelocation {
+    QUERY,
+    MUTATION,
+    SUBSCRIPTION,
+    FIELD,
+    FragmentDefinition,
+    FragmentSpread,
+    InlineFragment,
+    VariableDefinition,
+    SCHEMA,
+    SCALAR,
+    OBJECT,
+    FieldDefinition,
+    ArgumentDefinition,
+    INTERFACE,
+    UNION,
+    ENUM,
+    EnumValue,
     InputObject,
-    List,
-    NonNull,
+    InputFieldDefinition,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Containerporttype {
-    Tcp,
-    Udp,
+pub enum UpdateStatus {
+    UpToDate,
+    UpdateAvailable,
+    RebuildReady,
+    UNKNOWN,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Arraydiskstatus {
-    DiskNp,
-    DiskOk,
-    DiskNpMissing,
-    DiskInvalid,
-    DiskWrong,
-    DiskDsbl,
-    DiskNpDsbl,
-    DiskDsblNew,
-    DiskNew,
+pub enum Resource {
+    ActivationCode,
+    ApiKey,
+    ARRAY,
+    CLOUD,
+    CONFIG,
+    CONNECT,
+    ConnectRemoteAccess,
+    CUSTOMIZATIONS,
+    DASHBOARD,
+    DISK,
+    DISPLAY,
+    DOCKER,
+    FLASH,
+    INFO,
+    LOGS,
+    ME,
+    NETWORK,
+    NOTIFICATIONS,
+    ONLINE,
+    OS,
+    OWNER,
+    PERMISSION,
+    REGISTRATION,
+    SERVERS,
+    SERVICES,
+    SHARE,
+    VARS,
+    VMS,
+    WELCOME,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Vmstate {
-    Nostate,
-    Running,
-    Idle,
-    Paused,
-    Shutdown,
-    Shutoff,
-    Crashed,
-    Pmsuspended,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Configerrorstate {
-    UnknownError,
-    Ineligible,
-    Invalid,
-    NoKeyServer,
-    Withdrawn,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Diskfstype {
-    Xfs,
-    Btrfs,
-    Vfat,
-    Zfs,
-    Ext4,
-    Ntfs,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum UrlType {
-    Lan,
-    Wireguard,
-    Wan,
-    Mdns,
-    Other,
-    Default,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum WanAccessType {
-    Dynamic,
-    Always,
-    Disabled,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Upsservicestate {
-    Enable,
-    Disable,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Arraydisktype {
-    Data,
-    Parity,
-    Flash,
-    Cache,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Arraystate {
-    Started,
-    Stopped,
+pub enum ArrayState {
+    STARTED,
+    STOPPED,
     NewArray,
     ReconDisk,
     DisableDisk,
@@ -335,123 +336,124 @@ pub enum Arraystate {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Temperature {
-    Celsius,
-    Fahrenheit,
+pub enum Role {
+    ADMIN,
+    CONNECT,
+    GUEST,
+    VIEWER,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Arraystateinputstate {
-    Start,
-    Stop,
+pub enum DiskInterfaceType {
+    SAS,
+    SATA,
+    USB,
+    PCIE,
+    UNKNOWN,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Upstype {
-    Usb,
-    Apcsmart,
-    Net,
-    Snmp,
-    Dumb,
-    Pcnet,
-    Modbus,
+pub enum DiskSmartStatus {
+    OK,
+    UNKNOWN,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Resource {
-    ActivationCode,
-    ApiKey,
-    Array,
-    Cloud,
-    Config,
-    Connect,
-    ConnectRemoteAccess,
-    Customizations,
-    Dashboard,
-    Disk,
-    Display,
-    Docker,
-    Flash,
-    Info,
-    Logs,
-    Me,
-    Network,
-    Notifications,
-    Online,
-    Os,
-    Owner,
-    Permission,
-    Registration,
-    Servers,
-    Services,
-    Share,
-    Vars,
-    Vms,
-    Welcome,
+pub enum ThemeName {
+    Azure,
+    Black,
+    Gray,
+    White,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum WanForwardType {
-    Upnp,
-    Static,
+    UPNP,
+    STATIC,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Authorizationoperator {
-    Equals,
-    Contains,
-    EndsWith,
-    StartsWith,
+pub enum NotificationImportance {
+    ALERT,
+    INFO,
+    WARNING,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Containerstate {
-    Running,
-    Exited,
+pub enum UPSKillPower {
+    YES,
+    NO,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Role {
-    Admin,
-    Connect,
-    Guest,
-    Viewer,
+pub enum UrlType {
+    LAN,
+    WIREGUARD,
+    WAN,
+    MDNS,
+    OTHER,
+    DEFAULT,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Updatestatus {
-    UpToDate,
-    UpdateAvailable,
-    RebuildReady,
-    Unknown,
+pub enum ContainerPortType {
+    TCP,
+    UDP,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Disksmartstatus {
-    Ok,
-    Unknown,
+pub enum ArrayDiskStatus {
+    DiskNp,
+    DiskOk,
+    DiskNpMissing,
+    DiskInvalid,
+    DiskWrong,
+    DiskDsbl,
+    DiskNpDsbl,
+    DiskDsblNew,
+    DiskNew,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Minigraphstatus {
-    PreInit,
-    Connecting,
-    Connected,
-    PingFailure,
-    ErrorRetrying,
+pub enum WanAccessType {
+    DYNAMIC,
+    ALWAYS,
+    DISABLED,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Diskinterfacetype {
-    Sas,
-    Sata,
-    Usb,
-    Pcie,
-    Unknown,
+pub enum DynamicRemoteAccessType {
+    STATIC,
+    UPNP,
+    DISABLED,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Authaction {
+pub enum UPSServiceState {
+    ENABLE,
+    DISABLE,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum Typekind {
+    SCALAR,
+    OBJECT,
+    INTERFACE,
+    UNION,
+    ENUM,
+    InputObject,
+    LIST,
+    NonNull,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum ContainerState {
+    RUNNING,
+    EXITED,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum AuthAction {
     CreateAny,
     CreateOwn,
     ReadAny,
@@ -463,143 +465,197 @@ pub enum Authaction {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Directivelocation {
-    Query,
-    Mutation,
-    Subscription,
-    Field,
-    FragmentDefinition,
-    FragmentSpread,
-    InlineFragment,
-    VariableDefinition,
-    Schema,
-    Scalar,
-    Object,
-    FieldDefinition,
-    ArgumentDefinition,
-    Interface,
-    Union,
-    Enum,
-    EnumValue,
-    InputObject,
-    InputFieldDefinition,
+pub enum ArrayDiskType {
+    DATA,
+    PARITY,
+    FLASH,
+    CACHE,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Notificationtype {
-    Unread,
-    Archive,
+pub enum AuthorizationOperator {
+    EQUALS,
+    CONTAINS,
+    EndsWith,
+    StartsWith,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum UPSType {
+    USB,
+    APCSMART,
+    NET,
+    SNMP,
+    DUMB,
+    PCNET,
+    MODBUS,
 }
 
 // ===== Rust Types =====
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connectuserinfoinput {
+pub struct ArrayDiskInput {
+    pub id: Option<PrefixedID>,
+    pub slot: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolvedOrganizerView {
+    pub id: String,
+    pub name: String,
+    pub root: ResolvedOrganizerEntry,
+    pub prefs: Option<Value>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VmMutations {
+    pub start: bool,
+    pub stop: bool,
+    pub pause: bool,
+    pub resume: bool,
+    pub force_stop: bool,
+    pub reboot: bool,
+    pub reset: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AddPermissionInput {
+    pub resource: Option<Resource>,
+    pub actions: Option<Vec<AuthAction>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DiskPartition {
+    pub name: String,
+    pub fs_type: DiskFsType,
+    pub size: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UPSPower {
+    pub input_voltage: f64,
+    pub output_voltage: f64,
+    pub load_percentage: i32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EnableDynamicRemoteAccessInput {
+    pub url: Option<AccessUrlInput>,
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Registration {
+    pub id: PrefixedID,
+    pub r#type: Option<RegistrationType>,
+    pub key_file: Option<KeyFile>,
+    pub state: Option<RegistrationState>,
+    pub expiration: Option<String>,
+    pub update_expiration: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiConfig {
+    pub version: String,
+    pub extra_origins: Vec<String>,
+    pub sandbox: Option<bool>,
+    pub sso_sub_ids: Vec<String>,
+    pub plugins: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoPci {
+    pub id: PrefixedID,
+    pub r#type: String,
+    pub typeid: String,
+    pub vendorname: Option<String>,
+    pub vendorid: String,
+    pub productname: Option<String>,
+    pub productid: String,
+    pub blacklisted: String,
+    pub class: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MinigraphqlResponse {
+    pub status: MinigraphStatus,
+    pub timeout: Option<i32>,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectUserInfoInput {
     pub preferred_username: Option<String>,
     pub email: Option<String>,
     pub avatar: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Dockermutations {
-    pub start: Dockercontainer,
-    pub stop: Dockercontainer,
+pub struct ArrayDisk {
+    pub id: PrefixedID,
+    pub idx: i32,
+    pub name: Option<String>,
+    pub device: Option<String>,
+    pub size: Option<i64>,
+    pub status: Option<ArrayDiskStatus>,
+    pub rotational: Option<bool>,
+    pub temp: Option<i32>,
+    pub num_reads: Option<i64>,
+    pub num_writes: Option<i64>,
+    pub num_errors: Option<i64>,
+    pub fs_size: Option<i64>,
+    pub fs_free: Option<i64>,
+    pub fs_used: Option<i64>,
+    pub exportable: Option<bool>,
+    pub r#type: ArrayDiskType,
+    pub warning: Option<i32>,
+    pub critical: Option<i32>,
+    pub fs_type: Option<String>,
+    pub comment: Option<String>,
+    pub format: Option<String>,
+    pub transport: Option<String>,
+    pub color: Option<ArrayDiskFsColor>,
+    pub is_spinning: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Organizercontainerresource {
-    pub id: String,
-    pub r#type: String,
-    pub name: String,
-    pub meta: Option<Dockercontainer>,
+pub struct ArrayStateInput {
+    pub desired_state: Option<ArrayStateInputState>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Capacity {
-    pub free: String,
-    pub used: String,
-    pub total: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Minigraphqlresponse {
-    pub status: Minigraphstatus,
-    pub timeout: Option<i32>,
+pub struct Config {
+    pub id: PrefixedID,
+    pub valid: Option<bool>,
     pub error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Oidcconfiguration {
-    pub providers: Vec<Oidcprovider>,
-    pub default_allowed_origins: Option<Vec<String>>,
+pub struct Info {
+    pub id: PrefixedID,
+    pub time: String,
+    pub baseboard: InfoBaseboard,
+    pub cpu: InfoCpu,
+    pub devices: InfoDevices,
+    pub display: InfoDisplay,
+    pub machine_id: Option<String>,
+    pub memory: InfoMemory,
+    pub os: InfoOs,
+    pub system: InfoSystem,
+    pub versions: InfoVersions,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Remoteaccess {
-    pub access_type: WanAccessType,
-    pub forward_type: Option<WanForwardType>,
-    pub port: Option<i32>,
+pub struct InitiateFlashBackupInput {
+    pub remote_name: Option<String>,
+    pub source_path: Option<String>,
+    pub destination_path: Option<String>,
+    pub options: Option<Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infodisplay {
-    pub id: Prefixedid,
-    pub case: Infodisplaycase,
-    pub theme: Themename,
-    pub unit: Temperature,
-    pub scale: bool,
-    pub tabs: bool,
-    pub resize: bool,
-    pub wwn: bool,
-    pub total: bool,
-    pub usage: bool,
-    pub text: bool,
-    pub warning: i32,
-    pub critical: i32,
-    pub hot: i32,
-    pub max: Option<i32>,
-    pub locale: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infoversions {
-    pub id: Prefixedid,
-    pub core: Coreversions,
-    pub packages: Option<Packageversions>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Accessurl {
-    pub r#type: UrlType,
-    pub name: Option<String>,
-    pub ipv4: Option<Url>,
-    pub ipv6: Option<Url>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notificationdata {
-    pub title: Option<String>,
-    pub subject: Option<String>,
-    pub description: Option<String>,
-    pub importance: Option<Notificationimportance>,
-    pub link: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infobaseboard {
-    pub id: Prefixedid,
-    pub manufacturer: Option<String>,
-    pub model: Option<String>,
-    pub version: Option<String>,
-    pub serial: Option<String>,
-    pub asset_tag: Option<String>,
-    pub mem_max: Option<f64>,
-    pub mem_slots: Option<f64>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infoos {
-    pub id: Prefixedid,
+pub struct InfoOs {
+    pub id: PrefixedID,
     pub platform: Option<String>,
     pub distro: Option<String>,
     pub release: Option<String>,
@@ -617,60 +673,34 @@ pub struct Infoos {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Useraccount {
-    pub id: Prefixedid,
-    pub name: String,
-    pub description: String,
-    pub roles: Vec<Role>,
-    pub permissions: Option<Vec<Permission>>,
+pub struct PluginManagementInput {
+    pub names: Option<Vec<String>>,
+    pub bundled: Option<bool>,
+    pub restart: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infodevices {
-    pub id: Prefixedid,
-    pub gpu: Option<Vec<Infogpu>>,
-    pub network: Option<Vec<Infonetwork>>,
-    pub pci: Option<Vec<Infopci>>,
-    pub usb: Option<Vec<Infousb>>,
+pub struct DockerMutations {
+    pub start: DockerContainer,
+    pub stop: DockerContainer,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Apiconfig {
-    pub version: String,
-    pub extra_origins: Vec<String>,
-    pub sandbox: Option<bool>,
-    pub sso_sub_ids: Vec<String>,
-    pub plugins: Vec<String>,
+pub struct ContainerHostConfig {
+    pub network_mode: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Activationcode {
-    pub code: Option<String>,
-    pub partner_name: Option<String>,
-    pub partner_url: Option<String>,
-    pub server_name: Option<String>,
-    pub sys_model: Option<String>,
-    pub comment: Option<String>,
-    pub header: Option<String>,
-    pub headermetacolor: Option<String>,
-    pub background: Option<String>,
-    pub show_banner_gradient: Option<bool>,
-    pub theme: Option<String>,
+pub struct CreateApiKeyInput {
+    pub name: Option<String>,
+    pub description: Option<String>,
+    pub roles: Option<Vec<Role>>,
+    pub permissions: Option<Vec<AddPermissionInput>>,
+    pub overwrite: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Theme {
-    pub name: Themename,
-    pub show_banner_image: bool,
-    pub show_banner_gradient: bool,
-    pub show_header_description: bool,
-    pub header_background_color: Option<String>,
-    pub header_primary_text_color: Option<String>,
-    pub header_secondary_text_color: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Paritycheckmutations {
+pub struct ParityCheckMutations {
     pub start: Value,
     pub pause: Value,
     pub resume: Value,
@@ -678,44 +708,28 @@ pub struct Paritycheckmutations {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Resolvedorganizerfolder {
-    pub id: String,
-    pub r#type: String,
-    pub name: String,
-    pub children: Vec<Resolvedorganizerentry>,
+pub struct PackageVersions {
+    pub openssl: Option<String>,
+    pub node: Option<String>,
+    pub npm: Option<String>,
+    pub pm2: Option<String>,
+    pub git: Option<String>,
+    pub nginx: Option<String>,
+    pub php: Option<String>,
+    pub docker: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Updateapikeyinput {
-    pub id: Option<Prefixedid>,
-    pub name: Option<String>,
-    pub description: Option<String>,
-    pub roles: Option<Vec<Role>>,
-    pub permissions: Option<Vec<Addpermissioninput>>,
+pub struct ProfileModel {
+    pub id: PrefixedID,
+    pub username: String,
+    pub url: String,
+    pub avatar: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Dockercontainer {
-    pub id: Prefixedid,
-    pub names: Vec<String>,
-    pub image: String,
-    pub image_id: String,
-    pub command: String,
-    pub created: i32,
-    pub ports: Vec<Containerport>,
-    pub size_root_fs: Option<i64>,
-    pub labels: Option<Value>,
-    pub state: Containerstate,
-    pub status: String,
-    pub host_config: Option<Containerhostconfig>,
-    pub network_settings: Option<Value>,
-    pub mounts: Option<Vec<Value>>,
-    pub auto_start: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Dockernetwork {
-    pub id: Prefixedid,
+pub struct DockerNetwork {
+    pub id: PrefixedID,
     pub name: String,
     pub created: String,
     pub scope: String,
@@ -733,15 +747,843 @@ pub struct Dockernetwork {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Resolvedorganizerview {
-    pub id: String,
-    pub name: String,
-    pub root: Resolvedorganizerentry,
-    pub prefs: Option<Value>,
+pub struct ArrayCapacity {
+    pub kilobytes: Capacity,
+    pub disks: Capacity,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Organizerresource {
+pub struct ApiKeyFormSettings {
+    pub id: PrefixedID,
+    pub data_schema: Value,
+    pub ui_schema: Value,
+    pub values: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UPSBattery {
+    pub charge_level: i32,
+    pub estimated_runtime: i32,
+    pub health: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UPSDevice {
+    pub id: String,
+    pub name: String,
+    pub model: String,
+    pub status: String,
+    pub battery: UPSBattery,
+    pub power: UPSPower,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SsoSettings {
+    pub id: PrefixedID,
+    pub oidc_providers: Vec<OidcProvider>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LogFile {
+    pub name: String,
+    pub path: String,
+    pub size: i32,
+    pub modified_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcProvider {
+    pub id: PrefixedID,
+    pub name: String,
+    pub client_id: String,
+    pub client_secret: Option<String>,
+    pub issuer: Option<String>,
+    pub authorization_endpoint: Option<String>,
+    pub token_endpoint: Option<String>,
+    pub jwks_uri: Option<String>,
+    pub scopes: Vec<String>,
+    pub authorization_rules: Option<Vec<OidcAuthorizationRule>>,
+    pub authorization_rule_mode: Option<AuthorizationRuleMode>,
+    pub button_text: Option<String>,
+    pub button_icon: Option<String>,
+    pub button_variant: Option<String>,
+    pub button_style: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Network {
+    pub id: PrefixedID,
+    pub access_urls: Option<Vec<AccessUrl>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Server {
+    pub id: PrefixedID,
+    pub owner: ProfileModel,
+    pub guid: String,
+    pub apikey: String,
+    pub name: String,
+    pub status: ServerStatus,
+    pub wanip: String,
+    pub lanip: String,
+    pub localurl: String,
+    pub remoteurl: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreateRCloneRemoteInput {
+    pub name: Option<String>,
+    pub r#type: Option<String>,
+    pub parameters: Option<Value>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DeleteRCloneRemoteInput {
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloudResponse {
+    pub status: String,
+    pub ip: Option<String>,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcSessionValidation {
+    pub valid: bool,
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Owner {
+    pub username: String,
+    pub url: String,
+    pub avatar: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RemoveRoleFromApiKeyInput {
+    pub api_key_id: Option<PrefixedID>,
+    pub role: Option<Role>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UserAccount {
+    pub id: PrefixedID,
+    pub name: String,
+    pub description: String,
+    pub roles: Vec<Role>,
+    pub permissions: Option<Vec<Permission>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoBaseboard {
+    pub id: PrefixedID,
+    pub manufacturer: Option<String>,
+    pub model: Option<String>,
+    pub version: Option<String>,
+    pub serial: Option<String>,
+    pub asset_tag: Option<String>,
+    pub mem_max: Option<f64>,
+    pub mem_slots: Option<f64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Plugin {
+    pub name: String,
+    pub version: String,
+    pub has_api_module: Option<bool>,
+    pub has_cli_module: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LogFileContent {
+    pub path: String,
+    pub content: String,
+    pub total_lines: i32,
+    pub start_line: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyMutations {
+    pub create: ApiKey,
+    pub add_role: bool,
+    pub remove_role: bool,
+    pub delete: bool,
+    pub update: ApiKey,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Notifications {
+    pub id: PrefixedID,
+    pub overview: NotificationOverview,
+    pub list: Vec<Notification>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RCloneDrive {
+    pub name: String,
+    pub options: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessUrlObject {
+    pub ipv4: Option<String>,
+    pub ipv6: Option<String>,
+    pub r#type: UrlType,
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RemoteAccess {
+    pub access_type: WanAccessType,
+    pub forward_type: Option<WanForwardType>,
+    pub port: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DockerContainer {
+    pub id: PrefixedID,
+    pub names: Vec<String>,
+    pub image: String,
+    pub image_id: String,
+    pub command: String,
+    pub created: i32,
+    pub ports: Vec<ContainerPort>,
+    pub size_root_fs: Option<i64>,
+    pub labels: Option<Value>,
+    pub state: ContainerState,
+    pub status: String,
+    pub host_config: Option<ContainerHostConfig>,
+    pub network_settings: Option<Value>,
+    pub mounts: Option<Vec<Value>>,
+    pub auto_start: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateSettingsResponse {
+    pub restart_required: bool,
+    pub values: Value,
+    pub warnings: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Share {
+    pub id: PrefixedID,
+    pub name: Option<String>,
+    pub free: Option<i64>,
+    pub used: Option<i64>,
+    pub size: Option<i64>,
+    pub include: Option<Vec<String>>,
+    pub exclude: Option<Vec<String>>,
+    pub cache: Option<bool>,
+    pub name_orig: Option<String>,
+    pub comment: Option<String>,
+    pub allocator: Option<String>,
+    pub split_level: Option<String>,
+    pub floor: Option<String>,
+    pub cow: Option<String>,
+    pub color: Option<String>,
+    pub luks_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoCpu {
+    pub id: PrefixedID,
+    pub manufacturer: Option<String>,
+    pub brand: Option<String>,
+    pub vendor: Option<String>,
+    pub family: Option<String>,
+    pub model: Option<String>,
+    pub stepping: Option<i32>,
+    pub revision: Option<String>,
+    pub voltage: Option<String>,
+    pub speed: Option<f64>,
+    pub speedmin: Option<f64>,
+    pub speedmax: Option<f64>,
+    pub threads: Option<i32>,
+    pub cores: Option<i32>,
+    pub processors: Option<i32>,
+    pub socket: Option<String>,
+    pub cache: Option<Value>,
+    pub flags: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoNetwork {
+    pub id: PrefixedID,
+    pub iface: String,
+    pub model: Option<String>,
+    pub vendor: Option<String>,
+    pub mac: Option<String>,
+    pub r#virtual: Option<bool>,
+    pub speed: Option<String>,
+    pub dhcp: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSettingsInput {
+    pub access_type: Option<WanAccessType>,
+    pub forward_type: Option<WanForwardType>,
+    pub port: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OrganizerContainerResource {
+    pub id: String,
+    pub r#type: String,
+    pub name: String,
+    pub meta: Option<DockerContainer>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Permission {
+    pub resource: Resource,
+    pub actions: Vec<AuthAction>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Vms {
+    pub id: PrefixedID,
+    pub domains: Option<Vec<VmDomain>>,
+    pub domain: Option<Vec<VmDomain>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolvedOrganizerFolder {
+    pub id: String,
+    pub r#type: String,
+    pub name: String,
+    pub children: Vec<ResolvedOrganizerEntry>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSignInInput {
+    pub api_key: Option<String>,
+    pub user_info: Option<ConnectUserInfoInput>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PublicPartnerInfo {
+    pub partner_name: Option<String>,
+    pub has_partner_logo: bool,
+    pub partner_url: Option<String>,
+    pub partner_logo_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Query {
+    pub api_keys: Vec<ApiKey>,
+    pub api_key: Option<ApiKey>,
+    pub api_key_possible_roles: Vec<Role>,
+    pub api_key_possible_permissions: Vec<Permission>,
+    pub get_permissions_for_roles: Vec<Permission>,
+    pub preview_effective_permissions: Vec<Permission>,
+    pub get_available_auth_actions: Vec<AuthAction>,
+    pub get_api_key_creation_form_schema: ApiKeyFormSettings,
+    pub config: Config,
+    pub flash: Flash,
+    pub me: UserAccount,
+    pub notifications: Notifications,
+    pub online: bool,
+    pub owner: Owner,
+    pub registration: Option<Registration>,
+    pub server: Option<Server>,
+    pub servers: Vec<Server>,
+    pub services: Vec<Service>,
+    pub shares: Vec<Share>,
+    pub vars: Vars,
+    pub is_initial_setup: bool,
+    pub vms: Vms,
+    pub parity_history: Vec<ParityCheck>,
+    pub array: UnraidArray,
+    pub customization: Option<Customization>,
+    pub public_partner_info: Option<PublicPartnerInfo>,
+    pub public_theme: Theme,
+    pub docker: Docker,
+    pub disks: Vec<Disk>,
+    pub disk: Disk,
+    pub rclone: RCloneBackupSettings,
+    pub info: Info,
+    pub log_files: Vec<LogFile>,
+    pub log_file: LogFileContent,
+    pub settings: Settings,
+    pub is_s_s_o_enabled: bool,
+    pub public_oidc_providers: Vec<PublicOidcProvider>,
+    pub oidc_providers: Vec<OidcProvider>,
+    pub oidc_provider: Option<OidcProvider>,
+    pub oidc_configuration: OidcConfiguration,
+    pub validate_oidc_session: OidcSessionValidation,
+    pub metrics: Metrics,
+    pub ups_devices: Vec<UPSDevice>,
+    pub ups_device_by_id: Option<UPSDevice>,
+    pub ups_configuration: UPSConfiguration,
+    pub plugins: Vec<Plugin>,
+    pub remote_access: RemoteAccess,
+    pub connect: Connect,
+    pub network: Network,
+    pub cloud: Cloud,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoDevices {
+    pub id: PrefixedID,
+    pub gpu: Option<Vec<InfoGpu>>,
+    pub network: Option<Vec<InfoNetwork>>,
+    pub pci: Option<Vec<InfoPci>>,
+    pub usb: Option<Vec<InfoUsb>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MemoryUtilization {
+    pub id: PrefixedID,
+    pub total: i64,
+    pub used: i64,
+    pub free: i64,
+    pub available: i64,
+    pub active: i64,
+    pub buffcache: i64,
+    pub percent_total: f64,
+    pub swap_total: i64,
+    pub swap_used: i64,
+    pub swap_free: i64,
+    pub percent_swap_total: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSettings {
+    pub id: PrefixedID,
+    pub data_schema: Value,
+    pub ui_schema: Value,
+    pub values: ConnectSettingsValues,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RCloneRemote {
+    pub name: String,
+    pub r#type: String,
+    pub parameters: Value,
+    pub config: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKey {
+    pub id: PrefixedID,
+    pub key: String,
+    pub name: String,
+    pub description: Option<String>,
+    pub roles: Vec<Role>,
+    pub created_at: String,
+    pub permissions: Vec<Permission>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoDisplay {
+    pub id: PrefixedID,
+    pub case: InfoDisplayCase,
+    pub theme: ThemeName,
+    pub unit: Temperature,
+    pub scale: bool,
+    pub tabs: bool,
+    pub resize: bool,
+    pub wwn: bool,
+    pub total: bool,
+    pub usage: bool,
+    pub text: bool,
+    pub warning: i32,
+    pub critical: i32,
+    pub hot: i32,
+    pub max: Option<i32>,
+    pub locale: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UnraidArray {
+    pub id: PrefixedID,
+    pub state: ArrayState,
+    pub capacity: ArrayCapacity,
+    pub boot: Option<ArrayDisk>,
+    pub parities: Vec<ArrayDisk>,
+    pub parity_check_status: ParityCheck,
+    pub disks: Vec<ArrayDisk>,
+    pub caches: Vec<ArrayDisk>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RCloneMutations {
+    pub create_r_clone_remote: RCloneRemote,
+    pub delete_r_clone_remote: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExplicitStatusItem {
+    pub name: String,
+    pub update_status: UpdateStatus,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolvedOrganizerV1 {
+    pub version: f64,
+    pub views: Vec<ResolvedOrganizerView>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CoreVersions {
+    pub unraid: Option<String>,
+    pub api: Option<String>,
+    pub kernel: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AddRoleForApiKeyInput {
+    pub api_key_id: Option<PrefixedID>,
+    pub role: Option<Role>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Theme {
+    pub name: ThemeName,
+    pub show_banner_image: bool,
+    pub show_banner_gradient: bool,
+    pub show_header_description: bool,
+    pub header_background_color: Option<String>,
+    pub header_primary_text_color: Option<String>,
+    pub header_secondary_text_color: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Flash {
+    pub id: PrefixedID,
+    pub guid: String,
+    pub vendor: String,
+    pub product: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UPSConfiguration {
+    pub service: Option<String>,
+    pub ups_cable: Option<String>,
+    pub custom_ups_cable: Option<String>,
+    pub ups_type: Option<String>,
+    pub device: Option<String>,
+    pub override_ups_capacity: Option<i32>,
+    pub battery_level: Option<i32>,
+    pub minutes: Option<i32>,
+    pub timeout: Option<i32>,
+    pub kill_ups: Option<String>,
+    pub nis_ip: Option<String>,
+    pub net_server: Option<String>,
+    pub ups_name: Option<String>,
+    pub model_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ActivationCode {
+    pub code: Option<String>,
+    pub partner_name: Option<String>,
+    pub partner_url: Option<String>,
+    pub server_name: Option<String>,
+    pub sys_model: Option<String>,
+    pub comment: Option<String>,
+    pub header: Option<String>,
+    pub headermetacolor: Option<String>,
+    pub background: Option<String>,
+    pub show_banner_gradient: Option<bool>,
+    pub theme: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RCloneBackupConfigForm {
+    pub id: String,
+    pub data_schema: Value,
+    pub ui_schema: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Disk {
+    pub id: PrefixedID,
+    pub device: String,
+    pub r#type: String,
+    pub name: String,
+    pub vendor: String,
+    pub size: f64,
+    pub bytes_per_sector: f64,
+    pub total_cylinders: f64,
+    pub total_heads: f64,
+    pub total_sectors: f64,
+    pub total_tracks: f64,
+    pub tracks_per_cylinder: f64,
+    pub sectors_per_track: f64,
+    pub firmware_revision: String,
+    pub serial_num: String,
+    pub interface_type: DiskInterfaceType,
+    pub smart_status: DiskSmartStatus,
+    pub temperature: Option<f64>,
+    pub partitions: Vec<DiskPartition>,
+    pub is_spinning: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateApiKeyInput {
+    pub id: Option<PrefixedID>,
+    pub name: Option<String>,
+    pub description: Option<String>,
+    pub roles: Option<Vec<Role>>,
+    pub permissions: Option<Vec<AddPermissionInput>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MemoryLayout {
+    pub id: PrefixedID,
+    pub size: i64,
+    pub bank: Option<String>,
+    pub r#type: Option<String>,
+    pub clock_speed: Option<i32>,
+    pub part_num: Option<String>,
+    pub serial_num: Option<String>,
+    pub manufacturer: Option<String>,
+    pub form_factor: Option<String>,
+    pub voltage_configured: Option<i32>,
+    pub voltage_min: Option<i32>,
+    pub voltage_max: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoVersions {
+    pub id: PrefixedID,
+    pub core: CoreVersions,
+    pub packages: Option<PackageVersions>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Cloud {
+    pub error: Option<String>,
+    pub api_key: ApiKeyResponse,
+    pub relay: Option<RelayResponse>,
+    pub minigraphql: MinigraphqlResponse,
+    pub cloud: CloudResponse,
+    pub allowed_origins: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Service {
+    pub id: PrefixedID,
+    pub name: Option<String>,
+    pub online: Option<bool>,
+    pub uptime: Option<Uptime>,
+    pub version: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoSystem {
+    pub id: PrefixedID,
+    pub manufacturer: Option<String>,
+    pub model: Option<String>,
+    pub version: Option<String>,
+    pub serial: Option<String>,
+    pub uuid: Option<String>,
+    pub sku: Option<String>,
+    pub r#virtual: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelayResponse {
+    pub status: String,
+    pub timeout: Option<String>,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Mutation {
+    pub create_notification: Notification,
+    pub delete_notification: NotificationOverview,
+    pub delete_archived_notifications: NotificationOverview,
+    pub archive_notification: Notification,
+    pub archive_notifications: NotificationOverview,
+    pub archive_all: NotificationOverview,
+    pub unread_notification: Notification,
+    pub unarchive_notifications: NotificationOverview,
+    pub unarchive_all: NotificationOverview,
+    pub recalculate_overview: NotificationOverview,
+    pub array: ArrayMutations,
+    pub docker: DockerMutations,
+    pub vm: VmMutations,
+    pub parity_check: ParityCheckMutations,
+    pub api_key: ApiKeyMutations,
+    pub rclone: RCloneMutations,
+    pub initiate_flash_backup: FlashBackupStatus,
+    pub update_settings: UpdateSettingsResponse,
+    pub configure_ups: bool,
+    pub add_plugin: bool,
+    pub remove_plugin: bool,
+    pub update_api_settings: ConnectSettingsValues,
+    pub connect_sign_in: bool,
+    pub connect_sign_out: bool,
+    pub setup_remote_access: bool,
+    pub enable_dynamic_remote_access: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Connect {
+    pub id: PrefixedID,
+    pub dynamic_remote_access: DynamicRemoteAccessStatus,
+    pub settings: ConnectSettings,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SetupRemoteAccessInput {
+    pub access_type: Option<WanAccessType>,
+    pub forward_type: Option<WanForwardType>,
+    pub port: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcAuthorizationRule {
+    pub claim: String,
+    pub operator: AuthorizationOperator,
+    pub value: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessUrl {
+    pub r#type: UrlType,
+    pub name: Option<String>,
+    pub ipv4: Option<URL>,
+    pub ipv6: Option<URL>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessUrlObjectInput {
+    pub ipv4: Option<String>,
+    pub ipv6: Option<String>,
+    pub r#type: Option<UrlType>,
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArrayMutations {
+    pub set_state: UnraidArray,
+    pub add_disk_to_array: UnraidArray,
+    pub remove_disk_from_array: UnraidArray,
+    pub mount_array_disk: ArrayDisk,
+    pub unmount_array_disk: ArrayDisk,
+    pub clear_array_disk_statistics: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RCloneConfigFormInput {
+    pub provider_type: Option<String>,
+    pub show_advanced: Option<bool>,
+    pub parameters: Option<Value>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NotificationCounts {
+    pub info: i32,
+    pub warning: i32,
+    pub alert: i32,
+    pub total: i32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KeyFile {
+    pub location: Option<String>,
+    pub contents: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Metrics {
+    pub id: PrefixedID,
+    pub cpu: Option<CpuUtilization>,
+    pub memory: Option<MemoryUtilization>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcConfiguration {
+    pub providers: Vec<OidcProvider>,
+    pub default_allowed_origins: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyResponse {
+    pub valid: bool,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoGpu {
+    pub id: PrefixedID,
+    pub r#type: String,
+    pub typeid: String,
+    pub blacklisted: bool,
+    pub class: String,
+    pub productid: String,
+    pub vendorname: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CpuLoad {
+    pub percent_total: f64,
+    pub percent_user: f64,
+    pub percent_system: f64,
+    pub percent_nice: f64,
+    pub percent_idle: f64,
+    pub percent_irq: f64,
+    pub percent_guest: f64,
+    pub percent_steal: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSettingsValues {
+    pub access_type: WanAccessType,
+    pub forward_type: Option<WanForwardType>,
+    pub port: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Settings {
+    pub id: PrefixedID,
+    pub unified: UnifiedSettings,
+    pub sso: SsoSettings,
+    pub api: ApiConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Docker {
+    pub id: PrefixedID,
+    pub containers: Vec<DockerContainer>,
+    pub networks: Vec<DockerNetwork>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NotificationFilter {
+    pub importance: Option<NotificationImportance>,
+    pub r#type: Option<NotificationType>,
+    pub offset: Option<i32>,
+    pub limit: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Uptime {
+    pub timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ParityCheck {
+    pub date: Option<String>,
+    pub duration: Option<i32>,
+    pub speed: Option<String>,
+    pub status: ParityCheckStatus,
+    pub errors: Option<i32>,
+    pub progress: Option<i32>,
+    pub correcting: Option<bool>,
+    pub paused: Option<bool>,
+    pub running: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OrganizerResource {
     pub id: String,
     pub r#type: String,
     pub name: String,
@@ -749,30 +1591,8 @@ pub struct Organizerresource {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Oidcsessionvalidation {
-    pub valid: bool,
-    pub username: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Network {
-    pub id: Prefixedid,
-    pub access_urls: Option<Vec<Accessurl>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Registration {
-    pub id: Prefixedid,
-    pub r#type: Option<Registrationtype>,
-    pub key_file: Option<Keyfile>,
-    pub state: Option<Registrationstate>,
-    pub expiration: Option<String>,
-    pub update_expiration: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Vars {
-    pub id: Prefixedid,
+    pub id: PrefixedID,
     pub version: Option<String>,
     pub max_arraysz: Option<i32>,
     pub max_cachesz: Option<i32>,
@@ -859,7 +1679,7 @@ pub struct Vars {
     pub safe_mode: Option<bool>,
     pub start_mode: Option<String>,
     pub config_valid: Option<bool>,
-    pub config_error: Option<Configerrorstate>,
+    pub config_error: Option<ConfigErrorState>,
     pub join_status: Option<String>,
     pub device_count: Option<i32>,
     pub flash_guid: Option<String>,
@@ -868,8 +1688,8 @@ pub struct Vars {
     pub reg_check: Option<String>,
     pub reg_file: Option<String>,
     pub reg_guid: Option<String>,
-    pub reg_ty: Option<Registrationtype>,
-    pub reg_state: Option<Registrationstate>,
+    pub reg_ty: Option<RegistrationType>,
+    pub reg_state: Option<RegistrationState>,
     pub reg_to: Option<String>,
     pub reg_tm: Option<String>,
     pub reg_tm2: Option<String>,
@@ -918,435 +1738,49 @@ pub struct Vars {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Apikeymutations {
-    pub create: Apikey,
-    pub add_role: bool,
-    pub remove_role: bool,
-    pub delete: bool,
-    pub update: Apikey,
+pub struct DeleteApiKeyInput {
+    pub ids: Option<Vec<PrefixedID>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infonetwork {
-    pub id: Prefixedid,
-    pub iface: String,
-    pub model: Option<String>,
-    pub vendor: Option<String>,
-    pub mac: Option<String>,
-    pub r#virtual: Option<bool>,
-    pub speed: Option<String>,
-    pub dhcp: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Oidcauthorizationrule {
-    pub claim: String,
-    pub operator: Authorizationoperator,
-    pub value: Vec<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Cpuutilization {
-    pub id: Prefixedid,
+pub struct CpuUtilization {
+    pub id: PrefixedID,
     pub percent_total: f64,
-    pub cpus: Vec<Cpuload>,
+    pub cpus: Vec<CpuLoad>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Upsconfiginput {
-    pub service: Option<Upsservicestate>,
-    pub ups_cable: Option<Upscabletype>,
-    pub custom_ups_cable: Option<String>,
-    pub ups_type: Option<Upstype>,
-    pub device: Option<String>,
-    pub override_ups_capacity: Option<i32>,
-    pub battery_level: Option<i32>,
-    pub minutes: Option<i32>,
-    pub timeout: Option<i32>,
-    pub kill_ups: Option<Upskillpower>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Diskpartition {
-    pub name: String,
-    pub fs_type: Diskfstype,
-    pub size: f64,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Arraycapacity {
-    pub kilobytes: Capacity,
-    pub disks: Capacity,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Flash {
-    pub id: Prefixedid,
-    pub guid: String,
-    pub vendor: String,
-    pub product: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Containerhostconfig {
-    pub network_mode: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connectsignininput {
-    pub api_key: Option<String>,
-    pub user_info: Option<Connectuserinfoinput>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Arraydisk {
-    pub id: Prefixedid,
-    pub idx: i32,
-    pub name: Option<String>,
-    pub device: Option<String>,
-    pub size: Option<i64>,
-    pub status: Option<Arraydiskstatus>,
-    pub rotational: Option<bool>,
-    pub temp: Option<i32>,
-    pub num_reads: Option<i64>,
-    pub num_writes: Option<i64>,
-    pub num_errors: Option<i64>,
-    pub fs_size: Option<i64>,
-    pub fs_free: Option<i64>,
-    pub fs_used: Option<i64>,
-    pub exportable: Option<bool>,
-    pub r#type: Arraydisktype,
-    pub warning: Option<i32>,
-    pub critical: Option<i32>,
-    pub fs_type: Option<String>,
-    pub comment: Option<String>,
-    pub format: Option<String>,
-    pub transport: Option<String>,
-    pub color: Option<Arraydiskfscolor>,
-    pub is_spinning: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Accessurlobjectinput {
-    pub ipv4: Option<String>,
-    pub ipv6: Option<String>,
-    pub r#type: Option<UrlType>,
-    pub name: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Deleteapikeyinput {
-    pub ids: Option<Vec<Prefixedid>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Dynamicremoteaccessstatus {
-    pub enabled_type: Dynamicremoteaccesstype,
-    pub running_type: Dynamicremoteaccesstype,
-    pub error: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Service {
-    pub id: Prefixedid,
-    pub name: Option<String>,
-    pub online: Option<bool>,
-    pub uptime: Option<Uptime>,
-    pub version: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Memoryutilization {
-    pub id: Prefixedid,
-    pub total: i64,
-    pub used: i64,
-    pub free: i64,
-    pub available: i64,
-    pub active: i64,
-    pub buffcache: i64,
-    pub percent_total: f64,
-    pub swap_total: i64,
-    pub swap_used: i64,
-    pub swap_free: i64,
-    pub percent_swap_total: f64,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Mutation {
-    pub create_notification: Notification,
-    pub delete_notification: Notificationoverview,
-    pub delete_archived_notifications: Notificationoverview,
-    pub archive_notification: Notification,
-    pub archive_notifications: Notificationoverview,
-    pub archive_all: Notificationoverview,
-    pub unread_notification: Notification,
-    pub unarchive_notifications: Notificationoverview,
-    pub unarchive_all: Notificationoverview,
-    pub recalculate_overview: Notificationoverview,
-    pub array: Arraymutations,
-    pub docker: Dockermutations,
-    pub vm: Vmmutations,
-    pub parity_check: Paritycheckmutations,
-    pub api_key: Apikeymutations,
-    pub rclone: Rclonemutations,
-    pub initiate_flash_backup: Flashbackupstatus,
-    pub update_settings: Updatesettingsresponse,
-    pub configure_ups: bool,
-    pub add_plugin: bool,
-    pub remove_plugin: bool,
-    pub update_api_settings: Connectsettingsvalues,
-    pub connect_sign_in: bool,
-    pub connect_sign_out: bool,
-    pub setup_remote_access: bool,
-    pub enable_dynamic_remote_access: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notificationoverview {
-    pub unread: Notificationcounts,
-    pub archive: Notificationcounts,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rclonemutations {
-    pub create_r_clone_remote: Rcloneremote,
-    pub delete_r_clone_remote: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Share {
-    pub id: Prefixedid,
-    pub name: Option<String>,
-    pub free: Option<i64>,
-    pub used: Option<i64>,
-    pub size: Option<i64>,
-    pub include: Option<Vec<String>>,
-    pub exclude: Option<Vec<String>>,
-    pub cache: Option<bool>,
-    pub name_orig: Option<String>,
-    pub comment: Option<String>,
-    pub allocator: Option<String>,
-    pub split_level: Option<String>,
-    pub floor: Option<String>,
-    pub cow: Option<String>,
-    pub color: Option<String>,
-    pub luks_status: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Unifiedsettings {
-    pub id: Prefixedid,
-    pub data_schema: Value,
-    pub ui_schema: Value,
-    pub values: Value,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Updatesettingsresponse {
-    pub restart_required: bool,
-    pub values: Value,
-    pub warnings: Option<Vec<String>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Flashbackupstatus {
-    pub status: String,
-    pub job_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Settings {
-    pub id: Prefixedid,
-    pub unified: Unifiedsettings,
-    pub sso: Ssosettings,
-    pub api: Apiconfig,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Keyfile {
-    pub location: Option<String>,
-    pub contents: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Removerolefromapikeyinput {
-    pub api_key_id: Option<Prefixedid>,
-    pub role: Option<Role>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Memorylayout {
-    pub id: Prefixedid,
-    pub size: i64,
-    pub bank: Option<String>,
-    pub r#type: Option<String>,
-    pub clock_speed: Option<i32>,
-    pub part_num: Option<String>,
-    pub serial_num: Option<String>,
-    pub manufacturer: Option<String>,
-    pub form_factor: Option<String>,
-    pub voltage_configured: Option<i32>,
-    pub voltage_min: Option<i32>,
-    pub voltage_max: Option<i32>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infousb {
-    pub id: Prefixedid,
+pub struct InfoUsb {
+    pub id: PrefixedID,
     pub name: String,
     pub bus: Option<String>,
     pub device: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Publicoidcprovider {
-    pub id: String,
-    pub name: String,
-    pub button_text: Option<String>,
-    pub button_icon: Option<String>,
-    pub button_variant: Option<String>,
-    pub button_style: Option<String>,
+pub struct UPSConfigInput {
+    pub service: Option<UPSServiceState>,
+    pub ups_cable: Option<UPSCableType>,
+    pub custom_ups_cable: Option<String>,
+    pub ups_type: Option<UPSType>,
+    pub device: Option<String>,
+    pub override_ups_capacity: Option<i32>,
+    pub battery_level: Option<i32>,
+    pub minutes: Option<i32>,
+    pub timeout: Option<i32>,
+    pub kill_ups: Option<UPSKillPower>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Cloudresponse {
-    pub status: String,
-    pub ip: Option<String>,
+pub struct DynamicRemoteAccessStatus {
+    pub enabled_type: DynamicRemoteAccessType,
+    pub running_type: DynamicRemoteAccessType,
     pub error: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Deletercloneremoteinput {
-    pub name: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Apikeyresponse {
-    pub valid: bool,
-    pub error: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rclonebackupsettings {
-    pub config_form: Rclonebackupconfigform,
-    pub drives: Vec<Rclonedrive>,
-    pub remotes: Vec<Rcloneremote>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rclonedrive {
-    pub name: String,
-    pub options: Value,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Cpuload {
-    pub percent_total: f64,
-    pub percent_user: f64,
-    pub percent_system: f64,
-    pub percent_nice: f64,
-    pub percent_idle: f64,
-    pub percent_irq: f64,
-    pub percent_guest: f64,
-    pub percent_steal: f64,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Relayresponse {
-    pub status: String,
-    pub timeout: Option<String>,
-    pub error: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Cloud {
-    pub error: Option<String>,
-    pub api_key: Apikeyresponse,
-    pub relay: Option<Relayresponse>,
-    pub minigraphql: Minigraphqlresponse,
-    pub cloud: Cloudresponse,
-    pub allowed_origins: Vec<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connectsettings {
-    pub id: Prefixedid,
-    pub data_schema: Value,
-    pub ui_schema: Value,
-    pub values: Connectsettingsvalues,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Accessurlinput {
-    pub r#type: Option<UrlType>,
-    pub name: Option<String>,
-    pub ipv4: Option<Url>,
-    pub ipv6: Option<Url>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Unraidarray {
-    pub id: Prefixedid,
-    pub state: Arraystate,
-    pub capacity: Arraycapacity,
-    pub boot: Option<Arraydisk>,
-    pub parities: Vec<Arraydisk>,
-    pub parity_check_status: Paritycheck,
-    pub disks: Vec<Arraydisk>,
-    pub caches: Vec<Arraydisk>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Permission {
-    pub resource: Resource,
-    pub actions: Vec<Authaction>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Plugin {
-    pub name: String,
-    pub version: String,
-    pub has_api_module: Option<bool>,
-    pub has_cli_module: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Arraydiskinput {
-    pub id: Option<Prefixedid>,
-    pub slot: Option<i32>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Addroleforapikeyinput {
-    pub api_key_id: Option<Prefixedid>,
-    pub role: Option<Role>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Packageversions {
-    pub openssl: Option<String>,
-    pub node: Option<String>,
-    pub npm: Option<String>,
-    pub pm2: Option<String>,
-    pub git: Option<String>,
-    pub nginx: Option<String>,
-    pub php: Option<String>,
-    pub docker: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Upsdevice {
-    pub id: String,
-    pub name: String,
-    pub model: String,
-    pub status: String,
-    pub battery: Upsbattery,
-    pub power: Upspower,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infodisplaycase {
-    pub id: Prefixedid,
+pub struct InfoDisplayCase {
+    pub id: PrefixedID,
     pub url: String,
     pub icon: String,
     pub error: String,
@@ -1354,366 +1788,99 @@ pub struct Infodisplaycase {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Vms {
-    pub id: Prefixedid,
-    pub domains: Option<Vec<Vmdomain>>,
-    pub domain: Option<Vec<Vmdomain>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Addpermissioninput {
-    pub resource: Option<Resource>,
-    pub actions: Option<Vec<Authaction>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Accessurlobject {
-    pub ipv4: Option<String>,
-    pub ipv6: Option<String>,
-    pub r#type: UrlType,
+pub struct AccessUrlInput {
+    pub r#type: Option<UrlType>,
     pub name: Option<String>,
+    pub ipv4: Option<URL>,
+    pub ipv6: Option<URL>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Upsbattery {
-    pub charge_level: i32,
-    pub estimated_runtime: i32,
-    pub health: String,
+pub struct FlashBackupStatus {
+    pub status: String,
+    pub job_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infomemory {
-    pub id: Prefixedid,
-    pub layout: Vec<Memorylayout>,
+pub struct Capacity {
+    pub free: String,
+    pub used: String,
+    pub total: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Uptime {
-    pub timestamp: Option<String>,
+pub struct ContainerPort {
+    pub ip: Option<String>,
+    pub private_port: Option<Port>,
+    pub public_port: Option<Port>,
+    pub r#type: ContainerPortType,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Setupremoteaccessinput {
-    pub access_type: Option<WanAccessType>,
-    pub forward_type: Option<WanForwardType>,
-    pub port: Option<i32>,
+pub struct Customization {
+    pub activation_code: Option<ActivationCode>,
+    pub partner_info: Option<PublicPartnerInfo>,
+    pub theme: Theme,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Upsconfiguration {
-    pub service: Option<String>,
-    pub ups_cable: Option<String>,
-    pub custom_ups_cable: Option<String>,
-    pub ups_type: Option<String>,
-    pub device: Option<String>,
-    pub override_ups_capacity: Option<i32>,
-    pub battery_level: Option<i32>,
-    pub minutes: Option<i32>,
-    pub timeout: Option<i32>,
-    pub kill_ups: Option<String>,
-    pub nis_ip: Option<String>,
-    pub net_server: Option<String>,
-    pub ups_name: Option<String>,
-    pub model_name: Option<String>,
+pub struct Subscription {
+    pub notification_added: Notification,
+    pub notifications_overview: NotificationOverview,
+    pub owner_subscription: Owner,
+    pub servers_subscription: Server,
+    pub parity_history_subscription: ParityCheck,
+    pub array_subscription: UnraidArray,
+    pub log_file: LogFileContent,
+    pub system_metrics_cpu: CpuUtilization,
+    pub system_metrics_memory: MemoryUtilization,
+    pub ups_updates: UPSDevice,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connectsettingsinput {
-    pub access_type: Option<WanAccessType>,
-    pub forward_type: Option<WanForwardType>,
-    pub port: Option<i32>,
+pub struct RCloneBackupSettings {
+    pub config_form: RCloneBackupConfigForm,
+    pub drives: Vec<RCloneDrive>,
+    pub remotes: Vec<RCloneRemote>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rclonebackupconfigform {
-    pub id: String,
-    pub data_schema: Value,
-    pub ui_schema: Value,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Apikeyformsettings {
-    pub id: Prefixedid,
+pub struct UnifiedSettings {
+    pub id: PrefixedID,
     pub data_schema: Value,
     pub ui_schema: Value,
     pub values: Value,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Containerport {
-    pub ip: Option<String>,
-    pub private_port: Option<Port>,
-    pub public_port: Option<Port>,
-    pub r#type: Containerporttype,
+pub struct InfoMemory {
+    pub id: PrefixedID,
+    pub layout: Vec<MemoryLayout>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infopci {
-    pub id: Prefixedid,
-    pub r#type: String,
-    pub typeid: String,
-    pub vendorname: Option<String>,
-    pub vendorid: String,
-    pub productname: Option<String>,
-    pub productid: String,
-    pub blacklisted: String,
-    pub class: String,
+pub struct NotificationOverview {
+    pub unread: NotificationCounts,
+    pub archive: NotificationCounts,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notificationcounts {
-    pub info: i32,
-    pub warning: i32,
-    pub alert: i32,
-    pub total: i32,
+pub struct Notification {
+    pub id: PrefixedID,
+    pub title: String,
+    pub subject: String,
+    pub description: String,
+    pub importance: NotificationImportance,
+    pub link: Option<String>,
+    pub r#type: NotificationType,
+    pub timestamp: Option<String>,
+    pub formatted_timestamp: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Owner {
-    pub username: String,
-    pub url: String,
-    pub avatar: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Customization {
-    pub activation_code: Option<Activationcode>,
-    pub partner_info: Option<Publicpartnerinfo>,
-    pub theme: Theme,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Query {
-    pub api_keys: Vec<Apikey>,
-    pub api_key: Option<Apikey>,
-    pub api_key_possible_roles: Vec<Role>,
-    pub api_key_possible_permissions: Vec<Permission>,
-    pub get_permissions_for_roles: Vec<Permission>,
-    pub preview_effective_permissions: Vec<Permission>,
-    pub get_available_auth_actions: Vec<Authaction>,
-    pub get_api_key_creation_form_schema: Apikeyformsettings,
-    pub config: Config,
-    pub flash: Flash,
-    pub me: Useraccount,
-    pub notifications: Notifications,
-    pub online: bool,
-    pub owner: Owner,
-    pub registration: Option<Registration>,
-    pub server: Option<Server>,
-    pub servers: Vec<Server>,
-    pub services: Vec<Service>,
-    pub shares: Vec<Share>,
-    pub vars: Vars,
-    pub is_initial_setup: bool,
-    pub vms: Vms,
-    pub parity_history: Vec<Paritycheck>,
-    pub array: Unraidarray,
-    pub customization: Option<Customization>,
-    pub public_partner_info: Option<Publicpartnerinfo>,
-    pub public_theme: Theme,
-    pub docker: Docker,
-    pub disks: Vec<Disk>,
-    pub disk: Disk,
-    pub rclone: Rclonebackupsettings,
-    pub info: Info,
-    pub log_files: Vec<Logfile>,
-    pub log_file: Logfilecontent,
-    pub settings: Settings,
-    pub is_s_s_o_enabled: bool,
-    pub public_oidc_providers: Vec<Publicoidcprovider>,
-    pub oidc_providers: Vec<Oidcprovider>,
-    pub oidc_provider: Option<Oidcprovider>,
-    pub oidc_configuration: Oidcconfiguration,
-    pub validate_oidc_session: Oidcsessionvalidation,
-    pub metrics: Metrics,
-    pub ups_devices: Vec<Upsdevice>,
-    pub ups_device_by_id: Option<Upsdevice>,
-    pub ups_configuration: Upsconfiguration,
-    pub plugins: Vec<Plugin>,
-    pub remote_access: Remoteaccess,
-    pub connect: Connect,
-    pub network: Network,
-    pub cloud: Cloud,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rcloneconfigforminput {
-    pub provider_type: Option<String>,
-    pub show_advanced: Option<bool>,
-    pub parameters: Option<Value>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Disk {
-    pub id: Prefixedid,
-    pub device: String,
-    pub r#type: String,
+pub struct PublicOidcProvider {
+    pub id: String,
     pub name: String,
-    pub vendor: String,
-    pub size: f64,
-    pub bytes_per_sector: f64,
-    pub total_cylinders: f64,
-    pub total_heads: f64,
-    pub total_sectors: f64,
-    pub total_tracks: f64,
-    pub tracks_per_cylinder: f64,
-    pub sectors_per_track: f64,
-    pub firmware_revision: String,
-    pub serial_num: String,
-    pub interface_type: Diskinterfacetype,
-    pub smart_status: Disksmartstatus,
-    pub temperature: Option<f64>,
-    pub partitions: Vec<Diskpartition>,
-    pub is_spinning: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Metrics {
-    pub id: Prefixedid,
-    pub cpu: Option<Cpuutilization>,
-    pub memory: Option<Memoryutilization>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Arraymutations {
-    pub set_state: Unraidarray,
-    pub add_disk_to_array: Unraidarray,
-    pub remove_disk_from_array: Unraidarray,
-    pub mount_array_disk: Arraydisk,
-    pub unmount_array_disk: Arraydisk,
-    pub clear_array_disk_statistics: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Vmdomain {
-    pub id: Prefixedid,
-    pub name: Option<String>,
-    pub state: Vmstate,
-    pub uuid: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Explicitstatusitem {
-    pub name: String,
-    pub update_status: Updatestatus,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Initiateflashbackupinput {
-    pub remote_name: Option<String>,
-    pub source_path: Option<String>,
-    pub destination_path: Option<String>,
-    pub options: Option<Value>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Config {
-    pub id: Prefixedid,
-    pub valid: Option<bool>,
-    pub error: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Resolvedorganizerv1 {
-    pub version: f64,
-    pub views: Vec<Resolvedorganizerview>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Logfilecontent {
-    pub path: String,
-    pub content: String,
-    pub total_lines: i32,
-    pub start_line: Option<i32>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notificationfilter {
-    pub importance: Option<Notificationimportance>,
-    pub r#type: Option<Notificationtype>,
-    pub offset: Option<i32>,
-    pub limit: Option<i32>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Subscription {
-    pub notification_added: Notification,
-    pub notifications_overview: Notificationoverview,
-    pub owner_subscription: Owner,
-    pub servers_subscription: Server,
-    pub parity_history_subscription: Paritycheck,
-    pub array_subscription: Unraidarray,
-    pub log_file: Logfilecontent,
-    pub system_metrics_cpu: Cpuutilization,
-    pub system_metrics_memory: Memoryutilization,
-    pub ups_updates: Upsdevice,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Paritycheck {
-    pub date: Option<String>,
-    pub duration: Option<i32>,
-    pub speed: Option<String>,
-    pub status: Paritycheckstatus,
-    pub errors: Option<i32>,
-    pub progress: Option<i32>,
-    pub correcting: Option<bool>,
-    pub paused: Option<bool>,
-    pub running: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Rcloneremote {
-    pub name: String,
-    pub r#type: String,
-    pub parameters: Value,
-    pub config: Value,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Arraystateinput {
-    pub desired_state: Option<Arraystateinputstate>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Vmmutations {
-    pub start: bool,
-    pub stop: bool,
-    pub pause: bool,
-    pub resume: bool,
-    pub force_stop: bool,
-    pub reboot: bool,
-    pub reset: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Docker {
-    pub id: Prefixedid,
-    pub containers: Vec<Dockercontainer>,
-    pub networks: Vec<Dockernetwork>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Logfile {
-    pub name: String,
-    pub path: String,
-    pub size: i32,
-    pub modified_at: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Oidcprovider {
-    pub id: Prefixedid,
-    pub name: String,
-    pub client_id: String,
-    pub client_secret: Option<String>,
-    pub issuer: Option<String>,
-    pub authorization_endpoint: Option<String>,
-    pub token_endpoint: Option<String>,
-    pub jwks_uri: Option<String>,
-    pub scopes: Vec<String>,
-    pub authorization_rules: Option<Vec<Oidcauthorizationrule>>,
-    pub authorization_rule_mode: Option<Authorizationrulemode>,
     pub button_text: Option<String>,
     pub button_icon: Option<String>,
     pub button_variant: Option<String>,
@@ -1721,351 +1888,324 @@ pub struct Oidcprovider {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Createapikeyinput {
-    pub name: Option<String>,
+pub struct NotificationData {
+    pub title: Option<String>,
+    pub subject: Option<String>,
     pub description: Option<String>,
-    pub roles: Option<Vec<Role>>,
-    pub permissions: Option<Vec<Addpermissioninput>>,
-    pub overwrite: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infogpu {
-    pub id: Prefixedid,
-    pub r#type: String,
-    pub typeid: String,
-    pub blacklisted: bool,
-    pub class: String,
-    pub productid: String,
-    pub vendorname: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Ssosettings {
-    pub id: Prefixedid,
-    pub oidc_providers: Vec<Oidcprovider>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Upspower {
-    pub input_voltage: f64,
-    pub output_voltage: f64,
-    pub load_percentage: i32,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connect {
-    pub id: Prefixedid,
-    pub dynamic_remote_access: Dynamicremoteaccessstatus,
-    pub settings: Connectsettings,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notification {
-    pub id: Prefixedid,
-    pub title: String,
-    pub subject: String,
-    pub description: String,
-    pub importance: Notificationimportance,
+    pub importance: Option<NotificationImportance>,
     pub link: Option<String>,
-    pub r#type: Notificationtype,
-    pub timestamp: Option<String>,
-    pub formatted_timestamp: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Creatercloneremoteinput {
+pub struct VmDomain {
+    pub id: PrefixedID,
     pub name: Option<String>,
-    pub r#type: Option<String>,
-    pub parameters: Option<Value>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Apikey {
-    pub id: Prefixedid,
-    pub key: String,
-    pub name: String,
-    pub description: Option<String>,
-    pub roles: Vec<Role>,
-    pub created_at: String,
-    pub permissions: Vec<Permission>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Coreversions {
-    pub unraid: Option<String>,
-    pub api: Option<String>,
-    pub kernel: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infocpu {
-    pub id: Prefixedid,
-    pub manufacturer: Option<String>,
-    pub brand: Option<String>,
-    pub vendor: Option<String>,
-    pub family: Option<String>,
-    pub model: Option<String>,
-    pub stepping: Option<i32>,
-    pub revision: Option<String>,
-    pub voltage: Option<String>,
-    pub speed: Option<f64>,
-    pub speedmin: Option<f64>,
-    pub speedmax: Option<f64>,
-    pub threads: Option<i32>,
-    pub cores: Option<i32>,
-    pub processors: Option<i32>,
-    pub socket: Option<String>,
-    pub cache: Option<Value>,
-    pub flags: Option<Vec<String>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Pluginmanagementinput {
-    pub names: Option<Vec<String>>,
-    pub bundled: Option<bool>,
-    pub restart: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Info {
-    pub id: Prefixedid,
-    pub time: String,
-    pub baseboard: Infobaseboard,
-    pub cpu: Infocpu,
-    pub devices: Infodevices,
-    pub display: Infodisplay,
-    pub machine_id: Option<String>,
-    pub memory: Infomemory,
-    pub os: Infoos,
-    pub system: Infosystem,
-    pub versions: Infoversions,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Connectsettingsvalues {
-    pub access_type: WanAccessType,
-    pub forward_type: Option<WanForwardType>,
-    pub port: Option<i32>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Infosystem {
-    pub id: Prefixedid,
-    pub manufacturer: Option<String>,
-    pub model: Option<String>,
-    pub version: Option<String>,
-    pub serial: Option<String>,
+    pub state: VmState,
     pub uuid: Option<String>,
-    pub sku: Option<String>,
-    pub r#virtual: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Profilemodel {
-    pub id: Prefixedid,
-    pub username: String,
-    pub url: String,
-    pub avatar: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Publicpartnerinfo {
-    pub partner_name: Option<String>,
-    pub has_partner_logo: bool,
-    pub partner_url: Option<String>,
-    pub partner_logo_url: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Enabledynamicremoteaccessinput {
-    pub url: Option<Accessurlinput>,
-    pub enabled: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Notifications {
-    pub id: Prefixedid,
-    pub overview: Notificationoverview,
-    pub list: Vec<Notification>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Server {
-    pub id: Prefixedid,
-    pub owner: Profilemodel,
-    pub guid: String,
-    pub apikey: String,
-    pub name: String,
-    pub status: Serverstatus,
-    pub wanip: String,
-    pub lanip: String,
-    pub localurl: String,
-    pub remoteurl: String,
 }
 
 // ===== Query Input Types =====
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpsdevicebyidInput {
-    pub id: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrevieweffectivepermissionsInput {
-    pub roles: Option<Vec<Role>>,
-    pub permissions: Option<Vec<Addpermissioninput>>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ValidateoidcsessionInput {
-    pub token: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LogfileInput {
+pub struct LogFileInput {
     pub path: String,
     pub lines: Option<i32>,
     pub start_line: Option<i32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GetpermissionsforrolesInput {
-    pub roles: [role!],
+pub struct OidcProviderInput {
+    pub id: PrefixedID,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OidcproviderInput {
-    pub id: Prefixedid,
+pub struct ValidateOidcSessionInput {
+    pub token: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeyInput {
-    pub id: Prefixedid,
+pub struct ApiKeyInput {
+    pub id: PrefixedID,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetPermissionsForRolesInput {
+    pub roles: Vec<Role>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpsDeviceByIdInput {
+    pub id: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DiskInput {
-    pub id: Prefixedid,
+    pub id: PrefixedID,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreviewEffectivePermissionsInput {
+    pub roles: Option<Vec<Role>>,
+    pub permissions: Option<Vec<AddPermissionInput>>,
 }
 
 // ===== Mutation Input Types =====
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RemovepluginInput {
-    pub input: Pluginmanagementinput,
+pub struct ArchiveAllInput {
+    pub importance: Option<NotificationImportance>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SetupremoteaccessInput {
-    pub input: Setupremoteaccessinput,
+pub struct ArchiveNotificationsInput {
+    pub ids: Vec<PrefixedID>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct EnabledynamicremoteaccessInput {
-    pub input: Enabledynamicremoteaccessinput,
+pub struct UnarchiveAllInput {
+    pub importance: Option<NotificationImportance>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DeletenotificationInput {
-    pub id: Prefixedid,
-    pub r#type: Notificationtype,
+pub struct UnarchiveNotificationsInput {
+    pub ids: Vec<PrefixedID>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnreadnotificationInput {
-    pub id: Prefixedid,
+pub struct InitiateFlashBackupInput {
+    pub input: InitiateFlashBackupInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConfigureupsInput {
-    pub config: Upsconfiginput,
+pub struct CreateNotificationInput {
+    pub input: NotificationData,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnarchivenotificationsInput {
-    pub ids: [prefixedid!],
+pub struct UnreadNotificationInput {
+    pub id: PrefixedID,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CreatenotificationInput {
-    pub input: Notificationdata,
+pub struct DeleteNotificationInput {
+    pub id: PrefixedID,
+    pub r#type: NotificationType,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpdatesettingsInput {
+pub struct UpdateSettingsInput {
     pub input: Value,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConnectsigninInput {
-    pub input: Connectsignininput,
+pub struct ConfigureUpsInput {
+    pub config: UPSConfigInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AddpluginInput {
-    pub input: Pluginmanagementinput,
+pub struct ConnectSignInInput {
+    pub input: ConnectSignInInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpdateapisettingsInput {
-    pub input: Connectsettingsinput,
+pub struct ArchiveNotificationInput {
+    pub id: PrefixedID,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct InitiateflashbackupInput {
-    pub input: Initiateflashbackupinput,
+pub struct RemovePluginInput {
+    pub input: PluginManagementInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnarchiveallInput {
-    pub importance: Option<Notificationimportance>,
+pub struct AddPluginInput {
+    pub input: PluginManagementInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchivenotificationInput {
-    pub id: Prefixedid,
+pub struct UpdateApiSettingsInput {
+    pub input: ConnectSettingsInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchiveallInput {
-    pub importance: Option<Notificationimportance>,
+pub struct SetupRemoteAccessInput {
+    pub input: SetupRemoteAccessInput,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchivenotificationsInput {
-    pub ids: [prefixedid!],
+pub struct EnableDynamicRemoteAccessInput {
+    pub input: EnableDynamicRemoteAccessInput,
 }
 
 // ===== Query Response Types =====
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpsdevicebyidQueryResponse {
-    pub data: Upsdevice,
+pub struct ApiKeysQueryResponse {
+    pub data: Vec<ApiKey>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NotificationsQueryResponse {
+    pub data: Notifications,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConfigQueryResponse {
+    pub data: Config,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyPossiblePermissionsQueryResponse {
+    pub data: Vec<Permission>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ServerQueryResponse {
+    pub data: Server,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PublicPartnerInfoQueryResponse {
+    pub data: PublicPartnerInfo,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VarsQueryResponse {
+    pub data: Vars,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LogFileQueryResponse {
+    pub data: LogFileContent,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RcloneQueryResponse {
+    pub data: RCloneBackupSettings,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PluginsQueryResponse {
-    pub data: [plugin!],
+    pub data: Vec<Plugin>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeypossiblerolesQueryResponse {
-    pub data: [role!],
+pub struct OwnerQueryResponse {
+    pub data: Owner,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyPossibleRolesQueryResponse {
+    pub data: Vec<Role>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InfoQueryResponse {
+    pub data: Info,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcProvidersQueryResponse {
+    pub data: Vec<OidcProvider>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcProviderQueryResponse {
+    pub data: OidcProvider,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OidcConfigurationQueryResponse {
+    pub data: OidcConfiguration,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RegistrationQueryResponse {
+    pub data: Registration,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ParityHistoryQueryResponse {
+    pub data: Vec<ParityCheck>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpsDevicesQueryResponse {
+    pub data: Vec<UPSDevice>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ValidateOidcSessionQueryResponse {
+    pub data: OidcSessionValidation,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DisksQueryResponse {
+    pub data: Vec<Disk>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ServersQueryResponse {
-    pub data: [server!],
+    pub data: Vec<Server>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyQueryResponse {
+    pub data: ApiKey,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MeQueryResponse {
+    pub data: UserAccount,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IsSSOEnabledQueryResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetPermissionsForRolesQueryResponse {
+    pub data: Vec<Permission>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PublicOidcProvidersQueryResponse {
+    pub data: Vec<PublicOidcProvider>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetApiKeyCreationFormSchemaQueryResponse {
+    pub data: ApiKeyFormSettings,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpsDeviceByIdQueryResponse {
+    pub data: UPSDevice,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CustomizationQueryResponse {
+    pub data: Customization,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DiskQueryResponse {
+    pub data: Disk,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloudQueryResponse {
+    pub data: Cloud,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SharesQueryResponse {
-    pub data: [share!],
+    pub data: Vec<Share>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct IsssoenabledQueryResponse {
+pub struct OnlineQueryResponse {
     pub data: bool,
 }
 
@@ -2075,208 +2215,18 @@ pub struct VmsQueryResponse {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConfigQueryResponse {
-    pub data: Config,
+pub struct LogFilesQueryResponse {
+    pub data: Vec<LogFile>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArrayQueryResponse {
-    pub data: Unraidarray,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RcloneQueryResponse {
-    pub data: Rclonebackupsettings,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct IsinitialsetupQueryResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LogfilesQueryResponse {
-    pub data: [logfile!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PublicoidcprovidersQueryResponse {
-    pub data: [publicoidcprovider!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DockerQueryResponse {
-    pub data: Docker,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeypossiblepermissionsQueryResponse {
-    pub data: [permission!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrevieweffectivepermissionsQueryResponse {
-    pub data: [permission!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NotificationsQueryResponse {
-    pub data: Notifications,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OwnerQueryResponse {
-    pub data: Owner,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GetapikeycreationformschemaQueryResponse {
-    pub data: Apikeyformsettings,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RegistrationQueryResponse {
-    pub data: Registration,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct FlashQueryResponse {
-    pub data: Flash,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CustomizationQueryResponse {
-    pub data: Customization,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DisksQueryResponse {
-    pub data: [disk!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GetavailableauthactionsQueryResponse {
-    pub data: [authaction!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ValidateoidcsessionQueryResponse {
-    pub data: Oidcsessionvalidation,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct VarsQueryResponse {
-    pub data: Vars,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NetworkQueryResponse {
-    pub data: Network,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LogfileQueryResponse {
-    pub data: Logfilecontent,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpsconfigurationQueryResponse {
-    pub data: Upsconfiguration,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GetpermissionsforrolesQueryResponse {
-    pub data: [permission!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct InfoQueryResponse {
-    pub data: Info,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ParityhistoryQueryResponse {
-    pub data: [paritycheck!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PublicthemeQueryResponse {
+pub struct PublicThemeQueryResponse {
     pub data: Theme,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OidcprovidersQueryResponse {
-    pub data: [oidcprovider!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OidcconfigurationQueryResponse {
-    pub data: Oidcconfiguration,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeysQueryResponse {
-    pub data: [apikey!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OidcproviderQueryResponse {
-    pub data: Oidcprovider,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MetricsQueryResponse {
-    pub data: Metrics,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ServicesQueryResponse {
-    pub data: [service!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeyQueryResponse {
-    pub data: Apikey,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SettingsQueryResponse {
-    pub data: Settings,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CloudQueryResponse {
-    pub data: Cloud,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MeQueryResponse {
-    pub data: Useraccount,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ServerQueryResponse {
-    pub data: Server,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PublicpartnerinfoQueryResponse {
-    pub data: Publicpartnerinfo,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpsdevicesQueryResponse {
-    pub data: [upsdevice!],
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DiskQueryResponse {
-    pub data: Disk,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RemoteaccessQueryResponse {
-    pub data: Remoteaccess,
+pub struct IsInitialSetupQueryResponse {
+    pub data: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -2285,140 +2235,190 @@ pub struct ConnectQueryResponse {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OnlineQueryResponse {
-    pub data: bool,
+pub struct SettingsQueryResponse {
+    pub data: Settings,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreviewEffectivePermissionsQueryResponse {
+    pub data: Vec<Permission>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetAvailableAuthActionsQueryResponse {
+    pub data: Vec<AuthAction>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DockerQueryResponse {
+    pub data: Docker,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MetricsQueryResponse {
+    pub data: Metrics,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RemoteAccessQueryResponse {
+    pub data: RemoteAccess,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NetworkQueryResponse {
+    pub data: Network,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArrayQueryResponse {
+    pub data: UnraidArray,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpsConfigurationQueryResponse {
+    pub data: UPSConfiguration,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ServicesQueryResponse {
+    pub data: Vec<Service>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlashQueryResponse {
+    pub data: Flash,
 }
 
 // ===== Mutation Response Types =====
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RemovepluginMutationResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SetupremoteaccessMutationResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct EnabledynamicremoteaccessMutationResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct VmMutationResponse {
-    pub data: Vmmutations,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConnectsignoutMutationResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DeletenotificationMutationResponse {
-    pub data: Notificationoverview,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ArrayMutationResponse {
-    pub data: Arraymutations,
+    pub data: ArrayMutations,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnreadnotificationMutationResponse {
-    pub data: Notification,
+pub struct ArchiveAllMutationResponse {
+    pub data: NotificationOverview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConfigureupsMutationResponse {
-    pub data: bool,
+pub struct ArchiveNotificationsMutationResponse {
+    pub data: NotificationOverview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnarchivenotificationsMutationResponse {
-    pub data: Notificationoverview,
+pub struct UnarchiveAllMutationResponse {
+    pub data: NotificationOverview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CreatenotificationMutationResponse {
-    pub data: Notification,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpdatesettingsMutationResponse {
-    pub data: Updatesettingsresponse,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ConnectsigninMutationResponse {
-    pub data: bool,
+pub struct RecalculateOverviewMutationResponse {
+    pub data: NotificationOverview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DockerMutationResponse {
-    pub data: Dockermutations,
+    pub data: DockerMutations,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AddpluginMutationResponse {
-    pub data: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UpdateapisettingsMutationResponse {
-    pub data: Connectsettingsvalues,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct InitiateflashbackupMutationResponse {
-    pub data: Flashbackupstatus,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UnarchiveallMutationResponse {
-    pub data: Notificationoverview,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ApikeyMutationResponse {
-    pub data: Apikeymutations,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RecalculateoverviewMutationResponse {
-    pub data: Notificationoverview,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct DeletearchivednotificationsMutationResponse {
-    pub data: Notificationoverview,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchivenotificationMutationResponse {
-    pub data: Notification,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchiveallMutationResponse {
-    pub data: Notificationoverview,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ArchivenotificationsMutationResponse {
-    pub data: Notificationoverview,
+pub struct UnarchiveNotificationsMutationResponse {
+    pub data: NotificationOverview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RcloneMutationResponse {
-    pub data: Rclonemutations,
+    pub data: RCloneMutations,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ParitycheckMutationResponse {
-    pub data: Paritycheckmutations,
+pub struct InitiateFlashBackupMutationResponse {
+    pub data: FlashBackupStatus,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreateNotificationMutationResponse {
+    pub data: Notification,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UnreadNotificationMutationResponse {
+    pub data: Notification,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct VmMutationResponse {
+    pub data: VmMutations,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DeleteNotificationMutationResponse {
+    pub data: NotificationOverview,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateSettingsMutationResponse {
+    pub data: UpdateSettingsResponse,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConfigureUpsMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSignOutMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConnectSignInMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArchiveNotificationMutationResponse {
+    pub data: Notification,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ParityCheckMutationResponse {
+    pub data: ParityCheckMutations,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RemovePluginMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AddPluginMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateApiSettingsMutationResponse {
+    pub data: ConnectSettingsValues,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SetupRemoteAccessMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApiKeyMutationResponse {
+    pub data: ApiKeyMutations,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EnableDynamicRemoteAccessMutationResponse {
+    pub data: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DeleteArchivedNotificationsMutationResponse {
+    pub data: NotificationOverview,
 }
 
 // ===== Typed GraphQL Client =====
@@ -2439,57 +2439,17 @@ impl TypedUnraidClient {
         Self { client }
     }
 
-    /// Execute the `upsDeviceById` query
-    pub async fn ups_device_by_id(&self, input: UpsdevicebyidInput) -> Result<UpsdevicebyidQueryResponse> {
-        let query = r#"query upsDeviceById($id: String!) { upsDeviceById(id: $id) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `plugins` query
-    pub async fn plugins(&self) -> Result<PluginsQueryResponse> {
-        let query = r#"query plugins { plugins }"#;
+    /// Execute the `apiKeys` query
+    pub async fn api_keys(&self) -> Result<ApiKeysQueryResponse> {
+        let query = r#"query apiKeys { apiKeys }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `apiKeyPossibleRoles` query
-    pub async fn api_key_possible_roles(&self) -> Result<ApikeypossiblerolesQueryResponse> {
-        let query = r#"query apiKeyPossibleRoles { apiKeyPossibleRoles }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `servers` query
-    pub async fn servers(&self) -> Result<ServersQueryResponse> {
-        let query = r#"query servers { servers }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `shares` query
-    pub async fn shares(&self) -> Result<SharesQueryResponse> {
-        let query = r#"query shares { shares }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `isSSOEnabled` query
-    pub async fn is_s_s_o_enabled(&self) -> Result<IsssoenabledQueryResponse> {
-        let query = r#"query isSSOEnabled { isSSOEnabled }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `vms` query
-    pub async fn vms(&self) -> Result<VmsQueryResponse> {
-        let query = r#"query vms { vms }"#;
+    /// Execute the `notifications` query
+    pub async fn notifications(&self) -> Result<NotificationsQueryResponse> {
+        let query = r#"query notifications { notifications }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
@@ -2503,281 +2463,9 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `array` query
-    pub async fn array_query(&self) -> Result<ArrayQueryResponse> {
-        let query = r#"query array { array }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `rclone` query
-    pub async fn rclone_query(&self) -> Result<RcloneQueryResponse> {
-        let query = r#"query rclone { rclone }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `isInitialSetup` query
-    pub async fn is_initial_setup(&self) -> Result<IsinitialsetupQueryResponse> {
-        let query = r#"query isInitialSetup { isInitialSetup }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `logFiles` query
-    pub async fn log_files(&self) -> Result<LogfilesQueryResponse> {
-        let query = r#"query logFiles { logFiles }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `publicOidcProviders` query
-    pub async fn public_oidc_providers(&self) -> Result<PublicoidcprovidersQueryResponse> {
-        let query = r#"query publicOidcProviders { publicOidcProviders }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `docker` query
-    pub async fn docker_query(&self) -> Result<DockerQueryResponse> {
-        let query = r#"query docker { docker }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
     /// Execute the `apiKeyPossiblePermissions` query
-    pub async fn api_key_possible_permissions(&self) -> Result<ApikeypossiblepermissionsQueryResponse> {
+    pub async fn api_key_possible_permissions(&self) -> Result<ApiKeyPossiblePermissionsQueryResponse> {
         let query = r#"query apiKeyPossiblePermissions { apiKeyPossiblePermissions }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `previewEffectivePermissions` query
-    pub async fn preview_effective_permissions(&self, input: PrevieweffectivepermissionsInput) -> Result<PrevieweffectivepermissionsQueryResponse> {
-        let query = r#"query previewEffectivePermissions($roles: [Role!], $permissions: [AddPermissionInput!]) { previewEffectivePermissions(roles: $roles, permissions: $permissions) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `notifications` query
-    pub async fn notifications(&self) -> Result<NotificationsQueryResponse> {
-        let query = r#"query notifications { notifications }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `owner` query
-    pub async fn owner(&self) -> Result<OwnerQueryResponse> {
-        let query = r#"query owner { owner }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `getApiKeyCreationFormSchema` query
-    pub async fn get_api_key_creation_form_schema(&self) -> Result<GetapikeycreationformschemaQueryResponse> {
-        let query = r#"query getApiKeyCreationFormSchema { getApiKeyCreationFormSchema }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `registration` query
-    pub async fn registration(&self) -> Result<RegistrationQueryResponse> {
-        let query = r#"query registration { registration }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `flash` query
-    pub async fn flash(&self) -> Result<FlashQueryResponse> {
-        let query = r#"query flash { flash }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `customization` query
-    pub async fn customization(&self) -> Result<CustomizationQueryResponse> {
-        let query = r#"query customization { customization }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `disks` query
-    pub async fn disks(&self) -> Result<DisksQueryResponse> {
-        let query = r#"query disks { disks }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `getAvailableAuthActions` query
-    pub async fn get_available_auth_actions(&self) -> Result<GetavailableauthactionsQueryResponse> {
-        let query = r#"query getAvailableAuthActions { getAvailableAuthActions }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `validateOidcSession` query
-    pub async fn validate_oidc_session(&self, input: ValidateoidcsessionInput) -> Result<ValidateoidcsessionQueryResponse> {
-        let query = r#"query validateOidcSession($token: String!) { validateOidcSession(token: $token) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `vars` query
-    pub async fn vars(&self) -> Result<VarsQueryResponse> {
-        let query = r#"query vars { vars }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `network` query
-    pub async fn network(&self) -> Result<NetworkQueryResponse> {
-        let query = r#"query network { network }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `logFile` query
-    pub async fn log_file(&self, input: LogfileInput) -> Result<LogfileQueryResponse> {
-        let query = r#"query logFile($path: String!, $lines: Int, $startLine: Int) { logFile(path: $path, lines: $lines, startLine: $startLine) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `upsConfiguration` query
-    pub async fn ups_configuration(&self) -> Result<UpsconfigurationQueryResponse> {
-        let query = r#"query upsConfiguration { upsConfiguration }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `getPermissionsForRoles` query
-    pub async fn get_permissions_for_roles(&self, input: GetpermissionsforrolesInput) -> Result<GetpermissionsforrolesQueryResponse> {
-        let query = r#"query getPermissionsForRoles($roles: [Role!]!) { getPermissionsForRoles(roles: $roles) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `info` query
-    pub async fn info(&self) -> Result<InfoQueryResponse> {
-        let query = r#"query info { info }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `parityHistory` query
-    pub async fn parity_history(&self) -> Result<ParityhistoryQueryResponse> {
-        let query = r#"query parityHistory { parityHistory }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `publicTheme` query
-    pub async fn public_theme(&self) -> Result<PublicthemeQueryResponse> {
-        let query = r#"query publicTheme { publicTheme }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `oidcProviders` query
-    pub async fn oidc_providers(&self) -> Result<OidcprovidersQueryResponse> {
-        let query = r#"query oidcProviders { oidcProviders }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `oidcConfiguration` query
-    pub async fn oidc_configuration(&self) -> Result<OidcconfigurationQueryResponse> {
-        let query = r#"query oidcConfiguration { oidcConfiguration }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `apiKeys` query
-    pub async fn api_keys(&self) -> Result<ApikeysQueryResponse> {
-        let query = r#"query apiKeys { apiKeys }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `oidcProvider` query
-    pub async fn oidc_provider(&self, input: OidcproviderInput) -> Result<OidcproviderQueryResponse> {
-        let query = r#"query oidcProvider($id: PrefixedID!) { oidcProvider(id: $id) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `metrics` query
-    pub async fn metrics(&self) -> Result<MetricsQueryResponse> {
-        let query = r#"query metrics { metrics }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `services` query
-    pub async fn services(&self) -> Result<ServicesQueryResponse> {
-        let query = r#"query services { services }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `apiKey` query
-    pub async fn api_key_query(&self, input: ApikeyInput) -> Result<ApikeyQueryResponse> {
-        let query = r#"query apiKey($id: PrefixedID!) { apiKey(id: $id) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `settings` query
-    pub async fn settings(&self) -> Result<SettingsQueryResponse> {
-        let query = r#"query settings { settings }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `cloud` query
-    pub async fn cloud(&self) -> Result<CloudQueryResponse> {
-        let query = r#"query cloud { cloud }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(query, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `me` query
-    pub async fn me(&self) -> Result<MeQueryResponse> {
-        let query = r#"query me { me }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
@@ -2792,16 +2480,200 @@ impl TypedUnraidClient {
     }
 
     /// Execute the `publicPartnerInfo` query
-    pub async fn public_partner_info(&self) -> Result<PublicpartnerinfoQueryResponse> {
+    pub async fn public_partner_info(&self) -> Result<PublicPartnerInfoQueryResponse> {
         let query = r#"query publicPartnerInfo { publicPartnerInfo }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
+    /// Execute the `vars` query
+    pub async fn vars(&self) -> Result<VarsQueryResponse> {
+        let query = r#"query vars { vars }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `logFile` query
+    pub async fn log_file(&self, input: LogFileInput) -> Result<LogFileQueryResponse> {
+        let query = r#"query logFile($path: String!, $lines: Int, $startLine: Int) { logFile(path: $path, lines: $lines, startLine: $startLine) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `rclone` query
+    pub async fn rclone_query(&self) -> Result<RcloneQueryResponse> {
+        let query = r#"query rclone { rclone }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `plugins` query
+    pub async fn plugins(&self) -> Result<PluginsQueryResponse> {
+        let query = r#"query plugins { plugins }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `owner` query
+    pub async fn owner(&self) -> Result<OwnerQueryResponse> {
+        let query = r#"query owner { owner }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `apiKeyPossibleRoles` query
+    pub async fn api_key_possible_roles(&self) -> Result<ApiKeyPossibleRolesQueryResponse> {
+        let query = r#"query apiKeyPossibleRoles { apiKeyPossibleRoles }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `info` query
+    pub async fn info(&self) -> Result<InfoQueryResponse> {
+        let query = r#"query info { info }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `oidcProviders` query
+    pub async fn oidc_providers(&self) -> Result<OidcProvidersQueryResponse> {
+        let query = r#"query oidcProviders { oidcProviders }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `oidcProvider` query
+    pub async fn oidc_provider(&self, input: OidcProviderInput) -> Result<OidcProviderQueryResponse> {
+        let query = r#"query oidcProvider($id: PrefixedID!) { oidcProvider(id: $id) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `oidcConfiguration` query
+    pub async fn oidc_configuration(&self) -> Result<OidcConfigurationQueryResponse> {
+        let query = r#"query oidcConfiguration { oidcConfiguration }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `registration` query
+    pub async fn registration(&self) -> Result<RegistrationQueryResponse> {
+        let query = r#"query registration { registration }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `parityHistory` query
+    pub async fn parity_history(&self) -> Result<ParityHistoryQueryResponse> {
+        let query = r#"query parityHistory { parityHistory }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
     /// Execute the `upsDevices` query
-    pub async fn ups_devices(&self) -> Result<UpsdevicesQueryResponse> {
+    pub async fn ups_devices(&self) -> Result<UpsDevicesQueryResponse> {
         let query = r#"query upsDevices { upsDevices }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `validateOidcSession` query
+    pub async fn validate_oidc_session(&self, input: ValidateOidcSessionInput) -> Result<ValidateOidcSessionQueryResponse> {
+        let query = r#"query validateOidcSession($token: String!) { validateOidcSession(token: $token) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `disks` query
+    pub async fn disks(&self) -> Result<DisksQueryResponse> {
+        let query = r#"query disks { disks }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `servers` query
+    pub async fn servers(&self) -> Result<ServersQueryResponse> {
+        let query = r#"query servers { servers }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `apiKey` query
+    pub async fn api_key_query(&self, input: ApiKeyInput) -> Result<ApiKeyQueryResponse> {
+        let query = r#"query apiKey($id: PrefixedID!) { apiKey(id: $id) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `me` query
+    pub async fn me(&self) -> Result<MeQueryResponse> {
+        let query = r#"query me { me }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `isSSOEnabled` query
+    pub async fn is_s_s_o_enabled(&self) -> Result<IsSSOEnabledQueryResponse> {
+        let query = r#"query isSSOEnabled { isSSOEnabled }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `getPermissionsForRoles` query
+    pub async fn get_permissions_for_roles(&self, input: GetPermissionsForRolesInput) -> Result<GetPermissionsForRolesQueryResponse> {
+        let query = r#"query getPermissionsForRoles($roles: [Role!]!) { getPermissionsForRoles(roles: $roles) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `publicOidcProviders` query
+    pub async fn public_oidc_providers(&self) -> Result<PublicOidcProvidersQueryResponse> {
+        let query = r#"query publicOidcProviders { publicOidcProviders }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `getApiKeyCreationFormSchema` query
+    pub async fn get_api_key_creation_form_schema(&self) -> Result<GetApiKeyCreationFormSchemaQueryResponse> {
+        let query = r#"query getApiKeyCreationFormSchema { getApiKeyCreationFormSchema }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `upsDeviceById` query
+    pub async fn ups_device_by_id(&self, input: UpsDeviceByIdInput) -> Result<UpsDeviceByIdQueryResponse> {
+        let query = r#"query upsDeviceById($id: String!) { upsDeviceById(id: $id) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `customization` query
+    pub async fn customization(&self) -> Result<CustomizationQueryResponse> {
+        let query = r#"query customization { customization }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
@@ -2815,17 +2687,17 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `remoteAccess` query
-    pub async fn remote_access(&self) -> Result<RemoteaccessQueryResponse> {
-        let query = r#"query remoteAccess { remoteAccess }"#;
+    /// Execute the `cloud` query
+    pub async fn cloud(&self) -> Result<CloudQueryResponse> {
+        let query = r#"query cloud { cloud }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `connect` query
-    pub async fn connect(&self) -> Result<ConnectQueryResponse> {
-        let query = r#"query connect { connect }"#;
+    /// Execute the `shares` query
+    pub async fn shares(&self) -> Result<SharesQueryResponse> {
+        let query = r#"query shares { shares }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
@@ -2839,51 +2711,131 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `removePlugin` mutation
-    pub async fn remove_plugin(&self, input: RemovepluginInput) -> Result<RemovepluginMutationResponse> {
-        let mutation = r#"mutation removePlugin($input: PluginManagementInput!) { removePlugin(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `setupRemoteAccess` mutation
-    pub async fn setup_remote_access(&self, input: SetupremoteaccessInput) -> Result<SetupremoteaccessMutationResponse> {
-        let mutation = r#"mutation setupRemoteAccess($input: SetupRemoteAccessInput!) { setupRemoteAccess(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `enableDynamicRemoteAccess` mutation
-    pub async fn enable_dynamic_remote_access(&self, input: EnabledynamicremoteaccessInput) -> Result<EnabledynamicremoteaccessMutationResponse> {
-        let mutation = r#"mutation enableDynamicRemoteAccess($input: EnableDynamicRemoteAccessInput!) { enableDynamicRemoteAccess(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `vm` mutation
-    pub async fn vm(&self) -> Result<VmMutationResponse> {
-        let mutation = r#"mutation vm { vm }"#;
+    /// Execute the `vms` query
+    pub async fn vms(&self) -> Result<VmsQueryResponse> {
+        let query = r#"query vms { vms }"#;
         let variables = None;
-        self.client.query::<serde_json::Value>(mutation, variables).await
+        self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `connectSignOut` mutation
-    pub async fn connect_sign_out(&self) -> Result<ConnectsignoutMutationResponse> {
-        let mutation = r#"mutation connectSignOut { connectSignOut }"#;
+    /// Execute the `logFiles` query
+    pub async fn log_files(&self) -> Result<LogFilesQueryResponse> {
+        let query = r#"query logFiles { logFiles }"#;
         let variables = None;
-        self.client.query::<serde_json::Value>(mutation, variables).await
+        self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `deleteNotification` mutation
-    pub async fn delete_notification(&self, input: DeletenotificationInput) -> Result<DeletenotificationMutationResponse> {
-        let mutation = r#"mutation deleteNotification($id: PrefixedID!, $type: NotificationType!) { deleteNotification(id: $id, type: $type) }"#;
+    /// Execute the `publicTheme` query
+    pub async fn public_theme(&self) -> Result<PublicThemeQueryResponse> {
+        let query = r#"query publicTheme { publicTheme }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `isInitialSetup` query
+    pub async fn is_initial_setup(&self) -> Result<IsInitialSetupQueryResponse> {
+        let query = r#"query isInitialSetup { isInitialSetup }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `connect` query
+    pub async fn connect(&self) -> Result<ConnectQueryResponse> {
+        let query = r#"query connect { connect }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `settings` query
+    pub async fn settings(&self) -> Result<SettingsQueryResponse> {
+        let query = r#"query settings { settings }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `previewEffectivePermissions` query
+    pub async fn preview_effective_permissions(&self, input: PreviewEffectivePermissionsInput) -> Result<PreviewEffectivePermissionsQueryResponse> {
+        let query = r#"query previewEffectivePermissions($roles: [Role!], $permissions: [AddPermissionInput!]) { previewEffectivePermissions(roles: $roles, permissions: $permissions) }"#;
         let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `getAvailableAuthActions` query
+    pub async fn get_available_auth_actions(&self) -> Result<GetAvailableAuthActionsQueryResponse> {
+        let query = r#"query getAvailableAuthActions { getAvailableAuthActions }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `docker` query
+    pub async fn docker_query(&self) -> Result<DockerQueryResponse> {
+        let query = r#"query docker { docker }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `metrics` query
+    pub async fn metrics(&self) -> Result<MetricsQueryResponse> {
+        let query = r#"query metrics { metrics }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `remoteAccess` query
+    pub async fn remote_access(&self) -> Result<RemoteAccessQueryResponse> {
+        let query = r#"query remoteAccess { remoteAccess }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `network` query
+    pub async fn network(&self) -> Result<NetworkQueryResponse> {
+        let query = r#"query network { network }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `array` query
+    pub async fn array_query(&self) -> Result<ArrayQueryResponse> {
+        let query = r#"query array { array }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `upsConfiguration` query
+    pub async fn ups_configuration(&self) -> Result<UpsConfigurationQueryResponse> {
+        let query = r#"query upsConfiguration { upsConfiguration }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `services` query
+    pub async fn services(&self) -> Result<ServicesQueryResponse> {
+        let query = r#"query services { services }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `flash` query
+    pub async fn flash(&self) -> Result<FlashQueryResponse> {
+        let query = r#"query flash { flash }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(query, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
@@ -2895,50 +2847,34 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `unreadNotification` mutation
-    pub async fn unread_notification(&self, input: UnreadnotificationInput) -> Result<UnreadnotificationMutationResponse> {
-        let mutation = r#"mutation unreadNotification($id: PrefixedID!) { unreadNotification(id: $id) }"#;
+    /// Execute the `archiveAll` mutation
+    pub async fn archive_all(&self, input: ArchiveAllInput) -> Result<ArchiveAllMutationResponse> {
+        let mutation = r#"mutation archiveAll($importance: NotificationImportance) { archiveAll(importance: $importance) }"#;
         let variables = Some(json!(input));
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `configureUps` mutation
-    pub async fn configure_ups(&self, input: ConfigureupsInput) -> Result<ConfigureupsMutationResponse> {
-        let mutation = r#"mutation configureUps($config: UPSConfigInput!) { configureUps(config: $config) }"#;
+    /// Execute the `archiveNotifications` mutation
+    pub async fn archive_notifications(&self, input: ArchiveNotificationsInput) -> Result<ArchiveNotificationsMutationResponse> {
+        let mutation = r#"mutation archiveNotifications($ids: [PrefixedID!]!) { archiveNotifications(ids: $ids) }"#;
         let variables = Some(json!(input));
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `unarchiveNotifications` mutation
-    pub async fn unarchive_notifications(&self, input: UnarchivenotificationsInput) -> Result<UnarchivenotificationsMutationResponse> {
-        let mutation = r#"mutation unarchiveNotifications($ids: [PrefixedID!]!) { unarchiveNotifications(ids: $ids) }"#;
+    /// Execute the `unarchiveAll` mutation
+    pub async fn unarchive_all(&self, input: UnarchiveAllInput) -> Result<UnarchiveAllMutationResponse> {
+        let mutation = r#"mutation unarchiveAll($importance: NotificationImportance) { unarchiveAll(importance: $importance) }"#;
         let variables = Some(json!(input));
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `createNotification` mutation
-    pub async fn create_notification(&self, input: CreatenotificationInput) -> Result<CreatenotificationMutationResponse> {
-        let mutation = r#"mutation createNotification($input: NotificationData!) { createNotification(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `updateSettings` mutation
-    pub async fn update_settings(&self, input: UpdatesettingsInput) -> Result<UpdatesettingsMutationResponse> {
-        let mutation = r#"mutation updateSettings($input: JSON!) { updateSettings(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `connectSignIn` mutation
-    pub async fn connect_sign_in(&self, input: ConnectsigninInput) -> Result<ConnectsigninMutationResponse> {
-        let mutation = r#"mutation connectSignIn($input: ConnectSignInInput!) { connectSignIn(input: $input) }"#;
-        let variables = Some(json!(input));
+    /// Execute the `recalculateOverview` mutation
+    pub async fn recalculate_overview(&self) -> Result<RecalculateOverviewMutationResponse> {
+        let mutation = r#"mutation recalculateOverview { recalculateOverview }"#;
+        let variables = None;
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
@@ -2951,81 +2887,9 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
-    /// Execute the `addPlugin` mutation
-    pub async fn add_plugin(&self, input: AddpluginInput) -> Result<AddpluginMutationResponse> {
-        let mutation = r#"mutation addPlugin($input: PluginManagementInput!) { addPlugin(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `updateApiSettings` mutation
-    pub async fn update_api_settings(&self, input: UpdateapisettingsInput) -> Result<UpdateapisettingsMutationResponse> {
-        let mutation = r#"mutation updateApiSettings($input: ConnectSettingsInput!) { updateApiSettings(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `initiateFlashBackup` mutation
-    pub async fn initiate_flash_backup(&self, input: InitiateflashbackupInput) -> Result<InitiateflashbackupMutationResponse> {
-        let mutation = r#"mutation initiateFlashBackup($input: InitiateFlashBackupInput!) { initiateFlashBackup(input: $input) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `unarchiveAll` mutation
-    pub async fn unarchive_all(&self, input: UnarchiveallInput) -> Result<UnarchiveallMutationResponse> {
-        let mutation = r#"mutation unarchiveAll($importance: NotificationImportance) { unarchiveAll(importance: $importance) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `apiKey` mutation
-    pub async fn api_key_mutation(&self) -> Result<ApikeyMutationResponse> {
-        let mutation = r#"mutation apiKey { apiKey }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `recalculateOverview` mutation
-    pub async fn recalculate_overview(&self) -> Result<RecalculateoverviewMutationResponse> {
-        let mutation = r#"mutation recalculateOverview { recalculateOverview }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `deleteArchivedNotifications` mutation
-    pub async fn delete_archived_notifications(&self) -> Result<DeletearchivednotificationsMutationResponse> {
-        let mutation = r#"mutation deleteArchivedNotifications { deleteArchivedNotifications }"#;
-        let variables = None;
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `archiveNotification` mutation
-    pub async fn archive_notification(&self, input: ArchivenotificationInput) -> Result<ArchivenotificationMutationResponse> {
-        let mutation = r#"mutation archiveNotification($id: PrefixedID!) { archiveNotification(id: $id) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `archiveAll` mutation
-    pub async fn archive_all(&self, input: ArchiveallInput) -> Result<ArchiveallMutationResponse> {
-        let mutation = r#"mutation archiveAll($importance: NotificationImportance) { archiveAll(importance: $importance) }"#;
-        let variables = Some(json!(input));
-        self.client.query::<serde_json::Value>(mutation, variables).await
-            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
-    }
-
-    /// Execute the `archiveNotifications` mutation
-    pub async fn archive_notifications(&self, input: ArchivenotificationsInput) -> Result<ArchivenotificationsMutationResponse> {
-        let mutation = r#"mutation archiveNotifications($ids: [PrefixedID!]!) { archiveNotifications(ids: $ids) }"#;
+    /// Execute the `unarchiveNotifications` mutation
+    pub async fn unarchive_notifications(&self, input: UnarchiveNotificationsInput) -> Result<UnarchiveNotificationsMutationResponse> {
+        let mutation = r#"mutation unarchiveNotifications($ids: [PrefixedID!]!) { unarchiveNotifications(ids: $ids) }"#;
         let variables = Some(json!(input));
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
@@ -3039,9 +2903,145 @@ impl TypedUnraidClient {
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
     }
 
+    /// Execute the `initiateFlashBackup` mutation
+    pub async fn initiate_flash_backup(&self, input: InitiateFlashBackupInput) -> Result<InitiateFlashBackupMutationResponse> {
+        let mutation = r#"mutation initiateFlashBackup($input: InitiateFlashBackupInput!) { initiateFlashBackup(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `createNotification` mutation
+    pub async fn create_notification(&self, input: CreateNotificationInput) -> Result<CreateNotificationMutationResponse> {
+        let mutation = r#"mutation createNotification($input: NotificationData!) { createNotification(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `unreadNotification` mutation
+    pub async fn unread_notification(&self, input: UnreadNotificationInput) -> Result<UnreadNotificationMutationResponse> {
+        let mutation = r#"mutation unreadNotification($id: PrefixedID!) { unreadNotification(id: $id) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `vm` mutation
+    pub async fn vm(&self) -> Result<VmMutationResponse> {
+        let mutation = r#"mutation vm { vm }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `deleteNotification` mutation
+    pub async fn delete_notification(&self, input: DeleteNotificationInput) -> Result<DeleteNotificationMutationResponse> {
+        let mutation = r#"mutation deleteNotification($id: PrefixedID!, $type: NotificationType!) { deleteNotification(id: $id, type: $type) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `updateSettings` mutation
+    pub async fn update_settings(&self, input: UpdateSettingsInput) -> Result<UpdateSettingsMutationResponse> {
+        let mutation = r#"mutation updateSettings($input: JSON!) { updateSettings(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `configureUps` mutation
+    pub async fn configure_ups(&self, input: ConfigureUpsInput) -> Result<ConfigureUpsMutationResponse> {
+        let mutation = r#"mutation configureUps($config: UPSConfigInput!) { configureUps(config: $config) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `connectSignOut` mutation
+    pub async fn connect_sign_out(&self) -> Result<ConnectSignOutMutationResponse> {
+        let mutation = r#"mutation connectSignOut { connectSignOut }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `connectSignIn` mutation
+    pub async fn connect_sign_in(&self, input: ConnectSignInInput) -> Result<ConnectSignInMutationResponse> {
+        let mutation = r#"mutation connectSignIn($input: ConnectSignInInput!) { connectSignIn(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `archiveNotification` mutation
+    pub async fn archive_notification(&self, input: ArchiveNotificationInput) -> Result<ArchiveNotificationMutationResponse> {
+        let mutation = r#"mutation archiveNotification($id: PrefixedID!) { archiveNotification(id: $id) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
     /// Execute the `parityCheck` mutation
-    pub async fn parity_check(&self) -> Result<ParitycheckMutationResponse> {
+    pub async fn parity_check(&self) -> Result<ParityCheckMutationResponse> {
         let mutation = r#"mutation parityCheck { parityCheck }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `removePlugin` mutation
+    pub async fn remove_plugin(&self, input: RemovePluginInput) -> Result<RemovePluginMutationResponse> {
+        let mutation = r#"mutation removePlugin($input: PluginManagementInput!) { removePlugin(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `addPlugin` mutation
+    pub async fn add_plugin(&self, input: AddPluginInput) -> Result<AddPluginMutationResponse> {
+        let mutation = r#"mutation addPlugin($input: PluginManagementInput!) { addPlugin(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `updateApiSettings` mutation
+    pub async fn update_api_settings(&self, input: UpdateApiSettingsInput) -> Result<UpdateApiSettingsMutationResponse> {
+        let mutation = r#"mutation updateApiSettings($input: ConnectSettingsInput!) { updateApiSettings(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `setupRemoteAccess` mutation
+    pub async fn setup_remote_access(&self, input: SetupRemoteAccessInput) -> Result<SetupRemoteAccessMutationResponse> {
+        let mutation = r#"mutation setupRemoteAccess($input: SetupRemoteAccessInput!) { setupRemoteAccess(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `apiKey` mutation
+    pub async fn api_key_mutation(&self) -> Result<ApiKeyMutationResponse> {
+        let mutation = r#"mutation apiKey { apiKey }"#;
+        let variables = None;
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `enableDynamicRemoteAccess` mutation
+    pub async fn enable_dynamic_remote_access(&self, input: EnableDynamicRemoteAccessInput) -> Result<EnableDynamicRemoteAccessMutationResponse> {
+        let mutation = r#"mutation enableDynamicRemoteAccess($input: EnableDynamicRemoteAccessInput!) { enableDynamicRemoteAccess(input: $input) }"#;
+        let variables = Some(json!(input));
+        self.client.query::<serde_json::Value>(mutation, variables).await
+            .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))
+    }
+
+    /// Execute the `deleteArchivedNotifications` mutation
+    pub async fn delete_archived_notifications(&self) -> Result<DeleteArchivedNotificationsMutationResponse> {
+        let mutation = r#"mutation deleteArchivedNotifications { deleteArchivedNotifications }"#;
         let variables = None;
         self.client.query::<serde_json::Value>(mutation, variables).await
             .and_then(|v| serde_json::from_value(v).map_err(|e| anyhow::anyhow!("Failed to deserialize response: {}", e)))

@@ -1,0 +1,16 @@
+// API module for path: /accounts/{account_id}/cfd_tunnel
+
+use crate::models::*;
+use reqwest::Client;
+use serde_json::Value;
+
+pub async fn cloudflare_tunnel_list_cloudflare_tunnels(client: &Client, base_url: &str) -> Result<Value, reqwest::Error> {
+    let url = format!("{}{}", base_url, "/accounts/{account_id}/cfd_tunnel");
+    client.get(&url).send().await?.json().await
+}
+
+pub async fn cloudflare_tunnel_create_a_cloudflare_tunnel(client: &Client, base_url: &str) -> Result<Value, reqwest::Error> {
+    let url = format!("{}{}", base_url, "/accounts/{account_id}/cfd_tunnel");
+    client.post(&url).send().await?.json().await
+}
+

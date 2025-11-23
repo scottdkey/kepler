@@ -9,10 +9,7 @@ pub async fn test_api_operations(config: &Config) -> Result<()> {
     println!("{}", "=== Portainer API Test ===".cyan());
     println!();
 
-    // Ensure environment variables are loaded from 1Password
-    crate::config::load_env_vars()
-        .context("Failed to load environment variables from 1Password")?;
-
+    // Note: load_env_vars() should already be called by the caller
     // Get Portainer URL
     let portainer_url = utils::get_portainer_url(config)?;
     println!("{}", format!("Portainer URL: {}", portainer_url).cyan());

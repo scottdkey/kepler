@@ -69,6 +69,7 @@ pub async fn setup_token() -> Result<()> {
 
     // Open Tailscale API key page
     println!("{}", "📋 Opening Tailscale API key page...".cyan());
+    #[allow(unused_variables)]
     let token_url = "https://login.tailscale.com/admin/settings/keys";
 
     #[cfg(target_os = "macos")]
@@ -121,7 +122,11 @@ pub async fn setup_token() -> Result<()> {
 
     // Validate token format (Tailscale keys start with 'tskey-')
     if !token.starts_with("tskey-") {
-        println!("{}", "⚠ Warning: Tailscale API keys typically start with 'tskey-'. Your key may be invalid.".yellow());
+        println!(
+            "{}",
+            "⚠ Warning: Tailscale API keys typically start with 'tskey-'. Your key may be invalid."
+                .yellow()
+        );
         print!("{}", "Continue anyway? (y/N): ".yellow());
         io::stdout().flush()?;
         let mut confirm = String::new();
@@ -169,17 +174,17 @@ pub async fn setup_token() -> Result<()> {
         let item_json: serde_json::Value = serde_json::from_slice(&current_item.stdout)
             .context("Failed to parse 1Password item JSON")?;
 
-        let field_exists =
-            if let Some(fields) = item_json.get("fields").and_then(|f| f.as_array()) {
-                fields.iter().any(|f| {
-                    f.get("label")
-                        .and_then(|l| l.as_str())
-                        .map(|l| l == "TAILSCALE_API_KEY")
-                        .unwrap_or(false)
-                })
-            } else {
-                false
-            };
+        let field_exists = if let Some(fields) = item_json.get("fields").and_then(|f| f.as_array())
+        {
+            fields.iter().any(|f| {
+                f.get("label")
+                    .and_then(|l| l.as_str())
+                    .map(|l| l == "TAILSCALE_API_KEY")
+                    .unwrap_or(false)
+            })
+        } else {
+            false
+        };
 
         if field_exists {
             // Update existing field using op item edit
@@ -195,8 +200,7 @@ pub async fn setup_token() -> Result<()> {
                 // Fallback: manual update instructions
                 println!(
                     "{}",
-                    "  ⚠ Could not update field automatically. Please update manually:"
-                        .yellow()
+                    "  ⚠ Could not update field automatically. Please update manually:".yellow()
                 );
                 println!(
                     "{}",
@@ -287,4 +291,3 @@ pub async fn setup_token() -> Result<()> {
 
     Ok(())
 }
-

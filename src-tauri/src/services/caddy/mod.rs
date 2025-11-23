@@ -4,6 +4,9 @@ pub mod config;
 pub mod network;
 pub mod vm_deploy;
 
+// Re-export vm_deploy functions for use by provision_vm service
+pub use vm_deploy::*;
+
 use crate::config::Config;
 use crate::services::tailscale::TailscaleService;
 use crate::utils::SshClient;
@@ -23,7 +26,7 @@ impl CaddyService {
         username: &str,
         password: &str,
     ) -> Result<()> {
-        vm_deploy::deploy_vm(config, host, username, password).await
+        crate::services::provision_vm::provision_vm(config, host, username, password).await
     }
 
     /// Deploy Caddy to the configured server

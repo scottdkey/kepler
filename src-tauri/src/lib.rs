@@ -6,5 +6,5 @@ pub mod utils;
 
 // Re-export commonly used types
 pub use config::Config;
-pub use services::unraid::ContainerManager;
+pub use utils::docker::ContainerManager;
 pub use utils::SshClient;

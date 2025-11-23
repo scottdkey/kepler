@@ -1,3 +1,7 @@
+use super::helpers::{
+    build_compose_command, extract_file_dir, is_compose_version_success, is_unknown_command_error,
+    list_networks, parse_ssh_output, verify_network_exists,
+};
 use super::types::DockerComposeCommand;
 use crate::utils::SshClient;
 use anyhow::Result;
@@ -27,14 +31,10 @@ pub async fn ensure_docker_compose(ssh: &SshClient) -> Result<DockerComposeComma
         // Plugin file exists, try to use it
         let check_plugin = "docker compose version 2>&1";
         let output = ssh.execute(check_plugin)?;
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let stdout = String::from_utf8_lossy(&output.stdout);
-        let combined = format!("{} {}", stderr, stdout).to_lowercase();
+        let (stdout, stderr) = parse_ssh_output(&output);
 
         // Check for explicit "unknown command" errors
-        let has_unknown_command = combined.contains("unknown command")
-            || combined.contains("command not found")
-            || (stderr.contains("unknown command") && !stdout.contains("version"));
+        let has_unknown_command = is_unknown_command_error(&stderr, &stdout);
 
         // If plugin file exists and command doesn't show "unknown command", it's likely working
         // Even if it shows help, the plugin exists and can be used
@@ -52,20 +52,9 @@ pub async fn ensure_docker_compose(ssh: &SshClient) -> Result<DockerComposeComma
     // If file doesn't exist or command failed, try running the command anyway
     let check_plugin = "docker compose version 2>&1";
     let output = ssh.execute(check_plugin)?;
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let combined = format!("{} {}", stderr, stdout).to_lowercase();
+    let (stdout, stderr) = parse_ssh_output(&output);
 
-    let has_error = combined.contains("unknown command")
-        || combined.contains("command not found")
-        || (stderr.contains("unknown command") && !stdout.contains("version"));
-
-    let has_version_info = (stdout.contains("version")
-        || stdout.contains("compose")
-        || stdout.contains("Docker Compose"))
-        && !has_error;
-
-    if output.status.success() && !has_error && has_version_info {
+    if is_compose_version_success(&output, &stderr, &stdout) {
         println!("{}", "  ✓ Docker Compose plugin detected".green());
         return Ok(DockerComposeCommand::Plugin);
     }
@@ -90,15 +79,12 @@ pub async fn ensure_docker_compose(ssh: &SshClient) -> Result<DockerComposeComma
 
         let verify_plugin = "docker compose version 2>&1";
         let verify_output = ssh.execute(verify_plugin)?;
-        let verify_stderr = String::from_utf8_lossy(&verify_output.stderr);
-        let verify_stdout = String::from_utf8_lossy(&verify_output.stdout);
+        let (verify_stdout, verify_stderr) = parse_ssh_output(&verify_output);
         let verify_combined = format!("{} {}", verify_stderr, verify_stdout).to_lowercase();
 
         // Check if it's showing the help/usage (which means plugin exists but wrong command format)
         // vs "unknown command" (which means plugin doesn't exist)
-        let is_unknown_command = verify_combined.contains("unknown command")
-            || verify_combined.contains("command not found")
-            || (verify_stderr.contains("unknown command") && !verify_stdout.contains("version"));
+        let is_unknown_command = is_unknown_command_error(&verify_stderr, &verify_stdout);
 
         let is_help_output = verify_combined.contains("usage:")
             || verify_combined.contains("see 'docker --help'")
@@ -188,16 +174,13 @@ pub async fn ensure_docker_compose(ssh: &SshClient) -> Result<DockerComposeComma
     println!("{}", "Verifying installation...".yellow());
     let verify_plugin = "docker compose version 2>&1";
     let output = ssh.execute(verify_plugin)?;
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    let (stdout, stderr) = parse_ssh_output(&output);
     let combined = format!("{} {}", stderr, stdout).to_lowercase();
 
-    let has_error = combined.contains("unknown command")
-        || combined.contains("command not found")
+    let has_error = is_unknown_command_error(&stderr, &stdout)
         || combined.contains("unknown shorthand flag")
         || combined.contains("see 'docker --help'")
         || combined.contains("usage:")
-        || stderr.contains("unknown shorthand flag")
         || (!output.status.success());
 
     let has_version_info = (stdout.contains("version") || stdout.contains("compose"))
@@ -326,29 +309,12 @@ pub async fn compose_down(
     compose_cmd: &DockerComposeCommand,
     file: &str,
 ) -> Result<()> {
-    // Extract directory from file path for cd command
-    let file_dir = std::path::Path::new(file)
-        .parent()
-        .and_then(|p| p.to_str())
-        .unwrap_or("/");
-    let cmd = match compose_cmd {
-        DockerComposeCommand::Plugin => {
-            format!(
-                "cd {} && docker compose -f {} down 2>&1 || true",
-                file_dir, file
-            )
-        }
-        DockerComposeCommand::Standalone => {
-            format!(
-                "cd {} && docker-compose -f {} down 2>&1 || true",
-                file_dir, file
-            )
-        }
-    };
+    let file_dir = extract_file_dir(file);
+    let cmd = build_compose_command(compose_cmd, "down", file, &file_dir, Some("2>&1 || true"));
+
     // Execute and show output for debugging, but don't fail on errors (|| true means it won't fail)
     let output = ssh.execute(&cmd)?;
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let stderr = String::from_utf8_lossy(&output.stderr);
+    let (stdout, stderr) = parse_ssh_output(&output);
 
     // Only show output if there's something interesting (not just "no containers" messages)
     if !stdout.trim().is_empty() && !stdout.contains("No resources found") {
@@ -392,16 +358,16 @@ pub async fn compose_up(
         );
 
         // Verify br0 network exists (it should already exist on Unraid)
-        let inspect_check = "docker network inspect br0 2>&1";
-        let inspect_output = ssh.execute(inspect_check)?;
-
-        if !inspect_output.status.success() {
-            println!("{}", "  ⚠ br0 network not found - it should exist on Unraid. Please create it manually if needed.".yellow());
-        } else {
+        match verify_network_exists(ssh, "br0").await {
+            Ok(true) => {
             println!(
                 "{}",
                 "  ✓ br0 network verified and ready for compose".green()
             );
+            }
+            _ => {
+                println!("{}", "  ⚠ br0 network not found - it should exist on Unraid. Please create it manually if needed.".yellow());
+            }
         }
     } else if compose_content.contains("traefik_network") {
         // Legacy support for traefik_network
@@ -431,20 +397,18 @@ pub async fn compose_up(
         tokio::time::sleep(tokio::time::Duration::from_millis(2000)).await;
 
         // Verify it's actually accessible
-        let inspect_check = "docker network inspect traefik_network 2>&1";
-        let inspect_output = ssh.execute(inspect_check)?;
+        if !verify_network_exists(ssh, "traefik_network").await? {
+            let (stdout, stderr) = {
+                let inspect_output = ssh.execute("docker network inspect traefik_network 2>&1")?;
+                parse_ssh_output(&inspect_output)
+            };
 
-        if !inspect_output.status.success() {
-            let stderr = String::from_utf8_lossy(&inspect_output.stderr);
-            let stdout = String::from_utf8_lossy(&inspect_output.stdout);
-
-            let list_cmd = "docker network ls";
-            let list_output = ssh.execute(list_cmd)?;
+            let networks = list_networks(ssh).await?;
             eprintln!(
                 "{}",
                 "  Network inspection failed. Available networks:".red()
             );
-            eprintln!("{}", String::from_utf8_lossy(&list_output.stdout));
+            eprintln!("{}", networks);
             eprintln!("{}", format!("  stderr: {}", stderr).red());
             eprintln!("{}", format!("  stdout: {}", stdout).red());
 
@@ -457,18 +421,9 @@ pub async fn compose_up(
         );
 
         // Test that docker compose can actually see the network
-        let file_dir = std::path::Path::new(file)
-            .parent()
-            .and_then(|p| p.to_str())
-            .unwrap_or("/");
-        let compose_config_cmd = match compose_cmd {
-            DockerComposeCommand::Plugin => {
-                format!("cd {} && docker compose -f {} config 2>&1", file_dir, file)
-            }
-            DockerComposeCommand::Standalone => {
-                format!("cd {} && docker-compose -f {} config 2>&1", file_dir, file)
-            }
-        };
+        let file_dir = extract_file_dir(file);
+        let compose_config_cmd =
+            build_compose_command(compose_cmd, "config", file, &file_dir, Some("2>&1"));
 
         println!(
             "{}",
@@ -476,8 +431,7 @@ pub async fn compose_up(
         );
         let config_test = ssh.execute(&compose_config_cmd)?;
         if !config_test.status.success() {
-            let stderr = String::from_utf8_lossy(&config_test.stderr);
-            let stdout = String::from_utf8_lossy(&config_test.stdout);
+            let (stdout, stderr) = parse_ssh_output(&config_test);
 
             eprintln!("{}", "  Docker compose config check FAILED:".red());
             eprintln!("{}", format!("  stderr: {}", stderr).red());
@@ -488,10 +442,9 @@ pub async fn compose_up(
                 || stderr.contains("external")
                 || stdout.contains("external")
             {
-                let list_cmd = "docker network ls";
-                let list_output = ssh.execute(list_cmd)?;
+                let networks = list_networks(ssh).await?;
                 eprintln!("{}", "  Current networks on system:".yellow());
-                eprintln!("{}", String::from_utf8_lossy(&list_output.stdout));
+                eprintln!("{}", networks);
 
                 println!(
                     "{}",
@@ -506,8 +459,7 @@ pub async fn compose_up(
 
                 let retry_config = ssh.execute(&compose_config_cmd)?;
                 if !retry_config.status.success() {
-                    let retry_stderr = String::from_utf8_lossy(&retry_config.stderr);
-                    let retry_stdout = String::from_utf8_lossy(&retry_config.stdout);
+                    let (retry_stdout, retry_stderr) = parse_ssh_output(&retry_config);
                     eprintln!("{}", "  Retry also failed:".red());
                     eprintln!("{}", format!("  stderr: {}", retry_stderr).red());
                     eprintln!("{}", format!("  stdout: {}", retry_stdout).red());
@@ -528,39 +480,13 @@ pub async fn compose_up(
         }
     }
 
-    // Extract directory from file path for cd command
-    let file_dir = std::path::Path::new(file)
-        .parent()
-        .and_then(|p| p.to_str())
-        .unwrap_or("/");
-    let cmd = match compose_cmd {
-        DockerComposeCommand::Plugin => {
-            if let Some(env) = env_file {
-                format!(
-                    "cd {} && docker compose -f {} --env-file {} up -d --remove-orphans --force-recreate",
-                    file_dir, file, env
-                )
+    let file_dir = extract_file_dir(file);
+    let additional_args = if let Some(env) = env_file {
+        format!("--env-file {} up -d --remove-orphans --force-recreate", env)
             } else {
-                format!(
-                    "cd {} && docker compose -f {} up -d --remove-orphans --force-recreate",
-                    file_dir, file
-                )
-            }
-        }
-        DockerComposeCommand::Standalone => {
-            if let Some(env) = env_file {
-                format!(
-                    "cd {} && docker-compose -f {} --env-file {} up -d --remove-orphans --force-recreate",
-                    file_dir, file, env
-                )
-            } else {
-                format!(
-                    "cd {} && docker-compose -f {} up -d --remove-orphans --force-recreate",
-                    file_dir, file
-                )
-            }
-        }
+        "up -d --remove-orphans --force-recreate".to_string()
     };
+    let cmd = build_compose_command(compose_cmd, "", file, &file_dir, Some(&additional_args));
 
     println!("{}", format!("  Executing: {}", cmd).cyan());
     // Execute the command and capture detailed error information
@@ -574,8 +500,7 @@ pub async fn compose_up(
     };
 
     if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let stdout = String::from_utf8_lossy(&output.stdout);
+        let (stdout, stderr) = parse_ssh_output(&output);
         let exit_code = output.status.code().unwrap_or(-1);
 
         eprintln!("{}", "  ✗ Docker compose up failed".red());

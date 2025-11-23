@@ -23,43 +23,38 @@ pub mod utils;
 use anyhow::{Context, Result};
 use args::Cli;
 use clap::Parser;
-use commands::*;
+use commands::{handle_kill, *};
 use std::env;
 use std::path::PathBuf;
-use tracing::{debug, info};
-use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt, EnvFilter};
+use tracing::{debug, warn};
+use utils::init_logger;
+use utils::subprocess::spawn_command_subprocess;
 
 pub fn main() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async_main()).unwrap_or_else(|e| {
-        eprintln!("Error: {}", e);
+        utils::logger::print_error(&format!("Error: {}", e));
         std::process::exit(1);
     });
 }
 
 async fn async_main() -> Result<()> {
-    // Initialize logging
-    // Check if JSON logging is requested (for log viewers)
-    let json_log = env::var("KEPLER_JSON_LOG").is_ok()
-        || env::var("KEPLER_LOG_FORMAT").unwrap_or_default() == "json";
+    // Initialize unified logging system
+    init_logger();
 
-    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
+    // Set up signal handling for Ctrl+C
+    #[cfg(unix)]
+    let mut sigint = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())
+        .unwrap_or_else(|_| {
+            // If signal handling fails, we'll just continue without it
+            // This shouldn't happen in normal operation
+            std::process::exit(1);
+        });
 
-    if json_log {
-        // JSON format for log viewers
-        tracing_subscriber::registry()
-            .with(filter)
-            .with(fmt::layer().json())
-            .init();
-    } else {
-        // Human-readable format for terminal
-        tracing_subscriber::registry()
-            .with(filter)
-            .with(fmt::layer().with_target(false))
-            .init();
-    }
-
-    info!(target: "kepler", "Starting deploy CLI");
+    #[cfg(windows)]
+    let mut ctrl_c = tokio::signal::windows::ctrl_c().unwrap_or_else(|_| {
+        std::process::exit(1);
+    });
 
     // Load .env file if it exists
     let project_root = find_project_root()?;
@@ -71,48 +66,208 @@ async fn async_main() -> Result<()> {
     let cli = Cli::parse();
     debug!(target: "kepler", "Parsed CLI arguments");
 
-    match cli.command {
-        args::Commands::Build { cli } => {
-            handle_build(cli).await?;
+    // Check if this is an internal subprocess call via environment variable
+    let is_internal = std::env::var("KEPLER_INTERNAL").is_ok();
+
+    // Run command with signal handling
+    let command_result = async {
+        if is_internal {
+            // Run command directly in subprocess
+            match cli.command {
+                args::Commands::Build {
+                    target,
+                    release,
+                    install,
+                    push,
+                } => {
+                    handle_build(target, release, install, push).await?;
+                }
+                args::Commands::Install {
+                    target,
+                    server,
+                    build,
+                    docker,
+                    no_ui,
+                } => {
+                    handle_install(target, server, build, docker, no_ui).await?;
+                }
+                args::Commands::Update {
+                    target,
+                    server,
+                    build,
+                    docker,
+                } => {
+                    handle_update(target, server, build, docker).await?;
+                }
+                args::Commands::Remove { target, server } => {
+                    handle_remove(target, server).await?;
+                }
+                args::Commands::Test { action } => {
+                    handle_test(action).await?;
+                }
+                args::Commands::Dev { target, cli } => {
+                    // Dev command runs directly in the foreground so user can see output and attach
+                    // This allows the user to see all output and interact with the process
+                    handle_watch(target, cli).await?;
+                }
+                args::Commands::Gen { action } => {
+                    handle_gen(action).await?;
+                }
+                args::Commands::Cleanup { server } => {
+                    handle_cleanup(server).await?;
+                }
+                args::Commands::Setup { service } => {
+                    handle_setup(service).await?;
+                }
+                args::Commands::Backup { service, server } => {
+                    handle_backup(service, server).await?;
+                }
+                args::Commands::Restore {
+                    service,
+                    server,
+                    backup_file,
+                } => {
+                    handle_restore(service, server, backup_file).await?;
+                }
+                args::Commands::Stop => {
+                    handle_stop().await?;
+                }
+                args::Commands::Kill => {
+                    handle_kill().await?;
+                }
+            }
+        } else {
+            // Run commands directly (no subprocess spawning for most commands)
+            // This allows them to be killed with Ctrl+C and avoids hanging issues
+            match cli.command {
+                args::Commands::Dev { target, cli } => {
+                    handle_watch(target, cli).await?;
+                }
+                args::Commands::Build {
+                    target,
+                    release,
+                    install,
+                    push,
+                } => {
+                    // Run build directly - no subprocess to avoid hanging issues
+                    handle_build(target, release, install, push).await?;
+                }
+                args::Commands::Install {
+                    target,
+                    server,
+                    build,
+                    docker,
+                    no_ui,
+                } => {
+                    // Run install directly so Ctrl+C works properly
+                    handle_install(target, server, build, docker, no_ui).await?;
+                }
+                args::Commands::Update {
+                    target,
+                    server,
+                    build,
+                    docker,
+                } => {
+                    let mut args = vec![target];
+                    if let Some(s) = server {
+                        args.push(s);
+                    }
+                    if build {
+                        args.push("--build".to_string());
+                    }
+                    if docker {
+                        args.push("--docker".to_string());
+                    }
+                    spawn_command("update", args).await?;
+                }
+                args::Commands::Remove { target, server } => {
+                    let mut args = vec![target];
+                    if let Some(s) = server {
+                        args.push(s);
+                    }
+                    spawn_command("remove", args).await?;
+                }
+                args::Commands::Test { action: _ } => {
+                    // Test commands are usually quick, but spawn anyway for consistency
+                    spawn_command("test", vec![]).await?;
+                }
+                args::Commands::Gen { action: _ } => {
+                    // Gen commands can be long-running, spawn in subprocess
+                    spawn_command("gen", vec![]).await?;
+                }
+                args::Commands::Cleanup { server } => {
+                    let args = if let Some(s) = server {
+                        vec![s]
+                    } else {
+                        vec![]
+                    };
+                    spawn_command("cleanup", args).await?;
+                }
+                args::Commands::Setup { service: _ } => {
+                    spawn_command("setup", vec![]).await?;
+                }
+                args::Commands::Backup { service, server } => {
+                    spawn_command("backup", vec![service, server]).await?;
+                }
+                args::Commands::Restore {
+                    service,
+                    server,
+                    backup_file,
+                } => {
+                    spawn_command("restore", vec![service, server, backup_file]).await?;
+                }
+                args::Commands::Stop => {
+                    // Stop command runs directly (quick operation, no need for subprocess)
+                    handle_stop().await?;
+                }
+                args::Commands::Kill => {
+                    // Kill command runs directly (quick operation, no need for subprocess)
+                    handle_kill().await?;
+                }
+            }
         }
-        args::Commands::Deploy => {
-            handle_deploy().await?;
-        }
-        args::Commands::Install {
-            service,
-            server,
-            build,
-            docker,
-            no_ui,
-        } => {
-            handle_install(service, server, build, docker, no_ui).await?;
-        }
-        args::Commands::Remove { server, service } => {
-            handle_remove(server, service).await?;
-        }
-        args::Commands::Test { service } => {
-            handle_test(service).await?;
-        }
-        args::Commands::Gen { action } => {
-            handle_gen(action).await?;
-        }
-        args::Commands::Cleanup { server } => {
-            handle_cleanup(server).await?;
-        }
-        args::Commands::Setup { service } => {
-            handle_setup(service).await?;
-        }
-        args::Commands::Backup { service, server } => {
-            handle_backup(service, server).await?;
-        }
-        args::Commands::Restore {
-            service,
-            server,
-            backup_file,
-        } => {
-            handle_restore(service, server, backup_file).await?;
+        Ok(())
+    };
+
+    // Race between command execution and signal handling
+    #[cfg(unix)]
+    {
+        tokio::select! {
+            result = command_result => {
+                result
+            }
+            _ = sigint.recv() => {
+                warn!(target: "kepler", "Received SIGINT (Ctrl+C), exiting...");
+                std::process::exit(130); // Standard exit code for SIGINT
+            }
         }
     }
+
+    #[cfg(windows)]
+    {
+        tokio::select! {
+            result = command_result => {
+                result
+            }
+            _ = ctrl_c.recv() => {
+                warn!(target: "kepler", "Received Ctrl+C, exiting...");
+                std::process::exit(130); // Standard exit code for Ctrl+C
+            }
+        }
+    }
+}
+
+/// Spawn a command in a subprocess (blocking, shows output, waits for completion)
+async fn spawn_command(command_name: &str, args: Vec<String>) -> Result<()> {
+    // Build command arguments - pass the actual command name, not -internal
+    // The internal flag will be detected via environment variable
+    let mut cmd_args = vec![command_name.to_string()];
+    cmd_args.extend(args);
+
+    let exe = std::env::current_exe().ok();
+
+    // Use the blocking version that waits for completion and shows output
+    spawn_command_subprocess(command_name, cmd_args, exe).await?;
 
     Ok(())
 }

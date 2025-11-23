@@ -7,7 +7,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [
+    svelte({
+      compilerOptions: {
+        // Enable Svelte 4 component API compatibility for Svelte 5
+        compatibility: {
+          componentApi: 4,
+        },
+      },
+    }),
+  ],
   clearScreen: false,
   server: {
     port: 1420,

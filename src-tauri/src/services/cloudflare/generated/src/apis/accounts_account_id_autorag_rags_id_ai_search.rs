@@ -1,0 +1,11 @@
+// API module for path: /accounts/{account_id}/autorag/rags/{id}/ai-search
+
+use crate::models::*;
+use reqwest::Client;
+use serde_json::Value;
+
+pub async fn autorag_config_ai_search(client: &Client, base_url: &str) -> Result<Value, reqwest::Error> {
+    let url = format!("{}{}", base_url, "/accounts/{account_id}/autorag/rags/{id}/ai-search");
+    client.post(&url).send().await?.json().await
+}
+

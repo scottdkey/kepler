@@ -5,7 +5,6 @@ use std::fs;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 const INSTALL_MARKER: &str = "# Added by kepler install";
 
@@ -86,7 +85,16 @@ pub async fn install() -> Result<()> {
 
 /// Build kepler CLI from source
 pub async fn build_kepler() -> Result<()> {
-    println!("{}", "Building kepler CLI...".green());
+    build_kepler_with_profile(false).await
+}
+
+/// Build kepler CLI from source with optional dev profile (faster for development)
+pub async fn build_kepler_with_profile(use_dev: bool) -> Result<()> {
+    let profile = if use_dev { "dev" } else { "release" };
+    println!(
+        "{}",
+        format!("Building kepler CLI ({})...", profile).green()
+    );
     println!();
 
     // Find project root (src-tauri directory)
@@ -97,15 +105,14 @@ pub async fn build_kepler() -> Result<()> {
         anyhow::bail!("Could not find src-tauri directory. Are you in the project root?");
     }
 
-    println!(
-        "{}",
-        format!("Building from: {}", kepler_dir.display()).yellow()
-    );
+    // Run cargo build with appropriate profile (async to allow cancellation)
+    use tokio::process::Command as TokioCommand;
 
-    // Run cargo build --release --bin kepler --features cli --no-default-features
-    let mut cmd = Command::new("cargo");
+    let mut cmd = TokioCommand::new("cargo");
     cmd.arg("build");
-    cmd.arg("--release");
+    if !use_dev {
+        cmd.arg("--release");
+    }
     cmd.arg("--bin");
     cmd.arg("kepler");
     cmd.arg("--features");
@@ -114,10 +121,31 @@ pub async fn build_kepler() -> Result<()> {
     cmd.current_dir(&kepler_dir);
     cmd.stdout(std::process::Stdio::inherit());
     cmd.stderr(std::process::Stdio::inherit());
+    cmd.stdin(std::process::Stdio::null());
+    // CRITICAL: Stay in same process group - no exceptions
+    #[cfg(unix)]
+    {
+        unsafe {
+            cmd.pre_exec(|| Ok(())); // Explicitly stay in same process group
+        }
+    }
 
-    let status = cmd
-        .status()
+    // Spawn the process and wait for it (allows cancellation with Ctrl+C)
+    let mut child = cmd
+        .spawn()
         .context("Failed to run cargo build. Is Rust/Cargo installed?")?;
+
+    // Wait for the process to complete, but allow cancellation
+    let status = tokio::select! {
+        result = child.wait() => {
+            result.context("Failed to wait for cargo build process")?
+        }
+        _ = tokio::signal::ctrl_c() => {
+            // Ctrl+C pressed - kill the cargo process
+            let _ = child.kill().await;
+            anyhow::bail!("Build cancelled by user");
+        }
+    };
 
     if !status.success() {
         anyhow::bail!("Build failed");
@@ -131,15 +159,21 @@ pub async fn build_kepler() -> Result<()> {
 
 /// Build and install kepler CLI
 pub async fn build_and_install() -> Result<()> {
-    build_kepler().await?;
+    build_and_install_with_profile(false).await
+}
+
+/// Build and install kepler CLI with optional dev profile (faster for development)
+pub async fn build_and_install_with_profile(use_dev: bool) -> Result<()> {
+    build_kepler_with_profile(use_dev).await?;
     println!();
 
     // Get the built binary path
     let project_root = find_project_root()?;
+    let profile_dir = if use_dev { "debug" } else { "release" };
     let built_binary = project_root
         .join("src-tauri")
         .join("target")
-        .join("release")
+        .join(profile_dir)
         .join("kepler");
 
     if !built_binary.exists() {
@@ -163,35 +197,58 @@ pub async fn build_and_install() -> Result<()> {
 
     let target_binary = install_dir.join("kepler");
 
-    // Copy built binary to install location
-    println!(
-        "{}",
-        format!("Installing to {}...", target_binary.display()).yellow()
-    );
-    fs::copy(&built_binary, &target_binary)
-        .context(format!("Failed to copy binary to {:?}", target_binary))?;
+    // Check if binary changed before reinstalling
+    let should_install = if target_binary.exists() {
+        let built_meta = fs::metadata(&built_binary)?;
+        let target_meta = fs::metadata(&target_binary)?;
 
-    // Make executable
-    #[cfg(unix)]
-    {
-        let mut perms = fs::metadata(&target_binary)?.permissions();
-        perms.set_mode(0o755);
-        fs::set_permissions(&target_binary, perms)?;
+        // Compare modification times
+        let built_mtime = built_meta.modified()?;
+        let target_mtime = target_meta.modified()?;
+
+        built_mtime > target_mtime || built_meta.len() != target_meta.len()
+    } else {
+        true
+    };
+
+    if should_install {
+        // Copy built binary to install location
+        println!(
+            "{}",
+            format!("Installing to {}...", target_binary.display()).yellow()
+        );
+        fs::copy(&built_binary, &target_binary)
+            .context(format!("Failed to copy binary to {:?}", target_binary))?;
+
+        // Make executable
+        #[cfg(unix)]
+        {
+            let mut perms = fs::metadata(&target_binary)?.permissions();
+            perms.set_mode(0o755);
+            fs::set_permissions(&target_binary, perms)?;
+        }
+
+        println!(
+            "{}",
+            format!("✓ Binary installed to {}", target_binary.display()).green()
+        );
+    } else {
+        println!(
+            "{}",
+            format!("✓ Binary unchanged, skipping install").green()
+        );
     }
 
-    println!(
-        "{}",
-        format!("✓ Binary installed to {}", target_binary.display()).green()
-    );
-
-    // Configure PATH
+    // Configure PATH (only needed once, but harmless to call multiple times)
     configure_path(&install_dir)?;
 
-    println!();
-    println!(
-        "{}",
-        format!("✓ Installed kepler to {}", install_dir.display()).green()
-    );
+    if should_install {
+        println!();
+        println!(
+            "{}",
+            format!("✓ Installed kepler to {}", install_dir.display()).green()
+        );
+    }
     Ok(())
 }
 

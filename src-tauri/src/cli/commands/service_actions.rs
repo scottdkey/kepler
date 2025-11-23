@@ -1,4 +1,4 @@
-// Service action handler (install, update, uninstall, deploy)
+// Service action handler (install, update, remove/uninstall)
 use crate::config::Config;
 use crate::services::{CaddyService, PortainerService};
 use crate::utils::onepassword;
@@ -6,7 +6,8 @@ use anyhow::{Context, Result};
 use colored::*;
 use tracing::info;
 
-/// Handle service actions (install, update, uninstall, deploy)
+/// Handle service actions (install, update, remove/uninstall)
+/// Note: "remove" and "uninstall" are treated as the same action
 pub async fn handle_service_action(
     action: &str,
     service: &str,
@@ -16,12 +17,18 @@ pub async fn handle_service_action(
     reset: bool,
     docker: bool,
 ) -> Result<()> {
+    // Normalize action: treat "remove" and "uninstall" as the same
+    let normalized_action = match action {
+        "remove" => "uninstall",
+        a => a,
+    };
+
     // Ensure environment variables are loaded
     crate::config::load_env_vars()
         .context("Failed to load environment variables from 1Password")?;
 
     match service.to_lowercase().as_str() {
-        "envs" => match action {
+        "envs" => match normalized_action {
             "install" | "update" => {
                 if reset {
                     // Reset: Pull from 1Password and regenerate env.example
@@ -46,14 +53,17 @@ pub async fn handle_service_action(
         },
         "kepler" => {
             let target = server.unwrap_or("all");
-            match action {
-                "install" | "deploy" | "update" => {
+            match normalized_action {
+                "install" | "update" => {
                     // Build and push Docker image if requested
                     if docker {
                         info!(target: "kepler", "Building and pushing Docker image");
-                        println!("{}", "Building and pushing Docker image...".yellow());
+                        println!(
+                            "{}",
+                            format!("Building and pushing Docker image...").yellow()
+                        );
                         PortainerService::build_and_push_docker_image(config).await?;
-                        println!("{}", "✓ Docker image built and pushed".green());
+                        println!("{}", format!("✓ Docker image built and pushed").green());
                         println!();
                     }
 
@@ -63,7 +73,7 @@ pub async fn handle_service_action(
                         format!("{}ing Kepler to {}...", action, target).green()
                     );
                     PortainerService::deploy_kepler_via_portainer(config, target, !no_ui).await?;
-                    info!(target: "kepler", action = %action, service = "kepler", target = %target, "Kepler {} completed", action);
+                    info!(target: "kepler", action = %normalized_action, service = "kepler", target = %target, "Kepler {} completed", normalized_action);
                 }
                 "uninstall" => {
                     anyhow::bail!("Uninstall not yet implemented for kepler service");
@@ -73,13 +83,16 @@ pub async fn handle_service_action(
                 }
             }
         }
-        "portainer" => match action {
-            "install" | "deploy" | "update" => {
+        "portainer" => match normalized_action {
+            "install" | "update" => {
                 let server_opt = server.map(|s| s.to_string());
-                info!(target: "kepler", action = %action, service = "portainer", server = ?server_opt, "Starting Portainer deployment");
-                println!("{}", format!("{}ing Portainer...", action).green());
+                info!(target: "kepler", action = %normalized_action, service = "portainer", server = ?server_opt, "Starting Portainer deployment");
+                println!(
+                    "{}",
+                    format!("{}ing Portainer...", normalized_action).green()
+                );
                 PortainerService::deploy_portainer(config, server_opt.as_deref()).await?;
-                info!(target: "kepler", action = %action, service = "portainer", "Portainer {} completed", action);
+                info!(target: "kepler", action = %normalized_action, service = "portainer", "Portainer {} completed", normalized_action);
             }
             "uninstall" => {
                 anyhow::bail!("Uninstall not yet implemented for portainer service");
@@ -107,19 +120,19 @@ pub async fn handle_service_action(
                     "Cannot determine Caddy server. Set CADDY_SERVER or provide server argument.",
                 )?;
 
-            match action {
-                "install" | "deploy" | "update" => {
-                    info!(target: "kepler", action = %action, service = %service_name, server = %caddy_server, "Starting Caddy deployment");
+            match normalized_action {
+                "install" | "update" => {
+                    info!(target: "kepler", action = %normalized_action, service = %service_name, server = %caddy_server, "Starting Caddy deployment");
                     println!(
                         "{}",
-                        format!("{}ing Caddy to {}...", action, caddy_server).green()
+                        format!("{}ing Caddy to {}...", normalized_action, caddy_server).green()
                     );
                     println!(
                         "{}",
                         format!("  Deploying to server: {}", caddy_server).cyan()
                     );
                     CaddyService::deploy(config).await?;
-                    info!(target: "kepler", action = %action, service = %service_name, server = %caddy_server, "Caddy {} completed", action);
+                    info!(target: "kepler", action = %normalized_action, service = %service_name, server = %caddy_server, "Caddy {} completed", normalized_action);
                 }
                 "uninstall" => {
                     anyhow::bail!("Uninstall not yet implemented for caddy service");

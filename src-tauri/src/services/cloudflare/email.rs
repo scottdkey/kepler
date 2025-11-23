@@ -1,5 +1,5 @@
 // Cloudflare email forwarding configuration
-use super::api::get_zone_id;
+use super::client::CloudflareClient;
 use anyhow::{Context, Result};
 use colored::*;
 use reqwest::Client;
@@ -16,7 +16,8 @@ pub async fn configure_email_forwarding(
     );
 
     // Get zone ID
-    let zone_id = get_zone_id(domain, api_token).await?;
+    let client = CloudflareClient::new(api_token.to_string());
+    let zone_id = client.get_zone_id(domain).await?;
 
     let client = Client::new();
 

@@ -1,13 +1,16 @@
 pub mod compose;
 pub mod compose_prepare;
+pub mod container_manager;
 pub mod deploy;
 pub mod docker_build;
+pub mod helpers;
 pub mod manager;
 pub mod network;
 pub mod types;
 
 pub use compose::{compose_down, compose_up, ensure_docker_compose};
 pub use compose_prepare::{prepare_non_unraid_compose_yaml, prepare_unraid_compose_yaml};
+pub use container_manager::{is_unraid_docker_host, ContainerManager};
 pub use deploy::{deploy_stack, DeployOptions};
 pub use docker_build::build_and_push_docker_image;
 pub use manager::DockerManager;

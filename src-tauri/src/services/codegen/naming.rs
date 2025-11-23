@@ -1,18 +1,53 @@
 // Naming utilities for converting between different naming conventions
 
 /// Convert to PascalCase
+/// Handles both snake_case (with underscores) and camelCase (with uppercase word boundaries)
 pub fn to_pascal_case(s: &str) -> String {
-    s.split('_')
-        .map(|word| {
-            let mut chars = word.chars();
-            match chars.next() {
-                None => String::new(),
-                Some(first) => {
-                    first.to_uppercase().collect::<String>() + &chars.as_str().to_lowercase()
+    // If it contains underscores, split on them
+    if s.contains('_') {
+        return s
+            .split('_')
+            .map(|word| {
+                let mut chars = word.chars();
+                match chars.next() {
+                    None => String::new(),
+                    Some(first) => {
+                        first.to_uppercase().collect::<String>() + &chars.as_str().to_lowercase()
+                    }
                 }
-            }
-        })
-        .collect()
+            })
+            .collect();
+    }
+
+    // Handle camelCase by detecting word boundaries (uppercase letters)
+    let mut result = String::new();
+    let chars: Vec<char> = s.chars().collect();
+    let mut i = 0;
+
+    while i < chars.len() {
+        // Find the start of the current word (first uppercase or start of string)
+        let word_start = i;
+
+        // Find the end of the current word (next uppercase or end of string)
+        let mut word_end = word_start + 1;
+        while word_end < chars.len() && chars[word_end].is_lowercase() {
+            word_end += 1;
+        }
+
+        // Extract the word
+        let word: String = chars[word_start..word_end].iter().collect();
+
+        // Capitalize first letter and lowercase the rest
+        let mut word_chars = word.chars();
+        if let Some(first) = word_chars.next() {
+            result.push(first.to_uppercase().next().unwrap_or(first));
+            result.push_str(&word_chars.as_str().to_lowercase());
+        }
+
+        i = word_end;
+    }
+
+    result
 }
 
 /// Convert to camelCase

@@ -1,6 +1,6 @@
 // Network configuration for Caddy
 use crate::config::Config;
-use crate::services::unraid::ContainerManager;
+use crate::utils::docker::ContainerManager;
 use crate::utils::SshClient;
 use anyhow::{Context, Result};
 use colored::*;

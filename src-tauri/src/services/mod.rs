@@ -4,6 +4,7 @@ pub mod cloudflare;
 pub mod codegen;
 pub mod network;
 pub mod portainer;
+pub mod provision_vm;
 pub mod tailscale;
 pub mod traefik;
 pub mod unraid;

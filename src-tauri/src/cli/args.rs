@@ -12,21 +12,43 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
-    /// Build kepler (everything or CLI only)
+    /// Build kepler (CLI by default, or specific targets)
     Build {
-        /// Build only the CLI (default: builds everything)
+        /// Build target (docker, ios, windows, linux, mac, android)
+        /// If not specified, builds CLI
+        #[command(subcommand)]
+        target: Option<BuildTarget>,
+        /// Build release version (for application binaries, builds all platforms)
+        #[arg(short, long)]
+        release: bool,
+        /// Install the built binary to the system after building (CLI only)
+        #[arg(short, long)]
+        install: bool,
+        /// Push Docker image to GitHub Container Registry (docker target only)
+        #[arg(long)]
+        push: bool,
+    },
+    /// Development mode: watch for file changes and automatically rebuild and install
+    Dev {
+        /// Build target (ios, android, mac) - installs to simulator/emulator/app
+        /// If not specified, runs desktop app in dev mode
+        #[command(subcommand)]
+        target: Option<DevTarget>,
+        /// Build only CLI (don't install to system)
         #[arg(short, long)]
         cli: bool,
     },
-    /// Deploy everything to all configured servers (provisions servers if needed)
-    Deploy,
-    /// Install a service to a specific server
+    /// Install a service or provision a server
+    /// Examples:
+    ///   kepler install bel          - Provision server "bel" (install Docker, Compose, Portainer)
+    ///   kepler install caddy        - Install/update Caddy on configured server
+    ///   kepler install caddy bel    - Install/update Caddy on server "bel"
     Install {
-        /// Service name to install (kepler, caddy, portainer, etc.)
-        service: String,
-        /// Server name to install to (optional, uses default if not specified)
+        /// Target: server name (to provision) or service name (to install)
+        target: String,
+        /// Server name (optional, only used when target is a service name)
         server: Option<String>,
-        /// Build the service before installing
+        /// Build the service before installing (for kepler service)
         #[arg(short, long)]
         build: bool,
         /// Build and push Docker image before installing
@@ -36,17 +58,37 @@ pub enum Commands {
         #[arg(long)]
         no_ui: bool,
     },
-    /// Remove/uninstall a service from a specific server (server is required)
+    /// Update an existing installation
+    /// Examples:
+    ///   kepler update bel           - Update all services on server "bel"
+    ///   kepler update caddy         - Update Caddy on configured server
+    ///   kepler update caddy bel     - Update Caddy on server "bel"
+    Update {
+        /// Target: server name or service name
+        target: String,
+        /// Server name (optional, only used when target is a service name)
+        server: Option<String>,
+        /// Build the service before updating (for kepler service)
+        #[arg(short, long)]
+        build: bool,
+        /// Build and push Docker image before updating
+        #[arg(short, long)]
+        docker: bool,
+    },
+    /// Remove/uninstall a service or server
+    /// Examples:
+    ///   kepler remove bel           - Remove all services from server "bel"
+    ///   kepler remove caddy bel     - Remove Caddy from server "bel"
     Remove {
-        /// Server name to remove from (required)
-        server: String,
-        /// Service name (optional, removes all services if not specified)
-        service: Option<String>,
+        /// Target: server name or service name
+        target: String,
+        /// Server name (optional, only used when target is a service name)
+        server: Option<String>,
     },
     /// Test services (all services or a specific service)
     Test {
-        /// Service name to test (portainer, cloudflare, caddy, adguard). If not specified, tests all services.
-        service: Option<String>,
+        #[command(subcommand)]
+        action: Option<TestCommands>,
     },
     /// Generate code from API specs (OpenAPI/Swagger, GraphQL)
     Gen {
@@ -79,6 +121,10 @@ pub enum Commands {
         /// Backup file path (relative to backup_dir)
         backup_file: String,
     },
+    /// Stop all running kepler processes (dev, build, etc.)
+    Stop,
+    /// Force kill all running kepler processes (immediate SIGKILL, use when stop doesn't work)
+    Kill,
 }
 
 #[derive(Subcommand)]
@@ -108,13 +154,34 @@ pub enum GenCommands {
         #[arg(short, long)]
         output: Option<PathBuf>,
     },
+    /// Generate Rust client for Cloudflare API
+    Cloudflare {
+        /// Output directory for generated code
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+    },
+    /// Generate Rust client for Tailscale API
+    Tailscale {
+        /// Output directory for generated code
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+    },
     /// Generate GraphQL client for Unraid server
     Unraid {
-        /// Server name to introspect (must be configured in kepler.yaml)
-        server: String,
+        /// Server name to introspect (optional, uses first Unraid server from kepler.yaml if not specified)
+        server: Option<String>,
         /// Output file for generated Rust code
         #[arg(short, long)]
         output: Option<PathBuf>,
+    },
+    /// Generate Tauri commands and TypeScript SDK for exposing services to frontend
+    Tauri {
+        /// Output directory for generated code (default: src-tauri/src/tauri_commands)
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+        /// TypeScript output directory (default: src/lib/gen/tauri)
+        #[arg(long)]
+        ts_output: Option<PathBuf>,
     },
 }
 
@@ -129,4 +196,77 @@ pub enum SetupCommands {
     /// Setup GitHub token for Docker registry access and store in 1Password
     #[command(name = "github")]
     GitHub,
+}
+
+#[derive(Subcommand)]
+pub enum TestCommands {
+    /// Test services (all services or a specific service)
+    Service {
+        /// Service name to test (portainer, cloudflare, caddy, adguard). If not specified, tests all services.
+        #[arg(value_name = "SERVICE")]
+        service: Option<String>,
+    },
+    /// Manage Docker stacks
+    Stack {
+        #[command(subcommand)]
+        action: StackCommands,
+    },
+    /// Test Caddy connectivity and configuration
+    Caddy,
+}
+
+#[derive(Subcommand)]
+pub enum BuildTarget {
+    /// Build Docker container with Tauri app
+    Docker,
+    /// Build iOS app
+    Ios,
+    /// Build Windows binaries
+    Windows,
+    /// Build Linux binaries
+    Linux,
+    /// Build macOS binaries
+    Mac,
+    /// Build Android app
+    Android,
+}
+
+#[derive(Subcommand)]
+pub enum DevTarget {
+    /// Run on iOS simulator
+    Ios,
+    /// Run on Android emulator
+    Android,
+    /// Run as macOS app
+    Mac,
+}
+
+#[derive(Subcommand)]
+pub enum StackCommands {
+    /// List all stacks
+    List {
+        /// Server name where Portainer is running
+        server: Option<String>,
+    },
+    /// Get details of a specific stack
+    Get {
+        /// Stack name
+        name: String,
+        /// Server name where Portainer is running
+        server: Option<String>,
+    },
+    /// Start a stack (brings up containers)
+    Start {
+        /// Stack name
+        name: String,
+        /// Server name where the stack is deployed
+        server: String,
+    },
+    /// Stop a stack (stops containers without removing them)
+    Stop {
+        /// Stack name
+        name: String,
+        /// Server name where the stack is deployed
+        server: String,
+    },
 }

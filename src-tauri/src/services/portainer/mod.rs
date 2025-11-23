@@ -1,9 +1,15 @@
 pub mod api;
 pub mod deploy;
+#[cfg(feature = "portainer-api")]
+pub mod generated;
 pub mod kepler;
 pub mod setup;
 pub mod test;
 pub mod utils;
+
+// Re-export generated API for convenience
+#[cfg(feature = "portainer-api")]
+pub use generated::{apis, models};
 
 use crate::config::Config;
 use anyhow::Result;

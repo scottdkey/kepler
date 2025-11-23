@@ -38,108 +38,18 @@ fn load_from_1password() -> Result<()> {
         return Ok(()); // 1Password CLI not available, skip
     }
 
-    // Check if user is signed in
-    let signin_check = Command::new("op").arg("whoami").output();
+    // Check if user is signed in (non-blocking, don't try to sign in automatically)
+    // Auto-signin can hang waiting for user input, so we skip it
+    // User should run 'op signin' manually or use direnv to handle authentication
+    let signin_check = Command::new("op")
+        .arg("whoami")
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .output();
 
     if signin_check.is_err() || !signin_check.as_ref().unwrap().status.success() {
-        // Try to auto-sign in if OP_ACCOUNT is set
-        if let Ok(op_account) = env::var("OP_ACCOUNT") {
-            eprintln!(
-                "{}",
-                format!("🔐 Signing in to 1Password account: {}", op_account).cyan()
-            );
-            let signin_result = Command::new("op")
-                .arg("signin")
-                .arg("--account")
-                .arg(&op_account)
-                .output();
-
-            if signin_result.is_ok() && signin_result.as_ref().unwrap().status.success() {
-                eprintln!("{}", "✓ Signed in to 1Password".green());
-            } else {
-                eprintln!(
-                    "{}",
-                    "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                );
-                return Ok(()); // Not signed in, skip
-            }
-        } else {
-            // Try to auto-detect and sign in to single account
-            let accounts_output = Command::new("op")
-                .arg("account")
-                .arg("list")
-                .arg("--format")
-                .arg("json")
-                .output();
-
-            if let Ok(accounts_result) = accounts_output {
-                if accounts_result.status.success() {
-                    if let Ok(accounts_json) =
-                        serde_json::from_slice::<Vec<serde_json::Value>>(&accounts_result.stdout)
-                    {
-                        if accounts_json.len() == 1 {
-                            if let Some(account_url) =
-                                accounts_json[0].get("url").and_then(|v| v.as_str())
-                            {
-                                eprintln!(
-                                    "{}",
-                                    format!("🔐 Signing in to 1Password account: {}", account_url)
-                                        .cyan()
-                                );
-                                let signin_result = Command::new("op")
-                                    .arg("signin")
-                                    .arg("--account")
-                                    .arg(account_url)
-                                    .output();
-
-                                if signin_result.is_ok()
-                                    && signin_result.as_ref().unwrap().status.success()
-                                {
-                                    eprintln!("{}", "✓ Signed in to 1Password".green());
-                                } else {
-                                    eprintln!(
-                                        "{}",
-                                        "1Password CLI not signed in. Run 'op signin' first."
-                                            .yellow()
-                                    );
-                                    return Ok(()); // Not signed in, skip
-                                }
-                            } else {
-                                eprintln!(
-                                    "{}",
-                                    "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                                );
-                                return Ok(()); // Not signed in, skip
-                            }
-                        } else {
-                            eprintln!(
-                                "{}",
-                                "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                            );
-                            return Ok(()); // Not signed in, skip
-                        }
-                    } else {
-                        eprintln!(
-                            "{}",
-                            "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                        );
-                        return Ok(()); // Not signed in, skip
-                    }
-                } else {
-                    eprintln!(
-                        "{}",
-                        "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                    );
-                    return Ok(()); // Not signed in, skip
-                }
-            } else {
-                eprintln!(
-                    "{}",
-                    "1Password CLI not signed in. Run 'op signin' first.".yellow()
-                );
-                return Ok(()); // Not signed in, skip
-            }
-        }
+        // Not signed in - skip silently (user should use 'op signin' or direnv)
+        return Ok(());
     }
 
     // Try to get 1Password vault/item reference from env or use default

@@ -5,6 +5,6 @@
 #[allow(clippy::all)] // Generated code may have warnings
 pub mod generated;
 
+// Re-export the typed client for easy access
 #[cfg(feature = "generated-types")]
-#[allow(clippy::all)] // Generated code may have warnings
-pub mod tauri_commands;
+pub use generated::TypedUnraidClient;

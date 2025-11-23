@@ -72,6 +72,7 @@ pub async fn setup_github_token() -> Result<()> {
         "{}",
         "📋 Opening GitHub Personal Access Token creation page...".cyan()
     );
+    #[allow(unused_variables)]
     let token_url = "https://github.com/settings/tokens/new";
 
     #[cfg(target_os = "macos")]

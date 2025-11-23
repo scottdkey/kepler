@@ -1,10 +1,12 @@
 // Cloudflare service module
-pub mod api;
+pub mod client;
 pub mod dns;
 pub mod email;
+#[cfg(feature = "cloudflare-api-feature")]
+pub mod generated;
 pub mod setup;
 
-pub use api::{get_cloudflare_token, get_zone_id};
+pub use client::CloudflareClient;
 pub use dns::{create_caddy_dns_records, create_dns_record};
 pub use email::configure_email_forwarding;
 pub use setup::setup_token;
@@ -20,12 +22,13 @@ impl CloudflareService {
 
     /// Get Cloudflare API token from 1Password or environment variables
     pub fn get_cloudflare_token() -> Option<String> {
-        api::get_cloudflare_token()
+        CloudflareClient::from_env().map(|c| c.api_token().to_string())
     }
 
     /// Get Cloudflare zone ID for a domain
     pub async fn get_zone_id(domain: &str, api_token: &str) -> anyhow::Result<String> {
-        api::get_zone_id(domain, api_token).await
+        let client = CloudflareClient::new(api_token.to_string());
+        client.get_zone_id(domain).await
     }
 
     /// Configure email forwarding for a domain using Cloudflare Email Routing

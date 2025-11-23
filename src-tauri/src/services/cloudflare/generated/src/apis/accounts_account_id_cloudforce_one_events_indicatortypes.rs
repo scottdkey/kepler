@@ -1,0 +1,11 @@
+// API module for path: /accounts/{account_id}/cloudforce-one/events/indicatorTypes
+
+use crate::models::*;
+use reqwest::Client;
+use serde_json::Value;
+
+pub async fn get_LegacyIndicatorTypesList(client: &Client, base_url: &str) -> Result<Value, reqwest::Error> {
+    let url = format!("{}{}", base_url, "/accounts/{account_id}/cloudforce-one/events/indicatorTypes");
+    client.get(&url).send().await?.json().await
+}
+
