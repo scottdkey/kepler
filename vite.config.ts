@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   clearScreen: false,
   server: {
-    port: 1420,
+    port: parseInt(process.env.VITE_PORT || "1440"),
     strictPort: true,
     watch: {
       ignored: ["**/src-tauri/**"],

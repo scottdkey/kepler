@@ -2,11 +2,11 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Kepler",
   "version": "0.1.0",
-  "identifier": "com.kepler.app",
+  "identifier": "dev.scottkey.kepler",
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",
-    "devUrl": "http://localhost:1420",
+    "devUrl": "http://localhost:1440",
     "frontendDist": "../dist"
   },
   "app": {
@@ -41,7 +41,10 @@
       "icons/256x256@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "signCommand": "sh -c 'exit 0'"
+    }
   },
   "plugins": {
     "shell": {

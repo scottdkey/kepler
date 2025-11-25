@@ -1,0 +1,20 @@
+# Clippy linter configuration
+# This file configures clippy lints for the project
+
+# Allow some common patterns that are fine in this codebase
+allow = [
+  "too_many_arguments",      # Some functions legitimately need many args
+  "module_name_repetitions", # Module names in paths are fine
+]
+
+# Warn on all clippy lints
+warn = ["clippy::all", "clippy::pedantic"]
+
+# Deny specific issues that are important
+deny = [
+  "clippy::unwrap_used",   # Prefer expect or proper error handling
+  "clippy::expect_used",   # Prefer proper error handling where possible
+  "clippy::panic",         # No panics in production code
+  "clippy::todo",          # No TODOs in production code
+  "clippy::unimplemented", # No unimplemented! in production code
+]

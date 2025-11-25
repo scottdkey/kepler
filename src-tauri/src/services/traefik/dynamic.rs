@@ -42,7 +42,7 @@ pub fn generate_dynamic_config() -> Result<Vec<(String, String)>> {
 
     // Get base domain for constructing hostnames
     let base_domain = std::env::var("BASE_DOMAIN").context(
-        "BASE_DOMAIN environment variable is required. Set it in your .env file or kepler.yaml",
+        "BASE_DOMAIN is required. Set it in Cargo.toml [package.metadata.kepler] or as an environment variable",
     )?;
 
     // Load services from environment variable - error if not set

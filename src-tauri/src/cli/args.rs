@@ -14,27 +14,35 @@ pub struct Cli {
 pub enum Commands {
     /// Build kepler (CLI by default, or specific targets)
     Build {
-        /// Build target (docker, ios, windows, linux, mac, android)
+        /// Build target (agent, cloud, ios, windows, linux, mac, android)
         /// If not specified, builds CLI
         #[command(subcommand)]
         target: Option<BuildTarget>,
-        /// Build release version (for application binaries, builds all platforms)
+        /// Build release version (default for application targets: ios, android, windows, mac, linux)
         #[arg(short, long)]
         release: bool,
+        /// Build debug version (overrides --release for application targets)
+        #[arg(long)]
+        debug: bool,
         /// Install the built binary to the system after building (CLI only)
         #[arg(short, long)]
         install: bool,
-        /// Push Docker image to GitHub Container Registry (docker target only)
+        /// Push build artifacts (iOS: TestFlight, Android: Play Store beta, Mac: GitHub artifacts, Docker: GitHub Container Registry)
         #[arg(long)]
         push: bool,
     },
     /// Development mode: watch for file changes and automatically rebuild and install
     Dev {
-        /// Build target (ios, android, mac) - installs to simulator/emulator/app
-        /// If not specified, runs desktop app in dev mode
+        /// Build target (ios, android, mac, windows, linux, agent, cloud, tauri)
+        /// - ios/android/mac/windows: installs to simulator/emulator/app or runs tauri dev
+        /// - linux: runs in Debian Docker container with desktop environment (use --arch to specify architecture)
+        /// - agent: runs Docker agent (use --no-ui for API only)
+        /// - cloud: runs cloud server (API-only sync hub)
+        /// - tauri: runs standard Tauri dev (browser/app)
+        /// If not specified, runs CLI-only dev mode (watches and rebuilds CLI, no Tauri app)
         #[command(subcommand)]
         target: Option<DevTarget>,
-        /// Build only CLI (don't install to system)
+        /// Build only CLI (only used when a target is specified)
         #[arg(short, long)]
         cli: bool,
     },
@@ -125,6 +133,22 @@ pub enum Commands {
     Stop,
     /// Force kill all running kepler processes (immediate SIGKILL, use when stop doesn't work)
     Kill,
+    /// Format code (JavaScript/TypeScript, Rust, or all)
+    Format {
+        #[command(subcommand)]
+        target: Option<FormatTarget>,
+        /// Check formatting without making changes
+        #[arg(long)]
+        check: bool,
+    },
+    /// Lint code (JavaScript/TypeScript, Rust, or all)
+    Lint {
+        #[command(subcommand)]
+        target: Option<LintTarget>,
+        /// Auto-fix linting issues where possible
+        #[arg(long)]
+        fix: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -217,28 +241,68 @@ pub enum TestCommands {
 
 #[derive(Subcommand)]
 pub enum BuildTarget {
-    /// Build Docker container with Tauri app
-    Docker,
+    /// Build Docker container with Tauri app (kepler agent)
+    Agent {
+        /// Push Docker image to GitHub Container Registry
+        #[arg(long)]
+        push: bool,
+    },
+    /// Build Docker container for cloud server (API-only sync hub)
+    Cloud {
+        /// Push Docker image to GitHub Container Registry
+        #[arg(long)]
+        push: bool,
+    },
     /// Build iOS app
-    Ios,
+    Ios {
+        /// Push to TestFlight
+        #[arg(long)]
+        push: bool,
+    },
     /// Build Windows binaries
     Windows,
     /// Build Linux binaries
     Linux,
     /// Build macOS binaries
-    Mac,
+    Mac {
+        /// Push to GitHub artifacts/releases
+        #[arg(long)]
+        push: bool,
+    },
     /// Build Android app
-    Android,
+    Android {
+        /// Push to Play Store beta
+        #[arg(long)]
+        push: bool,
+    },
 }
 
-#[derive(Subcommand)]
+#[derive(Subcommand, Debug)]
 pub enum DevTarget {
+    /// Run Tauri app in dev mode (browser/app)
+    Tauri,
     /// Run on iOS simulator
     Ios,
     /// Run on Android emulator
     Android,
     /// Run as macOS app
     Mac,
+    /// Run as Windows app
+    Windows,
+    /// Run as Linux app in Debian container with desktop environment
+    Linux {
+        /// Architecture: x86_64, aarch64, armv7, i686 (default: x86_64)
+        #[arg(long, default_value = "x86_64")]
+        arch: String,
+    },
+    /// Run Docker agent (with UI, use --no-ui for API only)
+    Agent {
+        /// Disable UI (API only mode)
+        #[arg(long)]
+        no_ui: bool,
+    },
+    /// Run cloud server (API-only sync hub)
+    Cloud,
 }
 
 #[derive(Subcommand)]
@@ -269,4 +333,20 @@ pub enum StackCommands {
         /// Server name where the stack is deployed
         server: String,
     },
+}
+
+#[derive(Subcommand)]
+pub enum FormatTarget {
+    /// Format JavaScript/TypeScript/Svelte code
+    Js,
+    /// Format Rust code
+    Rust,
+}
+
+#[derive(Subcommand)]
+pub enum LintTarget {
+    /// Lint JavaScript/TypeScript/Svelte code
+    Js,
+    /// Lint Rust code
+    Rust,
 }

@@ -39,7 +39,7 @@ pub async fn handle_kill() -> Result<()> {
 
     // Clean up PID files
     if let Ok(project_root) = find_project_root() {
-        let pid_file = project_root.join(".kepler-watch.pid");
+        let pid_file = project_root.join(".kepler-dev.pid");
         if pid_file.exists() {
             if let Err(e) = fs::remove_file(&pid_file) {
                 warn!(target: "kepler", error = %e, "Could not remove PID file");
@@ -194,7 +194,7 @@ fn force_kill_process(pid: u32) -> Result<()> {
 }
 
 /// Find project root directory
-fn find_project_root() -> Result<PathBuf> {
+pub fn find_project_root() -> Result<PathBuf> {
     let mut current = std::env::current_dir()?;
 
     loop {

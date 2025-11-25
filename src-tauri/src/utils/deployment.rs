@@ -86,7 +86,7 @@ pub async fn prepare_server_deployment(
                 local_ip
             } else {
                 anyhow::bail!(
-                    "Cannot resolve {} and no IP configured. Set {}_LOCAL_IP in your .env file.\n\
+                    "Cannot resolve {} and no IP configured. Set {}_LOCAL_IP in Cargo.toml [package.metadata.kepler] or as an environment variable.\n\
                     Example: {}_LOCAL_IP=10.10.10.130",
                     server_fqdn,
                     server_name.to_uppercase(),

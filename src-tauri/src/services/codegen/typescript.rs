@@ -1,7 +1,7 @@
 // TypeScript code generation utilities
-use crate::services::codegen::naming;
-use crate::services::codegen::types;
 use crate::services::unraid::graphql::schema::GraphQLSchema;
+use crate::utils::codegen::naming;
+use crate::utils::codegen::types;
 use anyhow::Result;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};

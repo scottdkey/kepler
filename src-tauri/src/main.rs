@@ -2,15 +2,12 @@
 // CLI is in cli.rs and built as separate binary
 // Shared modules are in lib.rs
 
-#[cfg(feature = "tauri-app")]
-mod tauri_app;
-
-#[cfg(feature = "tauri-app")]
-mod db;
+// Prevents additional console window on Windows in release, DO NOT REMOVE!!
+#![cfg_attr(all(not(debug_assertions), target_os = "windows"), windows_subsystem = "windows")]
 
 #[cfg(feature = "tauri-app")]
 fn main() {
-    tauri_app::run();
+    kepler::tauri_app::run();
 }
 
 #[cfg(not(feature = "tauri-app"))]

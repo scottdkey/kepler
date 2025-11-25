@@ -147,7 +147,7 @@ fn get_ssh_key_path(config: &Config) -> Result<Option<std::path::PathBuf>> {
                         "{}",
                         format!("⚠ SSH key not found: {}", key_path_buf.display()).yellow()
                     );
-                    eprintln!("    Set SSH_KEY_PATH in .env or use default: ~/.ssh/id_rsa");
+                    eprintln!("    Set SSH_KEY_PATH in Cargo.toml [package.metadata.kepler.ssh] or as an environment variable, or use default: ~/.ssh/id_rsa");
                 }
                 Ok(Some(key_path_buf))
             } else {
@@ -159,7 +159,7 @@ fn get_ssh_key_path(config: &Config) -> Result<Option<std::path::PathBuf>> {
                         format!("⚠ Default SSH key not found: {}", default_key.display()).yellow()
                     );
                     eprintln!("    Generate one: ssh-keygen -t rsa -b 4096");
-                    eprintln!("    Or set SSH_KEY_PATH in .env");
+                    eprintln!("    Or set SSH_KEY_PATH in Cargo.toml [package.metadata.kepler.ssh] or as an environment variable");
                 }
                 Ok(Some(default_key))
             }

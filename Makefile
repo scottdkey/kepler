@@ -22,6 +22,15 @@ build-install: build-cli ## Build and install kepler CLI globally (independent o
 	@echo "✓ Installed kepler to ~/bin/kepler"
 	@echo "Make sure ~/bin is in your PATH"
 
+build-install-binary: build-cli ## Build kepler CLI and install using kepler's own install command
+	@echo "Building kepler CLI..."
+	@cd src-tauri && cargo build --release --bin kepler --features cli --no-default-features
+	@echo "Installing kepler CLI using kepler build --install..."
+	@./src-tauri/target/release/kepler build --install || \
+		(echo "⚠ kepler build --install failed, falling back to manual install..." && \
+		 $(MAKE) build-install)
+	@echo "✓ kepler CLI installed successfully"
+
 build-kepler: ## Build Kepler web app
 	@echo "Building Kepler web app..."
 	npm run build
@@ -55,8 +64,15 @@ clean-cargo: ## Clean Cargo build artifacts
 	cd src-tauri && rm -rf target
 	@echo "✓ Cargo build artifacts cleaned"
 
-install: install-deps verify-env ## Install all dependencies and verify environment
-	@echo "✓ Installation complete and environment verified"
+install: install-deps build-install-binary ## Build and install kepler CLI binary, install npm dependencies
+	@echo "✓ Installation complete"
+	@echo ""
+	@echo "To use kepler, reload your shell config:"
+	@echo "  source ~/.zshenv && source ~/.zshrc"
+	@echo "Or restart your terminal"
+	@echo ""
+	@echo "Then verify installation:"
+	@echo "  which kepler"
 
 install-deps: install-rust install-npm ## Install all dependencies (Rust crates and npm packages)
 	@echo "✓ All dependencies installed"

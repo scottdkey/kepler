@@ -9,14 +9,62 @@ use std::env;
 use std::path::PathBuf;
 use std::process::Command;
 
+/// Cargo.toml structure for parsing metadata
+#[derive(Debug, Deserialize)]
+struct CargoToml {
+    #[serde(default)]
+    package: Option<CargoPackage>,
+}
+
+#[derive(Debug, Deserialize)]
+struct CargoPackage {
+    #[serde(default)]
+    metadata: Option<CargoMetadata>,
+}
+
+#[derive(Debug, Deserialize)]
+struct CargoMetadata {
+    #[serde(default)]
+    kepler: Option<FileConfig>,
+}
+
+/// Load configuration from Cargo.toml
+pub(crate) fn load_from_cargo_toml(cargo_toml_path: &PathBuf) -> Result<FileConfig> {
+    let file_content = std::fs::read_to_string(cargo_toml_path)
+        .with_context(|| format!("Failed to read Cargo.toml: {}", cargo_toml_path.display()))?;
+
+    let cargo_toml: CargoToml = toml::from_str(&file_content)
+        .with_context(|| format!("Failed to parse Cargo.toml: {}", cargo_toml_path.display()))?;
+
+    // Debug: check what we actually parsed
+    if cargo_toml.package.is_none() {
+        anyhow::bail!("No [package] section found in Cargo.toml");
+    }
+
+    let package = cargo_toml.package.unwrap();
+    if package.metadata.is_none() {
+        anyhow::bail!("No [package.metadata] section found in Cargo.toml");
+    }
+
+    let metadata = package.metadata.unwrap();
+    if metadata.kepler.is_none() {
+        anyhow::bail!("No [package.metadata.kepler] section found in Cargo.toml");
+    }
+
+    Ok(metadata.kepler.unwrap())
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FileConfig {
+    #[serde(default = "default_base_domain")]
     pub base_domain: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_email: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_email: Option<String>,
+    #[serde(default)]
     pub ssh: FileSshConfig,
+    #[serde(default)]
     pub caddy: FileCaddyConfig,
     #[serde(default)]
     pub tailscale: FileTailscaleConfig,
@@ -28,6 +76,7 @@ pub struct FileConfig {
     pub backup_dir: Option<String>,
     #[serde(default)]
     pub adguard: FileAdGuardConfig,
+    #[serde(default)]
     pub servers: Vec<FileServerConfig>,
 }
 
@@ -35,7 +84,12 @@ fn default_compose_dir() -> String {
     "/opt/compose".to_string()
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+fn default_base_domain() -> String {
+    // Will be overridden by BASE_DOMAIN environment variable if set
+    "example.com".to_string()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct FileSshConfig {
     #[serde(
         default = "default_ssh_user",
@@ -54,7 +108,7 @@ fn default_ssh_user() -> String {
     "root".to_string()
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct FileCaddyConfig {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
@@ -384,60 +438,100 @@ pub struct FileOpnsenseConfig {
     pub use_https: Option<bool>,
 }
 
-/// Load configuration from YAML file
-pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
+/// Load configuration from Cargo.toml (package.metadata.kepler) only
+pub fn load_from_file() -> Result<Config> {
     let project_root = find_project_root_fallback()?;
 
-    // Determine config file path
-    let config_file = match config_path {
-        Some(path) => path,
-        None => {
-            // Try kepler.yaml first, then kepler.yml
-            let yaml_path = project_root.join("kepler.yaml");
-            if yaml_path.exists() {
-                yaml_path
-            } else {
-                project_root.join("kepler.yml")
-            }
-        }
-    };
-
-    if !config_file.exists() {
+    // Load from Cargo.toml only
+    let cargo_toml_path = project_root.join("src-tauri").join("Cargo.toml");
+    if !cargo_toml_path.exists() {
         anyhow::bail!(
-            "Configuration file not found: {}\n\
-            Please create kepler.yaml or kepler.yml in the project root.\n\
-            You can copy kepler.yaml.example as a starting point.",
-            config_file.display()
+            "Cargo.toml not found at {}. Please ensure you're in the project root.",
+            cargo_toml_path.display()
         );
     }
 
-    // Read and parse YAML file
-    let file_content = std::fs::read_to_string(&config_file)
-        .with_context(|| format!("Failed to read config file: {}", config_file.display()))?;
+    let file_config = load_from_cargo_toml(&cargo_toml_path)?;
 
-    let file_config: FileConfig = serde_yaml::from_str(&file_content)
-        .with_context(|| format!("Failed to parse config file: {}", config_file.display()))?;
+    eprintln!("{}", "✓ Loaded configuration from Cargo.toml".green());
 
-    // Convert FileConfig to Config
-    let servers: Vec<String> = file_config.servers.iter().map(|s| s.name.clone()).collect();
+    // Convert FileConfig to Config (shared logic)
+    convert_file_config_to_config(file_config)
+}
 
-    if servers.is_empty() {
-        anyhow::bail!("No servers configured in kepler.yaml");
-    }
+/// Convert FileConfig to Config (shared logic for both TOML and YAML)
+pub(crate) fn convert_file_config_to_config(file_config: FileConfig) -> Result<Config> {
+    // Load environment variables first (for sensitive overrides)
+    crate::config::load_env_vars().ok(); // Don't fail if env vars can't be loaded
 
-    // Get SSH config (with env var override)
-    let ssh_key_path = file_config
-        .ssh
-        .key_path
-        .or_else(|| env::var("SSH_KEY_PATH").ok())
+    // Get base_domain from env var first, then fall back to config file
+    let base_domain = env::var("BASE_DOMAIN")
+        .ok()
+        .unwrap_or_else(|| file_config.base_domain.clone());
+
+    // Get SSH config (env var takes priority)
+    let ssh_user = env::var("SSH_USER")
+        .ok()
+        .unwrap_or_else(|| file_config.ssh.user.clone());
+
+    let ssh_key_path = env::var("SSH_KEY_PATH")
+        .ok()
+        .or_else(|| file_config.ssh.key_path.clone())
         .map(|s| {
             shellexpand::full(&s)
                 .map(|s| s.to_string())
                 .unwrap_or_else(|_| s)
         });
 
-    // Get Caddy server
-    let caddy_server = file_config.caddy.server;
+    // Get Caddy config (env var takes priority)
+    let caddy_server = env::var("CADDY_SERVER")
+        .ok()
+        .or_else(|| file_config.caddy.server.clone());
+
+    let caddy_acme_email = env::var("CADDY_ACME_EMAIL")
+        .or_else(|_| env::var("ACME_EMAIL"))
+        .ok()
+        .unwrap_or_else(|| file_config.caddy.acme_email.clone());
+
+    // Get Tailscale config (env var takes priority)
+    let tailnet_name = env::var("TAILNET_NAME")
+        .or_else(|_| env::var("TAILSCALE_TAILNET"))
+        .ok()
+        .or_else(|| file_config.tailscale.tailnet_name.clone());
+
+    // Get Portainer config (env var takes priority)
+    let portainer_host = env::var("PORTAINER_HOST")
+        .ok()
+        .or_else(|| file_config.portainer.host.clone());
+
+    // Get AdGuard config (env var takes priority)
+    let adguard_host = env::var("ADGUARD_HOST")
+        .ok()
+        .or_else(|| file_config.adguard.host.clone());
+
+    let adguard_local_ip = env::var("ADGUARD_LOCAL_IP")
+        .ok()
+        .or_else(|| file_config.adguard.local_ip.clone());
+
+    // Build servers list from environment variables or config file
+    // Environment variable format: KEPLER_SERVERS=server1,server2,server3
+    let servers: Vec<String> = if let Ok(servers_str) = env::var("KEPLER_SERVERS") {
+        servers_str
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect()
+    } else {
+        // Fall back to config file servers
+        file_config.servers.iter().map(|s| s.name.clone()).collect()
+    };
+
+    // Allow empty servers for commands that don't need them (e.g., code generation)
+    // Servers will be validated when actually needed by deployment/management commands
+
+    let project_root = find_project_root_fallback()?;
+
+    // Validate Caddy server
     if let Some(ref caddy) = caddy_server {
         if !servers.contains(caddy) {
             eprintln!(
@@ -449,15 +543,13 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
 
     // Get ACME email (with variable substitution and domain fallback)
     // Priority: 1. Explicit caddy.acme_email (if not default), 2. base_email, 3. user_email, 4. admin@{base_domain}
-    let default_acme_email = format!("admin@{}", file_config.base_domain);
-    let caddy_acme_email_raw = file_config
-        .caddy
-        .acme_email
-        .replace("${base_domain}", &file_config.base_domain)
-        .replace("$base_domain", &file_config.base_domain);
+    let default_acme_email = format!("admin@{}", base_domain);
+    let caddy_acme_email_raw = caddy_acme_email
+        .replace("${base_domain}", &base_domain)
+        .replace("$base_domain", &base_domain);
 
     // If acme_email is empty or is the default pattern, prefer base_email or user_email
-    let caddy_acme_email =
+    let caddy_acme_email_final =
         if caddy_acme_email_raw.is_empty() || caddy_acme_email_raw == default_acme_email {
             // Prefer base_email, then user_email, then default
             file_config
@@ -469,8 +561,8 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
             caddy_acme_email_raw
         };
 
-    let caddy_acme_email = if caddy_acme_email.contains('@') {
-        caddy_acme_email
+    let caddy_acme_email = if caddy_acme_email_final.contains('@') {
+        caddy_acme_email_final
     } else {
         // If it's just a username, use base_email or user_email domain if available
         let domain = file_config
@@ -483,8 +575,8 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
                     .as_ref()
                     .and_then(|e| e.split('@').nth(1))
             })
-            .unwrap_or(&file_config.base_domain);
-        format!("{}@{}", caddy_acme_email, domain)
+            .unwrap_or(&base_domain);
+        format!("{}@{}", caddy_acme_email_final, domain)
     };
 
     // Get Tailscale API URL (from config or env var, default to https://api.tailscale.com)
@@ -495,13 +587,6 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
     } else {
         file_config.tailscale.api_url.clone()
     };
-
-    // Get Tailscale tailnet name (with env var override)
-    let tailnet_name = file_config
-        .tailscale
-        .tailnet_name
-        .or_else(|| env::var("TAILNET_NAME").ok())
-        .or_else(|| env::var("TAILSCALE_TAILNET").ok());
 
     // Get Tailscale OAuth credentials (from config, 1Password, or env vars)
     let tailscale_client_id = file_config
@@ -518,8 +603,7 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
         .or_else(|| env::var("TAILSCALE_CLIENT_SECRET").ok())
         .or_else(|| get_1password_field("TAILSCALE_CLIENT_SECRET"));
 
-    // Get Portainer host and port
-    let portainer_host = file_config.portainer.host;
+    // Get Portainer port (from config file, env vars don't override port)
     let portainer_port = file_config.portainer.port;
 
     // Get deploy environment
@@ -567,7 +651,7 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
                     if let Some(ref ip) = file_server.local_ip {
                         format!("http://{}", ip)
                     } else {
-                        format!("http://{}.{}", file_server.name, file_config.base_domain)
+                        format!("http://{}.{}", file_server.name, base_domain)
                     }
                 });
 
@@ -606,10 +690,7 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
                     if let Some(ref ip) = file_server.local_ip {
                         format!("https://{}:8006", ip)
                     } else {
-                        format!(
-                            "https://{}.{}:8006",
-                            file_server.name, file_config.base_domain
-                        )
+                        format!("https://{}.{}:8006", file_server.name, base_domain)
                     }
                 });
 
@@ -714,15 +795,19 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
     }
 
     // Get AdGuard config (with env var overrides)
-    let adguard_network = match file_config.adguard.network.to_lowercase().as_str() {
+    let adguard_network_str = env::var("ADGUARD_NETWORK")
+        .ok()
+        .unwrap_or_else(|| file_config.adguard.network.clone());
+
+    let adguard_network = match adguard_network_str.to_lowercase().as_str() {
         "local" => AdGuardNetwork::Local,
         "tailnet" => AdGuardNetwork::Tailnet,
         _ => AdGuardNetwork::Auto,
     };
 
     let adguard_config = AdGuardConfig {
-        host: file_config.adguard.host,
-        local_ip: file_config.adguard.local_ip,
+        host: adguard_host,
+        local_ip: adguard_local_ip,
         username: file_config
             .adguard
             .username
@@ -739,12 +824,12 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
         auto_detect: file_config.adguard.auto_detect,
     };
 
-    Ok(Config {
-        base_domain: file_config.base_domain,
+    let config = Config {
+        base_domain,
         servers,
         base_email: file_config.base_email,
         user_email: file_config.user_email,
-        ssh_user: file_config.ssh.user,
+        ssh_user,
         caddy_server,
         caddy_acme_email,
         ssh_key_path,
@@ -760,5 +845,7 @@ pub fn load_from_file(config_path: Option<PathBuf>) -> Result<Config> {
         project_root,
         server_configs,
         adguard_config,
-    })
+    };
+
+    Ok(config)
 }

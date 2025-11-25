@@ -4,23 +4,18 @@ use anyhow::{Context, Result};
 use colored::*;
 use std::env;
 
-/// Load environment variables from .env file, 1Password, or system
+/// Load environment variables from 1Password for secrets
+/// All non-secret configuration should come from Cargo.toml [package.metadata.kepler]
 pub fn load_env_vars() -> Result<()> {
-    let project_root = find_project_root_fallback()?;
-
-    // Try to load from .env file first
-    let env_file = project_root.join(".env");
-    if env_file.exists() {
-        dotenv::from_path(&env_file).ok();
-    }
-
-    // Try to load from 1Password if available (local development)
-    // Note: Environment variables from direnv/.envrc should already be loaded
-    // This is a fallback if direnv isn't being used
+    // Load secrets from 1Password (tokens, passwords, API keys, etc.)
+    // Only try 1Password in local environment (not CI/CD)
     if env::var("CI").is_err() && env::var("GITHUB_ACTIONS").is_err() {
         // Only try 1Password in local environment
         load_from_1password().ok(); // Don't fail if 1Password isn't available
     }
+
+    // In CI/CD, secrets should be set as environment variables by the CI system
+    // (GitHub Actions secrets, etc.)
 
     Ok(())
 }
@@ -213,14 +208,15 @@ pub fn load_from_env() -> Result<Config> {
     use std::collections::HashMap;
 
     let base_domain = env::var("BASE_DOMAIN").context(
-        "BASE_DOMAIN environment variable is required. Set it in your .env file or kepler.yaml",
+        "BASE_DOMAIN is required. Set it in Cargo.toml [package.metadata.kepler] or as an environment variable (from 1Password for secrets)",
     )?;
 
     let servers_str = env::var("DOCKER_HOSTS")
         .context(
-            "DOCKER_HOSTS environment variable is not set.\n\
+            "DOCKER_HOSTS is not set.\n\
             To fix this:\n\
-            - Local: Add DOCKER_HOSTS=server1,server2,server3 to your .env file\n\
+            - Set servers in Cargo.toml [package.metadata.kepler] or\n\
+            - Set DOCKER_HOSTS as an environment variable (from 1Password for secrets)\n\
             - CI/CD: Add DOCKER_HOSTS as a repository variable in GitHub (Settings → Secrets and variables → Actions → Variables)\n\
             Example: DOCKER_HOSTS=willow,maple"
         )?;
@@ -257,7 +253,8 @@ pub fn load_from_env() -> Result<Config> {
             "Warning: CADDY_SERVER is not set. Caddy deployment will fail.".yellow()
         );
         eprintln!("{}", "  To fix this:".yellow());
-        eprintln!("    - Local: Add CADDY_SERVER=<server-name> to your .env file");
+        eprintln!("    - Set CADDY_SERVER in Cargo.toml [package.metadata.kepler.caddy] or");
+        eprintln!("    - Set CADDY_SERVER as an environment variable (from 1Password for secrets)");
         eprintln!("    - CI/CD: Add CADDY_SERVER as a repository variable in GitHub");
         eprintln!("    - CADDY_SERVER must be one of the servers in your DOCKER_HOSTS list");
     }

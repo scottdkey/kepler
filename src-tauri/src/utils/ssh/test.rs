@@ -31,15 +31,22 @@ pub async fn test_ssh_connection(
         cmd.stdout(Stdio::null());
         cmd.stderr(Stdio::piped());
 
+        use crate::utils::wait_for_process_with_timeout;
         let mut child = cmd.spawn().context("Failed to spawn SSH command")?;
 
-        let status = child
-            .wait()
-            .await
-            .context("Failed to wait for SSH process")?;
+        // Extract stderr before passing child to wait_for_process_with_timeout
+        let stderr_handle = child.stderr.take();
+
+        // Use killable process utility with short timeout for SSH tests
+        let status = wait_for_process_with_timeout(
+            child,
+            "ssh test",
+            std::time::Duration::from_secs(10), // Short timeout for SSH tests
+        )
+        .await?;
 
         // Get stderr for diagnostics
-        let stderr = if let Some(mut stderr) = child.stderr.take() {
+        let stderr = if let Some(mut stderr) = stderr_handle {
             use tokio::io::AsyncReadExt;
             let mut stderr_str = String::new();
             let _ = stderr.read_to_string(&mut stderr_str).await;

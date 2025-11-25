@@ -130,28 +130,57 @@ impl Config {
     /// This is the main entry point for loading configuration
     ///
     /// Priority:
-    /// 1. Try to load from kepler.yaml or kepler.yml in project root
+    /// 1. Try to load from Cargo.toml (package.metadata.kepler) - works for iOS/mobile
     /// 2. Fall back to environment variables (legacy mode)
+    /// 3. For mobile builds, use minimal config if all else fails
     pub fn load() -> Result<Self> {
-        // Try to load from file first
-        match load_from_file(None) {
+        // For mobile builds, try to load from bundled Cargo.toml first
+        #[cfg(mobile)]
+        {
+            // On mobile, try to find Cargo.toml relative to the app bundle
+            if let Ok(bundle_path) = std::env::var("TAURI_BUNDLE_RESOURCES_DIR") {
+                let cargo_toml_path = std::path::PathBuf::from(&bundle_path).join("Cargo.toml");
+                if cargo_toml_path.exists() {
+                    if let Ok(file_config) =
+                        crate::config::file::load_from_cargo_toml(&cargo_toml_path)
+                    {
+                        return crate::config::file::convert_file_config_to_config(file_config);
+                    }
+                }
+            }
+
+            // Also try current directory (for dev builds)
+            if let Ok(current_dir) = std::env::current_dir() {
+                let cargo_toml_path = current_dir.join("src-tauri").join("Cargo.toml");
+                if cargo_toml_path.exists() {
+                    if let Ok(file_config) =
+                        crate::config::file::load_from_cargo_toml(&cargo_toml_path)
+                    {
+                        return crate::config::file::convert_file_config_to_config(file_config);
+                    }
+                }
+            }
+        }
+
+        // Try to load from Cargo.toml first
+        match load_from_file() {
             Ok(config) => {
                 // Still load env vars for sensitive overrides (tokens, passwords, etc.)
                 load_env_vars().ok(); // Don't fail if env vars can't be loaded
                 return Ok(config);
             }
             Err(e) => {
-                // If file doesn't exist, fall back to environment variables
-                if e.to_string().contains("not found") {
-                    eprintln!(
-                        "{}",
-                        "kepler.yaml not found, falling back to environment variables".yellow()
-                    );
-                    eprintln!(
-                        "{}",
-                        "  Consider creating kepler.yaml for better configuration management"
-                            .yellow()
-                    );
+                // If Cargo.toml doesn't exist or doesn't have config, fall back to environment variables
+                if e.to_string().contains("not found")
+                    || e.to_string().contains("section not found")
+                {
+                    #[cfg(not(mobile))]
+                    {
+                        eprintln!(
+                            "{}",
+                            "Cargo.toml [package.metadata.kepler] not found, falling back to environment variables".yellow()
+                        );
+                    }
                 } else {
                     // Other error (parse error, etc.) - fail
                     return Err(e);
@@ -160,8 +189,35 @@ impl Config {
         }
 
         // Fall back to environment variable loading (legacy mode)
-        load_env_vars()?;
-        load_from_env()
+        // For mobile, if env loading fails, use minimal config
+        #[cfg(mobile)]
+        {
+            match load_env_vars() {
+                Ok(_) => {
+                    match load_from_env() {
+                        Ok(config) => return Ok(config),
+                        Err(_) => {
+                            // Use minimal config for mobile if env loading fails
+                            return Ok(create_minimal_config(
+                                None, None, None, None, None, None, 9000,
+                            ));
+                        }
+                    }
+                }
+                Err(_) => {
+                    // Use minimal config for mobile if env loading fails
+                    return Ok(create_minimal_config(
+                        None, None, None, None, None, None, 9000,
+                    ));
+                }
+            }
+        }
+
+        #[cfg(not(mobile))]
+        {
+            load_env_vars()?;
+            load_from_env()
+        }
     }
 }
 

@@ -3,8 +3,8 @@ use crate::config::Config;
 use crate::utils::SshClient;
 use anyhow::{Context, Result};
 use colored::*;
-use std::io::Write;
-use std::process::Command;
+use tokio::io::AsyncWriteExt;
+use tokio::process::Command;
 
 /// Simple spinner for loading indicators
 struct Spinner {
@@ -76,7 +76,7 @@ pub async fn deploy_vm(config: &Config, host: &str, username: &str, password: &s
 
     // Install SSH key using password authentication
     let spinner_handle = start_spinner("Installing SSH key".to_string());
-    install_ssh_key(config, &ssh_target, username, password)?;
+    install_ssh_key(config, &ssh_target, username, password).await?;
     stop_spinner(spinner_handle, "SSH key installed");
 
     // Create SSH client (now using key auth)
@@ -170,7 +170,12 @@ pub async fn deploy_vm(config: &Config, host: &str, username: &str, password: &s
 }
 
 /// Install SSH key using password authentication
-fn install_ssh_key(config: &Config, host: &str, username: &str, password: &str) -> Result<()> {
+async fn install_ssh_key(
+    config: &Config,
+    host: &str,
+    username: &str,
+    password: &str,
+) -> Result<()> {
     // Get the SSH public key
     let ssh_key = crate::utils::setup_ssh(config)?;
     let pub_key_path = ssh_key
@@ -222,29 +227,42 @@ fi
     cmd.stdout(std::process::Stdio::piped());
     cmd.stderr(std::process::Stdio::piped());
 
+    use crate::utils::wait_for_process_with_timeout;
     let mut child = cmd.spawn().context("Failed to spawn sshpass command. Install it with: brew install hudochenkov/sshpass/sshpass (macOS) or apt-get install sshpass (Linux)")?;
 
     // Write script to stdin and close it immediately
     {
         let mut stdin = child.stdin.take().context("Failed to open stdin")?;
-        stdin.write_all(install_script.as_bytes())?;
-        stdin.flush()?;
+        stdin.write_all(install_script.as_bytes()).await?;
+        stdin.flush().await?;
         // Drop stdin to close the pipe, signaling EOF to bash
     }
 
-    // Wait for command (stdin is closed, so bash will exit after processing the script)
-    let output = child.wait_with_output()?;
+    // Wait for command with timeout and signal handling
+    let status = wait_for_process_with_timeout(
+        child,
+        "sshpass install",
+        std::time::Duration::from_secs(300), // 5 minutes for SSH key installation
+    )
+    .await?;
+
+    // For compatibility, create a mock output
+    let output = std::process::Output {
+        status,
+        stdout: vec![],
+        stderr: vec![],
+    };
     if !output.status.success() {
         // Fallback: try with expect script
         println!("{}", "  ⚠ sshpass failed, trying expect...".yellow());
-        return install_ssh_key_with_expect(config, host, username, password);
+        return install_ssh_key_with_expect(config, host, username, password).await;
     }
 
     Ok(())
 }
 
 /// Fallback: Install SSH key using expect
-fn install_ssh_key_with_expect(
+async fn install_ssh_key_with_expect(
     config: &Config,
     host: &str,
     username: &str,
@@ -297,7 +315,7 @@ expect {{
     }
 
     // Run expect script
-    let output = Command::new(&temp_expect).output()?;
+    let output = Command::new(&temp_expect).output().await.unwrap();
 
     // Cleanup
     let _ = std::fs::remove_file(&temp_expect);

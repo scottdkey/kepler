@@ -1,4 +1,5 @@
 // Subprocess utility for running commands in killable processes with timeout and concurrency limits
+use crate::utils::binaries::CLI_BINARY_NAME;
 use anyhow::{Context, Result};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -51,7 +52,7 @@ pub async fn spawn_command_subprocess_detached(
     }
 
     let exe = executable_path.unwrap_or_else(|| {
-        std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from("kepler"))
+        std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from(CLI_BINARY_NAME))
     });
 
     // Spawn the subprocess
@@ -118,7 +119,7 @@ pub async fn spawn_command_subprocess(
     let _guard = SubprocessGuard;
 
     let exe = executable_path.unwrap_or_else(|| {
-        std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from("kepler"))
+        std::env::current_exe().unwrap_or_else(|_| std::path::PathBuf::from(CLI_BINARY_NAME))
     });
 
     // Spawn the subprocess

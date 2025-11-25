@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Kepler Icon - Edit this SVG to modify the icon -->
+  <defs>
+    <!-- Light green background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8F5E9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C8E6C9;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Forest green for the K -->
+    <linearGradient id="kGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2E7D32;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1B5E20;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Subtle shadow filter -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="1" dy="1" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background - fills entire square -->
+  <rect width="256" height="256" fill="url(#bgGrad)"/>
+  
+  <!-- Kepler-themed background elements - larger and more visible -->
+  
+  <!-- Main orbital paths (ellipses representing planetary orbits) - thicker and more visible -->
+  <ellipse cx="128" cy="128" rx="95" ry="65" fill="none" stroke="#81C784" stroke-width="4" opacity="0.5" transform="rotate(-20 128 128)"/>
+  <ellipse cx="128" cy="128" rx="75" ry="50" fill="none" stroke="#81C784" stroke-width="3.5" opacity="0.5" transform="rotate(25 128 128)"/>
+  <ellipse cx="128" cy="128" rx="55" ry="38" fill="none" stroke="#81C784" stroke-width="3" opacity="0.5" transform="rotate(-15 128 128)"/>
+  
+  <!-- Larger, more visible stars (celestial objects) -->
+  <circle cx="50" cy="50" r="4" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="206" cy="70" r="3.5" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="70" cy="206" r="4" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="230" cy="170" r="3.5" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="30" cy="130" r="3.5" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="170" cy="230" r="4" fill="#66BB6A" opacity="0.7"/>
+  <circle cx="226" cy="86" r="3" fill="#66BB6A" opacity="0.6"/>
+  <circle cx="30" cy="86" r="3" fill="#66BB6A" opacity="0.6"/>
+  
+  <!-- Larger planets/orbs along orbits with more detail -->
+  <!-- Outer orbit planets -->
+  <circle cx="223" cy="128" r="8" fill="#4CAF50" opacity="0.6"/>
+  <circle cx="33" cy="128" r="7" fill="#4CAF50" opacity="0.6"/>
+  <circle cx="128" cy="33" r="7" fill="#4CAF50" opacity="0.6"/>
+  <circle cx="128" cy="223" r="7.5" fill="#4CAF50" opacity="0.6"/>
+  
+  <!-- Middle orbit planets -->
+  <circle cx="203" cy="78" r="6" fill="#66BB6A" opacity="0.6"/>
+  <circle cx="53" cy="178" r="6" fill="#66BB6A" opacity="0.6"/>
+  <circle cx="203" cy="178" r="5.5" fill="#66BB6A" opacity="0.6"/>
+  <circle cx="53" cy="78" r="6" fill="#66BB6A" opacity="0.6"/>
+  
+  <!-- Inner orbit planets -->
+  <circle cx="183" cy="128" r="5" fill="#81C784" opacity="0.6"/>
+  <circle cx="73" cy="128" r="5" fill="#81C784" opacity="0.6"/>
+  <circle cx="128" cy="73" r="5" fill="#81C784" opacity="0.6"/>
+  <circle cx="128" cy="183" r="5" fill="#81C784" opacity="0.6"/>
+  
+  <!-- Planet details - add small highlights to make them look more like planets -->
+  <circle cx="223" cy="128" r="3" fill="#A5D6A7" opacity="0.4"/>
+  <circle cx="33" cy="128" r="2.5" fill="#A5D6A7" opacity="0.4"/>
+  <circle cx="128" cy="33" r="2.5" fill="#A5D6A7" opacity="0.4"/>
+  <circle cx="128" cy="223" r="2.5" fill="#A5D6A7" opacity="0.4"/>
+  
+  <!-- Central letter K - large and prominent -->
+  <text 
+    x="128" 
+    y="180" 
+    font-family="Arial, sans-serif" 
+    font-size="140" 
+    font-weight="bold" 
+    fill="url(#kGrad)" 
+    text-anchor="middle"
+    filter="url(#shadow)"
+    style="font-stretch: condensed;">K</text>
+  
+  <!-- More visible decorative elements - representing Kepler's mathematical/astronomical work -->
+  <!-- Small geometric shapes representing Kepler's laws - larger and clearer -->
+  <path d="M 40 40 L 52 35 L 47 50 L 35 45 Z" fill="#4CAF50" opacity="0.5" stroke="#2E7D32" stroke-width="1"/>
+  <path d="M 216 40 L 228 35 L 223 50 L 211 45 Z" fill="#4CAF50" opacity="0.5" stroke="#2E7D32" stroke-width="1"/>
+  <path d="M 40 216 L 52 211 L 47 226 L 35 221 Z" fill="#4CAF50" opacity="0.5" stroke="#2E7D32" stroke-width="1"/>
+  <path d="M 216 216 L 228 211 L 223 226 L 211 221 Z" fill="#4CAF50" opacity="0.5" stroke="#2E7D32" stroke-width="1"/>
+  
+  <!-- Additional astronomical symbols - comet/trail -->
+  <path d="M 200 50 L 210 45 L 205 55 L 195 50 Z" fill="#66BB6A" opacity="0.5"/>
+  <path d="M 56 206 L 46 211 L 51 201 L 61 206 Z" fill="#66BB6A" opacity="0.5"/>
+</svg>

@@ -1,9 +1,9 @@
 // Code generation command handler
 use super::super::args::GenCommands;
 use crate::config::{Config, ServerType};
-use crate::services::{
-    codegen::graphql_rust::GraphQLRustGenerator, codegen::openapi_rust::RustOpenApiGenerator,
-    codegen::tauri::TauriGenerator, CodegenService,
+use crate::utils::codegen::{
+    graphql_rust::GraphQLRustGenerator, openapi_rust::RustOpenApiGenerator, tauri::TauriGenerator,
+    CodegenService,
 };
 use crate::utils::logger::{info_msg, start_loading, success_msg};
 use anyhow::{Context, Result};

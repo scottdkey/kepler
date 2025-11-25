@@ -39,7 +39,7 @@ impl CaddyService {
         let caddy_server = config.caddy_server.as_ref().context(
             "CADDY_SERVER environment variable is not set.\n\
                 To fix this:\n\
-                - Local: Add CADDY_SERVER=<server-name> to your .env file\n\
+                - Set CADDY_SERVER in Cargo.toml [package.metadata.kepler.caddy] or as an environment variable\n\
                 - CI/CD: Add CADDY_SERVER as a repository variable in GitHub\n\
                 - CADDY_SERVER must be one of the servers in your DOCKER_HOSTS list\n\
                 Example: CADDY_SERVER=maple",

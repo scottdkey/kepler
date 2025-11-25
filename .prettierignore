@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+*.lock
+*.log
+.DS_Store
+.kepler-*.pid
+src-tauri/gen
+src-tauri/target
+

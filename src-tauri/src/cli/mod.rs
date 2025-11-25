@@ -20,12 +20,10 @@ pub mod services;
 #[path = "../utils/mod.rs"]
 pub mod utils;
 
-use anyhow::{Context, Result};
+use anyhow::Result;
 use args::Cli;
 use clap::Parser;
 use commands::{handle_kill, *};
-use std::env;
-use std::path::PathBuf;
 use tracing::{debug, warn};
 use utils::init_logger;
 use utils::subprocess::spawn_command_subprocess;
@@ -56,12 +54,10 @@ async fn async_main() -> Result<()> {
         std::process::exit(1);
     });
 
-    // Load .env file if it exists
-    let project_root = find_project_root()?;
-    if project_root.join(".env").exists() {
-        debug!(target: "kepler", path = ?project_root.join(".env"), "Loading .env file");
-        dotenv::from_path(project_root.join(".env")).context("Failed to load .env file")?;
-    }
+    // Load secrets from 1Password (if available)
+    // All configuration should come from Cargo.toml [package.metadata.kepler]
+    // Secrets (tokens, passwords, API keys) are loaded from 1Password or CI environment
+    crate::config::load_env_vars().ok(); // Don't fail if 1Password isn't available
 
     let cli = Cli::parse();
     debug!(target: "kepler", "Parsed CLI arguments");
@@ -77,10 +73,11 @@ async fn async_main() -> Result<()> {
                 args::Commands::Build {
                     target,
                     release,
+                    debug,
                     install,
                     push,
                 } => {
-                    handle_build(target, release, install, push).await?;
+                    handle_build(target, release, debug, install, push).await?;
                 }
                 args::Commands::Install {
                     target,
@@ -108,7 +105,7 @@ async fn async_main() -> Result<()> {
                 args::Commands::Dev { target, cli } => {
                     // Dev command runs directly in the foreground so user can see output and attach
                     // This allows the user to see all output and interact with the process
-                    handle_watch(target, cli).await?;
+                    handle_dev(target, cli).await?;
                 }
                 args::Commands::Gen { action } => {
                     handle_gen(action).await?;
@@ -135,22 +132,29 @@ async fn async_main() -> Result<()> {
                 args::Commands::Kill => {
                     handle_kill().await?;
                 }
+                args::Commands::Format { target, check } => {
+                    handle_format(target, check).await?;
+                }
+                args::Commands::Lint { target, fix } => {
+                    handle_lint(target, fix).await?;
+                }
             }
         } else {
             // Run commands directly (no subprocess spawning for most commands)
             // This allows them to be killed with Ctrl+C and avoids hanging issues
             match cli.command {
                 args::Commands::Dev { target, cli } => {
-                    handle_watch(target, cli).await?;
+                    handle_dev(target, cli).await?;
                 }
                 args::Commands::Build {
                     target,
                     release,
+                    debug,
                     install,
                     push,
                 } => {
                     // Run build directly - no subprocess to avoid hanging issues
-                    handle_build(target, release, install, push).await?;
+                    handle_build(target, release, debug, install, push).await?;
                 }
                 args::Commands::Install {
                     target,
@@ -191,9 +195,9 @@ async fn async_main() -> Result<()> {
                     // Test commands are usually quick, but spawn anyway for consistency
                     spawn_command("test", vec![]).await?;
                 }
-                args::Commands::Gen { action: _ } => {
-                    // Gen commands can be long-running, spawn in subprocess
-                    spawn_command("gen", vec![]).await?;
+                args::Commands::Gen { action } => {
+                    // Gen commands run directly so arguments are passed correctly
+                    handle_gen(action).await?;
                 }
                 args::Commands::Cleanup { server } => {
                     let args = if let Some(s) = server {
@@ -223,6 +227,14 @@ async fn async_main() -> Result<()> {
                 args::Commands::Kill => {
                     // Kill command runs directly (quick operation, no need for subprocess)
                     handle_kill().await?;
+                }
+                args::Commands::Format { target, check } => {
+                    // Format command runs directly
+                    handle_format(target, check).await?;
+                }
+                args::Commands::Lint { target, fix } => {
+                    // Lint command runs directly
+                    handle_lint(target, fix).await?;
                 }
             }
         }
@@ -270,25 +282,4 @@ async fn spawn_command(command_name: &str, args: Vec<String>) -> Result<()> {
     spawn_command_subprocess(command_name, cmd_args, exe).await?;
 
     Ok(())
-}
-
-fn find_project_root() -> Result<PathBuf> {
-    let mut current = env::current_dir()?;
-
-    loop {
-        // Look for project root indicators
-        if current.join(".env.example").exists()
-            || current.join("compose-files").exists()
-            || (current.join("src").is_dir() && current.join("src").join("Cargo.toml").exists())
-        {
-            return Ok(current);
-        }
-
-        match current.parent() {
-            Some(parent) => current = parent.to_path_buf(),
-            None => break,
-        }
-    }
-
-    Ok(env::current_dir()?)
 }

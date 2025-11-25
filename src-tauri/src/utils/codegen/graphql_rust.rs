@@ -102,4 +102,3 @@ use cynic::{QueryBuilder, MutationBuilder};
         )
     }
 }
-

@@ -1,9 +1,9 @@
+use crate::utils::{binaries::CLI_BINARY_NAME, get_default_timeout, spawn_and_wait_with_timeout};
 use anyhow::{Context, Result};
 use colored::*;
 use std::env;
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 const INSTALL_MARKER: &str = "# Added by kepler install";
@@ -30,7 +30,7 @@ pub async fn install() -> Result<()> {
         install_dir
     ))?;
 
-    let target_binary = install_dir.join("kepler");
+    let target_binary = install_dir.join(CLI_BINARY_NAME);
 
     // Copy current binary to install location
     println!(
@@ -43,6 +43,7 @@ pub async fn install() -> Result<()> {
     // Make executable
     #[cfg(unix)]
     {
+        use std::os::unix::fs::PermissionsExt;
         let mut perms = fs::metadata(&target_binary)?.permissions();
         perms.set_mode(0o755);
         fs::set_permissions(&target_binary, perms)?;
@@ -114,7 +115,7 @@ pub async fn build_kepler_with_profile(use_dev: bool) -> Result<()> {
         cmd.arg("--release");
     }
     cmd.arg("--bin");
-    cmd.arg("kepler");
+    cmd.arg(CLI_BINARY_NAME);
     cmd.arg("--features");
     cmd.arg("cli");
     cmd.arg("--no-default-features");
@@ -122,30 +123,10 @@ pub async fn build_kepler_with_profile(use_dev: bool) -> Result<()> {
     cmd.stdout(std::process::Stdio::inherit());
     cmd.stderr(std::process::Stdio::inherit());
     cmd.stdin(std::process::Stdio::null());
-    // CRITICAL: Stay in same process group - no exceptions
-    #[cfg(unix)]
-    {
-        unsafe {
-            cmd.pre_exec(|| Ok(())); // Explicitly stay in same process group
-        }
-    }
 
-    // Spawn the process and wait for it (allows cancellation with Ctrl+C)
-    let mut child = cmd
-        .spawn()
-        .context("Failed to run cargo build. Is Rust/Cargo installed?")?;
-
-    // Wait for the process to complete, but allow cancellation
-    let status = tokio::select! {
-        result = child.wait() => {
-            result.context("Failed to wait for cargo build process")?
-        }
-        _ = tokio::signal::ctrl_c() => {
-            // Ctrl+C pressed - kill the cargo process
-            let _ = child.kill().await;
-            anyhow::bail!("Build cancelled by user");
-        }
-    };
+    // Spawn and wait with timeout and signal handling (allows cancellation with Ctrl+C)
+    let status =
+        spawn_and_wait_with_timeout(cmd, "cargo build", get_default_timeout("build")).await?;
 
     if !status.success() {
         anyhow::bail!("Build failed");
@@ -174,7 +155,7 @@ pub async fn build_and_install_with_profile(use_dev: bool) -> Result<()> {
         .join("src-tauri")
         .join("target")
         .join(profile_dir)
-        .join("kepler");
+        .join(CLI_BINARY_NAME);
 
     if !built_binary.exists() {
         anyhow::bail!("Built binary not found at: {:?}", built_binary);
@@ -195,23 +176,14 @@ pub async fn build_and_install_with_profile(use_dev: bool) -> Result<()> {
         install_dir
     ))?;
 
-    let target_binary = install_dir.join("kepler");
+    let target_binary = install_dir.join(CLI_BINARY_NAME);
 
-    // Check if binary changed before reinstalling
-    let should_install = if target_binary.exists() {
-        let built_meta = fs::metadata(&built_binary)?;
-        let target_meta = fs::metadata(&target_binary)?;
+    // ALWAYS install - remove old binary first to ensure fresh copy
+    if target_binary.exists() {
+        fs::remove_file(&target_binary)
+            .context(format!("Failed to remove old binary: {:?}", target_binary))?;
+    }
 
-        // Compare modification times
-        let built_mtime = built_meta.modified()?;
-        let target_mtime = target_meta.modified()?;
-
-        built_mtime > target_mtime || built_meta.len() != target_meta.len()
-    } else {
-        true
-    };
-
-    if should_install {
         // Copy built binary to install location
         println!(
             "{}",
@@ -223,6 +195,7 @@ pub async fn build_and_install_with_profile(use_dev: bool) -> Result<()> {
         // Make executable
         #[cfg(unix)]
         {
+        use std::os::unix::fs::PermissionsExt;
             let mut perms = fs::metadata(&target_binary)?.permissions();
             perms.set_mode(0o755);
             fs::set_permissions(&target_binary, perms)?;
@@ -232,23 +205,15 @@ pub async fn build_and_install_with_profile(use_dev: bool) -> Result<()> {
             "{}",
             format!("✓ Binary installed to {}", target_binary.display()).green()
         );
-    } else {
-        println!(
-            "{}",
-            format!("✓ Binary unchanged, skipping install").green()
-        );
-    }
 
-    // Configure PATH (only needed once, but harmless to call multiple times)
+    // Configure PATH - ensure it's prepended BEFORE .cargo/bin
     configure_path(&install_dir)?;
 
-    if should_install {
         println!();
         println!(
             "{}",
             format!("✓ Installed kepler to {}", install_dir.display()).green()
         );
-    }
     Ok(())
 }
 
@@ -294,8 +259,9 @@ pub async fn uninstall() -> Result<()> {
                 .unwrap_or_else(|_| PathBuf::from("/usr/local/bin"))
         });
 
-    let target_binary = install_dir.join("kepler");
+    let target_binary = install_dir.join(CLI_BINARY_NAME);
 
+    // Remove binary from install directory
     if target_binary.exists() {
         fs::remove_file(&target_binary)
             .context(format!("Failed to remove binary: {:?}", target_binary))?;
@@ -310,11 +276,42 @@ pub async fn uninstall() -> Result<()> {
         );
     }
 
-    // Remove PATH entry
+    // Also check and remove from .cargo/bin if it exists (from cargo install)
+    let cargo_bin = env::var("HOME")
+        .map(|h| {
+            PathBuf::from(h)
+                .join(".cargo")
+                .join("bin")
+                .join(CLI_BINARY_NAME)
+        })
+        .ok();
+    if let Some(ref cargo_binary) = cargo_bin {
+        if cargo_binary.exists() {
+            println!(
+                "{}",
+                "Found kepler binary in ~/.cargo/bin (from cargo install)".yellow()
+            );
+            println!("{}", "  Note: This binary was installed via 'cargo install' and will not be removed automatically.".cyan());
+            println!("{}", "  To remove it, run: cargo uninstall kepler".cyan());
+        }
+    }
+
+    // Remove PATH entries from all shell config files
     remove_path_entry(&install_dir)?;
+
+    // Also remove from .zshenv if it exists
+    let home = env::var("HOME").context("HOME environment variable not set")?;
+    let zshenv = PathBuf::from(&home).join(".zshenv");
+    if zshenv.exists() {
+        remove_path_entry_from_file(&zshenv, &install_dir)?;
+    }
 
     println!();
     println!("{}", "✓ Uninstalled kepler".green());
+    println!(
+        "{}",
+        "  Removed binary and PATH entries from shell config files".green()
+    );
 
     Ok(())
 }
@@ -323,6 +320,16 @@ fn configure_path(install_dir: &Path) -> Result<()> {
     println!();
     println!("{}", "Configuring PATH...".yellow());
 
+    // CRITICAL: Configure .zshenv FIRST (loaded before .zshrc and .cargo/env)
+    // This ensures ~/bin comes BEFORE .cargo/bin in PATH
+    let home = env::var("HOME").context("HOME environment variable not set")?;
+    let zshenv = PathBuf::from(&home).join(".zshenv");
+
+    if zshenv.exists() {
+        configure_path_in_file(&zshenv, install_dir, true)?;
+    }
+
+    // Also configure .zshrc (fallback)
     let shell_config = find_shell_config()?;
 
     if let Some(ref config_path) = shell_config {
@@ -356,7 +363,9 @@ fn configure_path(install_dir: &Path) -> Result<()> {
 
         writeln!(file)?;
         writeln!(file, "{}", INSTALL_MARKER)?;
-        writeln!(file, "export PATH=\"$PATH:{}\"", install_dir.display())?;
+        // Prepend to PATH so it takes precedence over other locations (e.g., .cargo/bin)
+        // Use $PATH for proper shell variable expansion
+        writeln!(file, "export PATH=\"{}$PATH\"", install_dir.display())?;
 
         println!(
             "{}",
@@ -367,23 +376,86 @@ fn configure_path(install_dir: &Path) -> Result<()> {
             )
             .green()
         );
-        println!();
-        println!(
-            "{}",
-            format!("⚠ Please run: source {}", config_path.display()).yellow()
-        );
-        println!(
-            "{}",
-            "  Or restart your terminal to use 'kepler' command".yellow()
-        );
     } else {
         println!("{}", "⚠ Could not find ~/.zshrc or ~/.bashrc".yellow());
         println!("{}", "  Please manually add to your shell config:".yellow());
         println!(
             "{}",
-            format!("    export PATH=\"$PATH:{}\"", install_dir.display())
+            format!("    export PATH=\"{}$PATH\"", install_dir.display())
         );
     }
+
+    println!();
+    println!("{}", "⚠ IMPORTANT: Restart your terminal or run:".yellow());
+    println!("{}", "  source ~/.zshenv && source ~/.zshrc".yellow());
+    println!("{}", "  Then verify: which kepler".yellow());
+
+    Ok(())
+}
+
+fn configure_path_in_file(
+    config_path: &Path,
+    install_dir: &Path,
+    prepend_before_cargo: bool,
+) -> Result<()> {
+    let config_content = fs::read_to_string(config_path)
+        .context(format!("Failed to read shell config: {:?}", config_path))?;
+
+    // Check if already configured
+    if config_content.contains(INSTALL_MARKER) {
+        println!(
+            "{}",
+            format!("✓ {} already configured", config_path.display()).green()
+        );
+        return Ok(());
+    }
+
+    // If we need to prepend before .cargo/env, find where it's sourced and insert before it
+    let lines: Vec<&str> = config_content.lines().collect();
+    let mut new_lines = Vec::new();
+    let install_dir_str = install_dir.to_string_lossy().to_string();
+    let mut inserted = false;
+
+    for line in lines.iter() {
+        // If we need to insert after .cargo/env and we found it
+        if prepend_before_cargo
+            && (line.contains(".cargo/env") || line.contains("cargo/env"))
+            && !inserted
+        {
+            // Insert kepler PATH entry AFTER .cargo/env is sourced
+            // This ensures our bin comes FIRST (we prepend after cargo prepends)
+            new_lines.push(line.to_string());
+            new_lines.push("".to_string());
+            new_lines.push(format!("# {}", INSTALL_MARKER));
+            // Use $PATH (not PATH) for proper shell variable expansion
+            new_lines.push(format!("export PATH=\"{}$PATH\"", install_dir_str));
+            inserted = true;
+        } else {
+            new_lines.push(line.to_string());
+        }
+    }
+
+    // If we didn't find .cargo/env, append at the end
+    if !inserted {
+        new_lines.push("".to_string());
+        new_lines.push(format!("# {}", INSTALL_MARKER));
+        // Use $PATH (not PATH) for proper shell variable expansion
+        new_lines.push(format!("export PATH=\"{}$PATH\"", install_dir_str));
+    }
+
+    let new_content = new_lines.join("\n");
+    fs::write(config_path, new_content)
+        .context(format!("Failed to write shell config: {:?}", config_path))?;
+
+    println!(
+        "{}",
+        format!(
+            "✓ Added {} to PATH in {} (after .cargo/env, ensuring it comes first)",
+            install_dir.display(),
+            config_path.display()
+        )
+        .green()
+    );
 
     Ok(())
 }
@@ -392,34 +464,43 @@ fn remove_path_entry(install_dir: &Path) -> Result<()> {
     let shell_config = find_shell_config()?;
 
     if let Some(ref config_path) = shell_config {
+        remove_path_entry_from_file(config_path, install_dir)?;
+    }
+
+    Ok(())
+}
+
+fn remove_path_entry_from_file(config_path: &Path, install_dir: &Path) -> Result<()> {
+    if !config_path.exists() {
+        return Ok(());
+    }
+
         let config_content = fs::read_to_string(config_path)
             .context(format!("Failed to read shell config: {:?}", config_path))?;
 
-        if !config_content.contains(INSTALL_MARKER) {
-            println!(
-                "{}",
-                format!(
-                    "  (No PATH entry added by kepler found in {})",
-                    config_path.display()
-                )
-                .yellow()
-            );
+    let install_dir_str = install_dir.to_string_lossy().to_string();
+    let has_marker = config_content.contains(INSTALL_MARKER);
+    let has_path_entry = config_content.contains(&install_dir_str);
+
+    if !has_marker && !has_path_entry {
             return Ok(());
         }
 
-        // Remove the marker line and the PATH export line
+    // Remove the marker line and the PATH export line(s)
         let lines: Vec<&str> = config_content.lines().collect();
         let mut new_lines = Vec::new();
         let mut skip_next = false;
 
         for line in lines {
+        // Skip the marker line
             if line.contains(INSTALL_MARKER) {
                 skip_next = true;
                 continue;
             }
-            if skip_next
+        // Skip PATH export lines that contain the install directory (after marker or standalone)
+        if (skip_next || !has_marker)
                 && line.contains("export PATH")
-                && line.contains(&install_dir.to_string_lossy().to_string())
+            && line.contains(&install_dir_str)
             {
                 skip_next = false;
                 continue;
@@ -436,15 +517,6 @@ fn remove_path_entry(install_dir: &Path) -> Result<()> {
             "{}",
             format!("✓ Removed PATH entry from {}", config_path.display()).green()
         );
-        println!(
-            "{}",
-            format!("⚠ Please run: source {}", config_path.display()).yellow()
-        );
-        println!(
-            "{}",
-            "  Or restart your terminal for changes to take effect".yellow()
-        );
-    }
 
     Ok(())
 }

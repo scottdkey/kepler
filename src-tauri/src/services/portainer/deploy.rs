@@ -51,7 +51,7 @@ pub async fn deploy_portainer(config: &Config, server: Option<&str>) -> Result<(
             .context(
                 "PORTAINER_SERVER environment variable is not set.\n\
                 To fix this:\n\
-                - Local: Add PORTAINER_SERVER=<server-name> to your .env file\n\
+                - Set PORTAINER_SERVER in Cargo.toml [package.metadata.kepler.portainer] or as an environment variable\n\
                 - CI/CD: Add PORTAINER_SERVER as a repository variable in GitHub\n\
                 - 1Password: Add PORTAINER_SERVER to your 1Password item\n\
                 - PORTAINER_SERVER must be one of the servers in your DOCKER_HOSTS list\n\

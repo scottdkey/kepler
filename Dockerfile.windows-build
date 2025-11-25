@@ -1,0 +1,33 @@
+# Use Windows Server Core (has PowerShell)
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
+
+# Install Chocolatey using PowerShell
+# Use pwsh (PowerShell Core) if available, otherwise powershell
+SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]
+
+RUN powershell -NoProfile -ExecutionPolicy Bypass -Command \
+    "Set-ExecutionPolicy Bypass -Scope Process -Force; \
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; \
+    try { \
+        iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')); \
+    } catch { \
+        Write-Host 'Chocolatey installation failed, trying alternative method...'; \
+        [System.Net.ServicePointManager]::SecurityProtocol = 'Tls12'; \
+        iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')); \
+    }"
+
+# Install build tools
+# Visual Studio Build Tools with C++ workload
+RUN choco install -y git nodejs-lts rust visualstudio2022buildtools --params "/Features:Microsoft.VisualStudio.Workload.VCTools"
+
+# Install Rust Windows target
+RUN rustup target add x86_64-pc-windows-msvc
+
+# Install NSIS for creating Windows installers
+RUN choco install -y nsis
+
+# Set working directory
+WORKDIR C:\workspace
+
+# Default command (will be overridden)
+CMD ["cmd", "/c", "echo", "Windows build container ready"]
